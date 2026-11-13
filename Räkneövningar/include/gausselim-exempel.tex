@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{article}
+\input{packagescommands-rakneovningar}
+\input{gausselim}
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+\begin{document}
+\begin{center}\large{\textbf{Förslag: sätt att skriva Gausselimination}}\end{center}
+\rule{\textwidth}{2pt}
+
+Exempel på makrona i \texttt{gausselim.tex}. Samma räkning (Övning 2 i Räkneövning 1) skriven på flera sätt.
+
+\section*{Stil A: pilar mellan raderna}
+Faktorn skrivs inringad vid raden man adderar från och pilen pekar på raden som ändras.
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,1,1,6; 2,-1,1,3; 1,2,-1,2}
+&\radekv
+\gauss[\radbyte{2}{3}{1}]{1,1,1,6; 0,-3,-1,-9; 0,1,-2,-4}
+\\
+&\radekv
+\gauss[\radop{2}{3}{3}{1}]{1,1,1,6; 0,1,-2,-4; 0,-3,-1,-9}
+\radekv
+\gauss{1,1,1,6; 0,1,-2,-4; 0,0,-7,-21}
+\end{align*}
+
+\section*{Stil B: operationen i klartext vid raden}
+\begin{align*}
+\gauss[\radtext{2}{\rad2-2\rad1}\radtext{3}{\rad3-\rad1}]{1,1,1,6; 2,-1,1,3; 1,2,-1,2}
+&\radekv
+\gauss[\radtext{2}{\rad2\leftrightarrow\rad3}]{1,1,1,6; 0,-3,-1,-9; 0,1,-2,-4}
+\\
+&\radekv
+\gauss[\radtext{3}{\rad3+3\rad2}]{1,1,1,6; 0,1,-2,-4; 0,-3,-1,-9}
+\radekv
+\gauss{1,1,1,6; 0,1,-2,-4; 0,0,-7,-21}
+\end{align*}
+
+\section*{Pivotelement}
+\verb|\pivoter| markerar automatiskt det första nollskilda elementet i varje
+rad (högerledet räknas inte). \verb|\pivot{i}{j}| markerar ett element för hand,
+och \verb|\mojligpivot{i}{j}| ger en streckad ram kring ett element som kan
+vara ett pivotelement (här $a-5$, som är noll om $a=5$).
+\begin{align*}
+\gauss[\pivoter]{1,1,1,6; 0,1,-2,-4; 0,0,-7,-21}
+\qquad
+\gauss[\pivoter]{1,2,-1,3,2; 0,0,1,-2,1; 0,0,0,0,0}
+\\
+\gauss[\pivoter]{1,1,2,1; 0,1,-3,2; 0,0,0,1}
+\qquad
+\gauss[\pivot{1}{1}\pivot{2}{2}\mojligpivot{3}{3}]{1,1,1,1; 0,1,2,1; 0,0,a-5,b-3}
+\end{align*}
+
+\section*{Trappan}
+\verb|\trappa| skuggar allt från varje pivotelement och åt höger i
+koefficientdelen; \verb|\trappa*| tar även med högerledet. Den kan
+kombineras med \verb|\pivoter|.
+\begin{align*}
+\gauss[\trappa]{1,2,-1,3,2; 0,0,1,-2,1; 0,0,0,0,0}
+\qquad
+\gauss[\trappa\pivoter]{1,2,-1,3,2; 0,0,1,-2,1; 0,0,0,0,0}
+\\
+\gauss[\trappa*]{1,1,1,6; 0,1,-2,-4; 0,0,-7,-21}
+\qquad
+\gauss*[\trappa\pivoter]{1,1,-1; 0,1,-2; 0,0,0}
+\end{align*}
+
+\section*{Med parametrar och utan streck}
+\begin{align*}
+\gauss[\radop{1}{2}{-1}{1}\radop{1}{3}{-a}{2}]{1,1,a,1; 1,a,1,1; a,1,1,1}
+\qquad
+\gauss*[\radmult{2}{-\tfrac13}]{1,1,-1; 0,-3,6; 0,1,-2}
+\end{align*}
+
+\section*{Stil C: direkt på ekvationerna}
+\begin{align*}
+\left\{\begin{aligned}
+ x + y + z &= 6\\ 2x - y + z &= 3\\ x + 2y - z &= 2
+\end{aligned}\right.
+\quad\Leftrightarrow\quad
+\left\{\begin{aligned}
+ x + y + z &= 6\\ -3y - z &= -9\\ y - 2z &= -4
+\end{aligned}\right.
+\quad\Leftrightarrow\quad
+\left\{\begin{aligned}
+ x + y + z &= 6\\ y - 2z &= -4\\ -7z &= -21
+\end{aligned}\right.
+\quad\Leftrightarrow\quad
+\left\{\begin{aligned}
+ x &= 1\\ y &= 2\\ z &= 3
+\end{aligned}\right.
+\end{align*}
+
+\section*{Svar på parameterform}
+Med makrot \verb|\losning| (Övning 4) och \verb|\losningtva| (Övning 6):
+\begin{align*}
+\losning{x\\y\\z}{-1\\2\\0}{t}{7\\-3\\1}
+\qquad\qquad
+\losningtva{x_1\\x_2\\x_3\\x_4}{3\\0\\1\\0}{s}{-2\\1\\0\\0}{t}{-1\\0\\2\\1}
+\end{align*}
+\end{document}

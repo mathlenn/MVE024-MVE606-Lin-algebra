@@ -1,0 +1,135 @@
+% Gemensam preambel för Räkneövning.tex och Ra_kneo_vning_Lo_sningsfo_rslag.tex.
+% Rensad version av packagescommands.tex: bara det som dokumenten använder.
+
+% PAKET
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}\pdfgentounicode=1 % ligaturer (ff, fi, ...) blir sökbara och kopierbara i pdf:en
+\usepackage[swedish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{venndiagram}
+
+% Standardutseende för numrerade listor: (a), (b), ...
+\setlist[enumerate]{wide=0.5cm, widest={\sffamily(A).}, leftmargin=*, font=\sffamily, rightmargin=1cm,label=(\alph*)}
+
+% Två effekter som tidigare kom från paketet commath:
+\delimitershortfall-1sp         % nästlade \left(\right)-parenteser växer
+\mathchardef\ordinarycolon\mathcode`\:
+\mathcode`\:=\string"8000
+\begingroup\catcode`\:=\active
+  \gdef:{\mathrel{\mathop\ordinarycolon}}
+\endgroup
+
+% ÖVNINGAR, PROBLEM OCH LÖSNINGAR
+\tcolorboxenvironment{exercise}{
+    breakable,sharp corners,colback=white!70!yellow,boxrule=0mm,colframe=white!95!black,
+}
+\tcolorboxenvironment{problem}{
+    breakable,sharp corners,colback=white!80!red,boxrule=0mm,colframe=white!95!black,
+}
+\tcolorboxenvironment{computerproblem}{
+    breakable,sharp corners,colback=white!90!blue,boxrule=0mm,colframe=white!95!black,
+}
+\tcolorboxenvironment{solution}{
+    breakable,sharp corners,colback=white!98!black,boxrule=0mm,colframe=white!50!black,
+}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\sffamily,bodyfont=\footnotesize]{exerciseStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\sffamily,bodyfont=\footnotesize]{solutionStyle}
+\declaretheorem[style=exerciseStyle,name=Övning]{exercise}
+\declaretheorem[style=exerciseStyle,name=Problem]{problem}
+\declaretheorem[style=exerciseStyle,name=Datorövning]{computerproblem}
+\declaretheorem[numbered=no,style=solutionStyle,qed=$\checkmark$,name=Lösning]{solution}
+
+% MATEMATIK
+\renewcommand{\varphi}{\phi}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\newcommand{\dfn}[1]{\textbf{\emph{#1}}}
+\newcommand{\N}{\mathbb{N}}     % naturliga tal
+\newcommand{\Z}{\mathbb{Z}}     % heltal
+\newcommand{\Q}{\mathbb{Q}}     % rationella tal
+\newcommand{\R}{\mathbb{R}}     % reella tal
+\newcommand{\C}{\mathbb{C}}     % komplexa tal
+\newcommand{\e}{\mathrm{e}}     % exponentialfunktionens bas
+\newcommand{\st}{\,\big|\,}     % "sådana att" i mängdnotation
+
+% Ledning i övningar
+\newcommand{\ledning}{\noindent{\sffamily Ledning:}\ }
+
+% Enhetscirkeln i första kvadranten med vinkeln t (används i två övningar).
+% #1: extra stil för bågen från (1,0) till B, t.ex. "grafgron,"
+% #2: ritas före axlarna (t.ex. fyllda områden), #3: ritas efter linjerna,
+% #4: ritas sist (t.ex. extra punkter och beteckningar)
+\newcommand{\enhetscirkelfigur}[4]{%
+\begin{tikzpicture}[scale=6,
+    punkt/.style={circle,fill=black,inner sep=0pt,minimum size=4pt}]
+  \def\vinkel{42}% vinkeln t i grader
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1,0);
+  \coordinate (B) at ({cos(\vinkel)},{sin(\vinkel)});
+  \coordinate (C) at (1,{tan(\vinkel)});
+  #2
+  % Axlar
+  \draw[-{Stealth}] (-0.08,0) -- (1.3,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,-0.08) -- (0,1.28) node[above] {$y$};
+  % Enhetscirkeln
+  \draw (0.015,1) -- (-0.015,1) node[left] {$1$};
+  \draw[thick] (B) arc[start angle=\vinkel,end angle=90,radius=1];
+  \draw[#1thick] (A) arc[start angle=0,end angle=\vinkel,radius=1];
+  % Linjen genom O och C samt linjen x=1
+  \draw[thick,dashed] (O) -- ($(O)!1.25!(C)$);
+  \draw[thick,dashed] (1,-0.08) -- (1,1.2);
+  #3
+  % Vinkeln t
+  \draw[thick] (0.13,0) arc[start angle=0,end angle=\vinkel,radius=0.13];
+  \node at ({\vinkel/2}:0.19) {$t$};
+  % Punkter och beteckningar
+  \node[punkt] at (O) {}; \node[below left] at (O) {$ $};
+  \node[punkt] at (A) {}; \node[below right] at (A) {$(1,0)$};
+  \node[punkt] at (B) {}; \node[left=5pt] at (B) {$(\cos t,\sin t)$};
+  \node[punkt] at (C) {}; \node[below right] at (C) {$(1,\tan t)$};
+  #4
+\end{tikzpicture}}
+
+% Streckade versaler (svarta tavlan), används i avsnittet Notation
+\def\barroman#1{\sbox0{#1}\dimen0=\dimexpr\wd0+1pt\relax
+  \makebox[\dimen0]{\rlap{\vrule width\dimen0 height 0.06ex depth 0.06ex}%
+    \rlap{\vrule width\dimen0 height\dimexpr\ht0+0.03ex\relax 
+            depth\dimexpr-\ht0+0.09ex\relax}%
+    \kern.5pt#1\kern.5pt}}
+
+% FÄRGER I FIGURER
+\definecolor{grafblaa}{RGB}{25,55,120}
+\definecolor{grafviolett}{RGB}{128,60,170}
+\definecolor{grafrod}{RGB}{178,34,52}
+\definecolor{grafgron}{RGB}{30,130,60}
+
+% LÄNKAR
+\usepackage[breaklinks,pdfpagelabels=false]{hyperref}
+\hypersetup{
+    colorlinks=true,%
+    citecolor=black,%
+    filecolor=black,%
+    linkcolor=black,%
+    urlcolor=black
+}
+% Måste stå efter hyperref, som annars återställer \d och \i
+\renewcommand{\d}{\mathrm{d}}
+\renewcommand{\i}{\mathrm{i}}
+
+% SIDHUVUD OCH SIDFOT
+\setlength\headheight{42.5pt}          % fancyhdr kräver minst 42.35pt
+\addtolength{\topmargin}{-0.5pt}      % behåll samma sidlayout
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{MATEMATISKA VETENSKAPER\\Chalmers}
+\fancyhead[R]{MVE606/MVE775\\Differentialkalkyl för Z och I\\hösten 2026}
+\renewcommand{\headrulewidth}{2pt}
+\renewcommand{\footrulewidth}{1pt}

@@ -1,0 +1,38 @@
+%PDF Metadata and link styles
+\hypersetup{
+    colorlinks=true,%
+    citecolor=black,%
+    filecolor=black,%
+    linkcolor=black,%
+    urlcolor=black
+}
+
+% Abstract
+\renewenvironment{abstract}%
+{\begin{center} \bfseries \end{center}}%
+{}%
+
+%https://tex.stackexchange.com/questions/25249/how-do-i-use-a-particular-font-for-a-small-section-of-text-in-my-document
+\titleformat{\section}
+  {\center\fontfamily{pbk}\selectfont\Large}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+ {\fontfamily{pbk}\selectfont\large}{\thesubsection}{1em}{}
+ 
+ \titleformat{\subsubsection}
+ {\fontfamily{pbk}\selectfont}{\thesubsubsection}{1em}{}
+  
+
+
+% Section headings style
+%\titleformat{\section}[hang]
+%{\normalsize\scshape} % format
+%{\thesection. } % label
+%{0.1ex} % sep
+%{\vspace{0.5ex}\centering}
+%[\vspace{-0.5ex}]
+%
+%\titleformat{\subsection}[runin]
+%{\normalfont\bfseries}
+%{\thesubsection.}{0.5em}{}
+%[.]

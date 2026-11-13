@@ -1,0 +1,30 @@
+\documentclass[12pt,a4paper]{article}
+\input{packagescommands-rakneovningar}
+\input{gausselim}
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+\begin{document}
+\begin{center}\large{\textbf{Jämförelse: pilarnas riktning}}\end{center}
+\rule{\textwidth}{2pt}
+
+\gausslodratfalse
+\section*{Pilen lämnar cirkeln åt höger}
+\begin{align*}
+&\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,1,1,6; 2,-1,1,3; 1,2,-1,2}
+\radekv
+\gauss[\radop{2}{3}{3}{1}]{1,1,1,6; 0,1,-2,-4; 0,-3,-1,-9}\\
+&\gauss[\radop{3}{2}{2}{1}\radop{3}{1}{-1}{2}]{1,1,1,6; 0,1,-2,-4; 0,0,1,3}
+\radekv
+\gauss[\radop{2}{1}{-1}{1}]{1,1,0,3; 0,1,0,2; 0,0,1,3}
+\end{align*}
+
+\gausslodrattrue
+\section*{Pilen lämnar cirkeln nedåt eller uppåt (standard)}
+\begin{align*}
+&\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,1,1,6; 2,-1,1,3; 1,2,-1,2}
+\radekv
+\gauss[\radop{2}{3}{3}{1}]{1,1,1,6; 0,1,-2,-4; 0,-3,-1,-9}\\
+&\gauss[\radop{3}{2}{2}{1}\radop{3}{1}{-1}{2}]{1,1,1,6; 0,1,-2,-4; 0,0,1,3}
+\radekv
+\gauss[\radop{2}{1}{-1}{1}]{1,1,0,3; 0,1,0,2; 0,0,1,3}
+\end{align*}
+\end{document}

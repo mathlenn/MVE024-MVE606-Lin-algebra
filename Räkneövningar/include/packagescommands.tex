@@ -1,0 +1,167 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[swedish]{babel}
+%\usepackage{fullpage}
+%\usepackage{graphics}
+%\usepackage{epsfig}
+%\usepackage{float}
+%\usepackage{tabu}
+%\usepackage{verbatim}
+%\usepackage[margin=1.4in]{geometry}
+%\usepackage{csquotes}
+\usepackage{amsmath}
+%\usepackage{ae}
+%\usepackage{units}
+%\usepackage{color}
+%\usepackage{graphicx}
+%\usepackage{epstopdf}
+%\usepackage{subfigure}
+%\usepackage{bbm}
+%%\usepackage{caption}
+%\usepackage{multirow}
+%\usepackage{array}
+%%\usepackage{fncychap}
+%\usepackage[hyphens]{url}
+%\usepackage[breaklinks,pdfpagelabels=false]{hyperref}
+%\usepackage{lettrine}
+%\usepackage{eso-pic}
+%\usepackage{enumitem}
+%\usepackage{titlesec}
+%\usepackage{arevmath} %for ancient greek letters but looks crap
+
+%\usepackage[square,numbers, sort]{natbib}
+%\usepackage[comma,authoryear]{natbib}
+
+% Packages for funny qed symbols
+%\usepackage{textcomp}
+\usepackage{wasysym}
+
+% THEOREMS
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{tikz}
+\usetikzlibrary{matrix}
+\usepackage{amsmath}
+\usepackage{commath}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+
+\usepackage[most]{tcolorbox}
+
+\tcolorboxenvironment{theorem}{
+    leftrule=1mm,rightrule=1mm,colback=white!100!black,
+}
+\tcolorboxenvironment{lemma}{ 
+    leftrule=1mm,rightrule=1mm,sharp corners,colback=white!100!black,
+}
+\tcolorboxenvironment{corollary}{ 
+    leftrule=1mm,rightrule=1mm,sharp corners,colback=white!100!black,
+}
+\tcolorboxenvironment{proof}{ 
+    breakable,sharp corners,colback=white!100!black,boxrule=0.1mm,
+}
+\tcolorboxenvironment{example}{ 
+    breakable,sharp corners,colback=white!95!black,boxrule=0mm,colframe=white!95!black,
+}
+\tcolorboxenvironment{exercise}{ 
+    breakable,sharp corners,colback=white!70!yellow,boxrule=0mm,colframe=white!95!black,
+}
+\tcolorboxenvironment{problem}{ 
+    breakable,sharp corners,colback=white!80!red,boxrule=0mm,colframe=white!95!black,
+}
+\tcolorboxenvironment{definition}{
+	colframe=black!100!black,sharp corners,leftrule=3pt,rightrule=-0.5pt,toprule=-0.5pt,bottomrule=-0.5pt
+}
+\tcolorboxenvironment{solution}{ 
+    breakable,sharp corners,colback=white!98!black,boxrule=0mm,colframe=white!50!black,
+}
+
+\tcolorboxenvironment{computerproblem}{ 
+    breakable,sharp corners,colback=white!90!blue,boxrule=0mm,colframe=white!95!black,
+}
+
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,bodyfont=\normalfont\itshape,headfont=\normalfont\bfseries]{thmStyle}
+%\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headformat=swapnumber,bodyfont=\normalfont\itshape,notefont=\normalfont\bfseries,notebraces={}{},headformat=\NUMBER\,\,\NOTE,headfont=\normalfont\bfseries]{noteThmStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,bodyfont=\normalfont\itshape,notefont=\normalfont\bfseries,notebraces={}{},headformat=\NOTE,headfont=\normalfont\bfseries]{noteThmStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\normalfont\itshape]{proofStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt]{defStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\normalfont\itshape]{remStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\normalfont\itshape\bfseries,bodyfont=\footnotesize]{exampleStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\sffamily,bodyfont=\footnotesize]{solutionStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\sffamily,bodyfont=\footnotesize]{exerciseStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\sffamily,bodyfont=\footnotesize]{problemStyle}
+\declaretheoremstyle[spaceabove=15pt,spacebelow=15pt,headfont=\sffamily,bodyfont=\footnotesize]{computerproblemStyle}
+
+\declaretheorem[style=noteThmStyle,numbered=no,name=Sats]{theorem}
+\declaretheorem[numbered=no,style=noteThmStyle,name=Sats]{noteTheorem}
+\declaretheorem[numbered=no,style=noteThmStyle,name=Lemma]{noteLemma}
+\declaretheorem[numbered=no,style=thmStyle]{proposition}
+\declaretheorem[numbered=no,style=thmStyle,name=Korollarium]{corollary}
+\declaretheorem[numbered=no,style=thmStyle]{lemma}
+\declaretheorem[numbered=no,style=defStyle,qed=$\diamond$]{definition}
+\declaretheorem[style=remStyle,name=Anmärkning]{remark}
+\declaretheorem[style=proofStyle,qed=\qedsymbol,numbered=no,name=Bevis]{myProof}
+\declaretheorem[style=proofStyle,qed=\qedsymbol,numbered=no,name=Bevis]{Proof}
+\declaretheorem[numbered=no,style=exampleStyle,qed=$\checked$,name=Exempel]{example}
+\declaretheorem[style=exerciseStyle,name=Övning]{exercise}
+\declaretheorem[style=exerciseStyle,name=Problem]{problem}
+\declaretheorem[style=exerciseStyle,name=Datorövning]{computerproblem}
+\declaretheorem[numbered=no,style=solutionStyle,qed=$\checked$,name=Lösning]{solution}
+
+
+\usepackage{fancyhdr}
+\fancyhead{} % clear all header fields
+\fancyfoot{} % clear all footer fields
+
+% FOR NICER CITATIONS
+\usepackage[backend=biber,style=numeric,sorting=debug,defernumbers=true]{biblatex}
+%\usepackage[backend=bibtex,style=alphabetic,sorting=debug]{biblatex}
+%\DeclareFieldFormat{labelalpha}{\textbf{\thefield{entrykey}}}
+%\DeclareFieldFormat{extraalpha}{}
+
+% MATH
+%\renewcommand{\i}{\mathrm{i}}
+\renewcommand{\d}{\mathrm{d}}
+\renewcommand{\varphi}{\phi}
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant} 
+%\renewcommand{\emptyset}{\varnothing}
+\renewcommand{\S}{\mathrm{S}}
+\renewcommand{\O}{\mathcal{O}}
+\renewcommand{\ker}{\mathrm{ker}}
+\newcommand{\im}{\mathrm{im}}
+\renewcommand{\it}[1]{\emph{#1}}
+\newcommand{\dfn}[1]{\textbf{\emph{#1}}}
+\renewcommand{\Re}{\mathrm{Re}} 
+
+\newcommand{\N}{\mathbb{N}} 		% natural numbers
+\newcommand{\Z}{\mathbb{Z}} 		% integers
+\newcommand{\Q}{\mathbb{Q}} 		% rational numbers
+\newcommand{\R}{\mathbb{R}} 		% real numbers
+\newcommand{\C}{\mathbb{C}} 		% complex numbers
+\newcommand{\D}{\mathbb{D}} 		% disc
+\renewcommand{\P}{\mathbf{P}} 	% projective
+\newcommand{\CP}{\mathbf{CP}} 	% complex projective
+\renewcommand{\H}{\mathbf{H}} 	% quaternions
+\newcommand{\M}{\mathcal{M}} 	% meromorphic
+\newcommand{\SM}{\mathcal{SM}} 	% semi-meromorphic
+\newcommand{\E}{\mathcal{E}} 	% smooth
+\newcommand{\dbar}{\bar{\partial}} 	% dbar
+\newcommand{\e}{\mathrm{e}} 		% exponential
+\renewcommand{\i}{\mathrm{i}} 	
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\sing}{\mathrm{sing}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\codim}{\mathrm{codim}\,}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\st}{\,\big|\,}
+
+\usepackage{mathrsfs}
+\DeclareFontEncoding{LS1}{}{}
+\DeclareFontSubstitution{LS1}{stix}{m}{n}
+\DeclareMathAlphabet{\mathsc}{LS1}{stixscr}{m}{n}

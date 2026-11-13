@@ -1,0 +1,333 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+% Makron för Gausselimination: \gauss, \radop, \radbyte, \radmult, \losning, ...
+\input{../include/gausselim}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 1 -- Lösningsförslag\\ Linjära ekvationssystem}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+I lösningarna visas radoperationerna med pilar till höger om matrisen: ett
+inringat tal $k$ vid rad $i$ med en pil till rad $j$ betyder att $k$ gånger rad $i$
+adderas till rad $j$. En dubbelpil betyder att två rader byter plats, ett
+inringat tal $k$ vid en rad betyder att raden multipliceras med $k$. Pivotelementen i den slutliga trappstegsformen är markerade. En streckad ram betyder att elementet är ett pivotelement för vissa värden på parametrarna.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Gausselimination}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + 2y &= 5\\
+ 3x - y &= 1
+\end{aligned}\right.
+\end{equation*}
+med Gausselimination.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-3}{1}]{1,2,5; 3,-1,1}
+\radekv
+\gauss[\pivoter]{1,2,5; 0,-7,-14}.
+\end{align*}
+Rad 2 ger $-7y = -14$, alltså $y = 2$. Insättning i rad 1 ger
+$x = 5 - 2\cdot 2 = 1$. Systemet har den entydiga lösningen $(x,y) = (1,2)$.
+\end{solution}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y + z &= 6\\
+ 2x - y + z &= 3\\
+ x + 2y - z &= 2
+\end{aligned}\right.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,1,1,6; 2,-1,1,3; 1,2,-1,2}
+&\radekv
+\gauss[\radbyte{2}{3}{1}]{1,1,1,6; 0,-3,-1,-9; 0,1,-2,-4}\\
+&\radekv
+\gauss[\radop{2}{3}{3}{1}]{1,1,1,6; 0,1,-2,-4; 0,-3,-1,-9}\\
+&\radekv
+\gauss[\pivoter]{1,1,1,6; 0,1,-2,-4; 0,0,-7,-21}.
+\end{align*}
+Bakåtsubstitution ger $z = 3$, $y = -4 + 2z = 2$ och $x = 6 - y - z = 1$.
+Systemet har den entydiga lösningen $(x,y,z) = (1,2,3)$.
+\end{solution}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ 2y + z &= 1\\
+ x + y + z &= 4\\
+ 2x + y - z &= 0
+\end{aligned}\right.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+Första ekvationen saknar $x$, så vi börjar med ett radbyte.
+\begin{align*}
+\gauss[\radbyte{1}{2}{1}]{0,2,1,1; 1,1,1,4; 2,1,-1,0}
+&\radekv
+\gauss[\radop{1}{3}{-2}{1}]{1,1,1,4; 0,2,1,1; 2,1,-1,0}\\
+&\radekv
+\gauss[\radbyte{2}{3}{1}]{1,1,1,4; 0,2,1,1; 0,-1,-3,-8}\\
+&\radekv
+\gauss[\radop{2}{3}{2}{1}]{1,1,1,4; 0,-1,-3,-8; 0,2,1,1}
+\radekv
+\gauss[\pivoter]{1,1,1,4; 0,-1,-3,-8; 0,0,-5,-15}.
+\end{align*}
+Alltså är $z = 3$, $-y = -8 + 3z = 1$ så $y = -1$, och $x = 4 - y - z = 2$.
+Systemet har den entydiga lösningen $(x,y,z) = (2,-1,3)$.
+\end{solution}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + 2y - z &= 3\\
+ 2x + 5y + z &= 8\\
+ x + 3y + 2z &= 5
+\end{aligned}\right.
+\end{equation*}
+och ange lösningsmängden på parameterform.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+&\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,-1,3; 2,5,1,8; 1,3,2,5}
+\radekv
+\gauss[\radop{2}{3}{-1}{1}]{1,2,-1,3; 0,1,3,2; 0,1,3,2}
+&\radekv
+\gauss[\pivoter]{1,2,-1,3; 0,1,3,2; 0,0,0,0}.
+\end{align*}
+Sista raden är en nollrad och kolonnen för $z$ saknar pivotelement, så $z$ är
+en fri variabel. Sätt $z = t$. Rad 2 ger $y = 2 - 3t$ och rad 1 ger
+$x = 3 - 2y + z = 3 - 2(2-3t) + t = -1 + 7t$. Systemet har alltså oändligt
+många lösningar,
+\begin{align*}
+\losning{x\\ y\\ z}{-1\\ 2\\ 0}{t}{7\\ -3\\ 1}.
+\end{align*}
+Geometriskt är detta en rät linje: de tre planen skär varandra längs en gemensam linje.
+\end{solution}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y + 2z &= 1\\
+ 2x + 3y + z &= 4\\
+ 3x + 4y + 3z &= 6
+\end{aligned}\right.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{-3}{2}]{1,1,2,1; 2,3,1,4; 3,4,3,6}
+\radekv
+\gauss[\radop{2}{3}{-1}{1}]{1,1,2,1; 0,1,-3,2; 0,1,-3,3}
+\radekv
+\gauss[\pivoter]{1,1,2,1; 0,1,-3,2; 0,0,0,1}.
+\end{align*}
+Sista raden betyder $0x + 0y + 0z = 1$, vilket är omöjligt. Systemet saknar
+alltså lösning. Man kan också se det direkt: summan av ekvation 1 och 2 ger
+$3x + 4y + 3z = 5$, vilket motsäger ekvation 3.
+\end{solution}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x_1 + 2x_2 - x_3 + 3x_4 &= 2\\
+ 2x_1 + 4x_2 - x_3 + 4x_4 &= 5\\
+ -x_1 - 2x_2 + 2x_3 - 5x_4 &= -1
+\end{aligned}\right.
+\end{equation*}
+och ange lösningsmängden på parameterform.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{1}{2}]{1,2,-1,3,2; 2,4,-1,4,5; -1,-2,2,-5,-1}
+&\radekv
+\gauss[\radop{2}{3}{-1}{1}]{1,2,-1,3,2; 0,0,1,-2,1; 0,0,1,-2,1}\\
+&\radekv
+\gauss[\pivoter]{1,2,-1,3,2; 0,0,1,-2,1; 0,0,0,0,0}.
+\end{align*}
+Pivotelementen står i kolonnerna för $x_1$ och $x_3$, så $x_2$ och $x_4$ är
+fria variabler. Sätt $x_2 = s$ och $x_4 = t$. Rad 2 ger $x_3 = 1 + 2t$ och rad 1 ger
+$x_1 = 2 - 2s + x_3 - 3t = 3 - 2s - t$. Systemet har alltså oändligt många
+lösningar,
+\begin{equation*}
+\losningtva{x_1\\ x_2\\ x_3\\ x_4}{3\\ 0\\ 1\\ 0}{s}{-2\\ 1\\ 0\\ 0}{t}{-1\\ 0\\ 2\\ 1}.\qedhere
+\end{equation*}
+\end{solution}
+
+\begin{exercise}
+Avgör om det homogena systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y - z &= 0\\
+ 2x - y + 4z &= 0\\
+ x + 2y - 3z &= 0
+\end{aligned}\right.
+\end{equation*}
+har icke-triviala lösningar, och bestäm i så fall alla lösningar.
+\end{exercise}
+
+\begin{solution}
+Ett homogent system har alltid den triviala lösningen $x = y = z = 0$.
+Högerledet förblir noll under radoperationerna, så det räcker att reducera
+koefficientmatrisen:
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,1,-1; 2,-1,4; 1,2,-3}
+&\radekv
+\gauss*[\radmult{2}{-\tfrac13}]{1,1,-1; 0,-3,6; 0,1,-2}\\
+&\radekv
+\gauss*[\radop{2}{3}{-1}{1}]{1,1,-1; 0,1,-2; 0,1,-2}
+\radekv
+\gauss*[\pivoter]{1,1,-1; 0,1,-2; 0,0,0}.
+\end{align*}
+Det finns bara två pivotelement men tre obekanta, alltså en fri variabel och
+därmed icke-triviala lösningar. Med $z = t$ fås $y = 2t$ och $x = -y + z = -t$,
+d.v.s.
+\begin{equation*}
+\begin{bmatrix} x\\ y\\ z\end{bmatrix} = t\begin{bmatrix} -1\\ 2\\ 1\end{bmatrix},\quad t\in\R.\qedhere
+\end{equation*}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{System med parametrar}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+För vilka värden på konstanterna $a$ och $b$ har systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y + z &= 1\\
+ x + 2y + 3z &= 2\\
+ x + 3y + az &= b
+\end{aligned}\right.
+\end{equation*}
+\begin{enumerate}
+\item en entydig lösning,
+\item oändligt många lösningar,
+\item ingen lösning?
+\end{enumerate}
+Bestäm lösningarna i fallen (a) och (b).
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-1}{1}\radop{1}{3}{-1}{2}]{1,1,1,1; 1,2,3,2; 1,3,a,b}
+&\radekv
+\gauss[\radop{2}{3}{-2}{1}]{1,1,1,1; 0,1,2,1; 0,2,a-1,b-1}\\
+&\radekv
+\gauss[\pivot{1}{1}\pivot{2}{2}\mojligpivot{3}{3}]{1,1,1,1; 0,1,2,1; 0,0,a-5,b-3}.
+\end{align*}
+Sista raden lyder $(a-5)z = b-3$.
+\begin{enumerate}
+\item Om $a \neq 5$ finns tre pivotelement och systemet har en entydig lösning:
+  $z = \frac{b-3}{a-5}$, $y = 1 - 2z = \frac{a-2b+1}{a-5}$ och
+  $x = 1 - y - z = \frac{b-3}{a-5}$.
+\item Om $a = 5$ och $b = 3$ blir sista raden en nollrad och $z$ är fri. Med
+  $z = t$ fås $y = 1 - 2t$ och $x = 1 - y - z = t$, d.v.s.\ oändligt många lösningar
+
+  \begin{align*}
+  \losning{x\\ y\\ z}{0\\ 1\\ 0}{t}{1\\ -2\\ 1}.
+  \end{align*}
+\item Om $a = 5$ och $b \neq 3$ lyder sista raden $0 = b - 3 \neq 0$, så
+  systemet saknar lösning.\qedhere
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Undersök för varje reellt tal $a$ hur många lösningar systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ ax + y + z &= 1\\
+ x + ay + z &= 1\\
+ x + y + az &= 1
+\end{aligned}\right.
+\end{equation*}
+har, och bestäm dem.
+\end{exercise}
+
+\begin{solution}
+Vi byter plats på rad 1 och 3 för att slippa dividera med $a$, som ju kan vara noll.
+\begin{align*}
+\gauss[\radbyte{1}{3}{1}]{a,1,1,1; 1,a,1,1; 1,1,a,1}
+&\radekv
+\gauss[\radop{1}{2}{-1}{1}\radop{1}{3}{-a}{2}]{1,1,a,1; 1,a,1,1; a,1,1,1}\\
+&\radekv
+\gauss[\radop{2}{3}{1}{1}]{1,1,a,1; 0,a-1,1-a,0; 0,1-a,1-a^2,1-a}\\
+&\radekv
+\gauss[\pivot{1}{1}\mojligpivot{2}{2}\mojligpivot{3}{3}]{1,1,a,1; 0,a-1,1-a,0; 0,0,2-a-a^2,1-a}.
+\end{align*}
+Eftersom $2 - a - a^2 = -(a-1)(a+2)$ kan sista raden skrivas $(a-1)(a+2)z = a-1$.
+\begin{itemize}
+\item Om $a \neq 1$ och $a \neq -2$ finns tre pivotelement och en entydig lösning.
+  Sista raden ger $z = \frac{1}{a+2}$. Rad 2 ger $(a-1)(y - z) = 0$, och eftersom
+  $a \neq 1$ är $y = z$. Rad 1 ger $x = 1 - y - az = 1 - \frac{1+a}{a+2} = \frac{1}{a+2}$.
+  Alltså är $x = y = z = \frac{1}{a+2}$.
+\item Om $a = 1$ blir rad 2 och 3 nollrader och kvar står bara $x + y + z = 1$.
+  Det finns två fria variabler och oändligt många lösningar,
+
+  \begin{align*}
+  \losningtva{x\\ y\\ z}{1\\ 0\\ 0}{s}{-1\\ 1\\ 0}{t}{-1\\ 0\\ 1}.
+  \end{align*}
+\item Om $a = -2$ lyder sista raden $0 = -3$, så systemet saknar lösning.
+  (Kontroll: summan av de tre ursprungliga ekvationerna är $(a+2)(x+y+z) = 3$,
+  vilket ger $0 = 3$ då $a = -2$.)\qedhere
+\end{itemize}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{En tillämpning}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Bestäm andragradspolynomet $p(t) = c_0 + c_1 t + c_2 t^2$ vars graf går genom punkterna $(1,2)$, $(2,3)$ och $(3,6)$.
+\end{exercise}
+
+\begin{solution}
+Villkoren $p(1)=2$, $p(2)=3$ och $p(3)=6$ ger ett linjärt ekvationssystem i
+de obekanta koefficienterna $c_0$, $c_1$ och $c_2$:
+\begin{align*}
+\left\{\begin{aligned}
+ c_0 + c_1 + c_2 &= 2\\
+ c_0 + 2c_1 + 4c_2 &= 3\\
+ c_0 + 3c_1 + 9c_2 &= 6
+\end{aligned}\right.
+\end{align*}
+Gausselimination ger
+\begin{align*}
+\gauss[\radop{1}{2}{-1}{1}\radop{1}{3}{-1}{2}]{1,1,1,2; 1,2,4,3; 1,3,9,6}
+\radekv
+\gauss[\radop{2}{3}{-2}{1}]{1,1,1,2; 0,1,3,1; 0,2,8,4}
+\radekv
+\gauss[\pivoter]{1,1,1,2; 0,1,3,1; 0,0,2,2}.
+\end{align*}
+Alltså är $c_2 = 1$, $c_1 = 1 - 3c_2 = -2$ och $c_0 = 2 - c_1 - c_2 = 3$, så
+$p(t) = 3 - 2t + t^2$. Kontroll: $p(1)=2$, $p(2)=3$ och $p(3)=6$.
+\end{solution}
+
+\end{document}

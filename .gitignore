@@ -1,0 +1,13 @@
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.bcf
+*.run.xml
+*.toc
+*.fls
+*.fdb_latexmk
+*.blg
+*.bbl
+*.bak-*

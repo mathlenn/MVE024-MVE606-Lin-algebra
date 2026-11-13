@@ -1,0 +1,151 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands}
+%\usepackage[inline]{enumitem}
+%\usepackage{fancyhdr}
+%\usepackage{pdfpages}
+%\usepackage{amsmath}
+%\usepackage[utf8]{inputenc}
+%\usepackage[english]{babel}
+%\usepackage{fullpage}
+%\usepackage[left=2.5cm,right=2.5cm,top=3.5cm,bottom=4cm,a4paper]{geometry}
+%\renewcommand{\i}{\mathrm{i}}
+%\renewcommand{\d}{\mathrm{d}}
+%\newcommand{\e}{\mathrm{e}}
+\setlength\headheight{42pt}
+\usepackage{enumitem}
+\usepackage{venndiagram}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{MATEMATISKA VETENSKAPER\\Chalmers}
+\fancyhead[R]{MVE606/MVE775\\Differentialkalkyl för Z och I\\hösten 2026}
+\rfoot{\begin{center}\end{center}}
+\renewcommand{\headrulewidth}{2pt}
+\renewcommand{\footrulewidth}{1pt}
+
+\title{Differentialkalkyl, hösten 2026}
+\date{\vspace{-5ex}}
+\author{ML}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 1\\ Mängdlära och Matematisk Logik}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Mängdlära}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Beskriv följande mängder genom att lista samtliga element i mängderna:
+\begin{enumerate}[widest={\sffamily(QQ)}, leftmargin=1cm, font=\sffamily, rightmargin=2cm]
+\item[(a)]\quad $A=\{x\in\Z:x\text{ primtal och }x\leq20\}$,
+\item[(b)]\quad $B=\{z\in\C:z^{4}=1\}$,
+\item[(c)]\quad $C=\{n\in\N:n\text{ delar }12\}$,
+\item[(d)]\quad $D=\{x\in\R:\sqrt{x}=x\}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Lista samtliga delmängder till följande mängder:
+\begin{enumerate}[widest={\sffamily(QQ)}, leftmargin=1cm, font=\sffamily, rightmargin=2cm]
+\item[(a)]\quad $\{1,2\}$,
+\item[(b)]\quad $\{1,2,3\}$,
+\item[(c)]\quad $\{1,2,3,4\}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{problem}
+Hur många delmängder har en mängd som innehåller $n$ element?
+\end{problem}
+
+Om $A$ är en delmängd till mängden $X$ då definieras \emph{komplementet till $A$ (med avseende på $X$)} av
+\begin{equation}
+A^{\mathrm{c}}=\{x\in X:x\not\in A\}.
+\end{equation}
+I detta sammanhang tänker vi att $X$ är den största mängd som för tillfället är intressant, vårat \emph{universum}. Vi definierade komplementet på en föreläsning men komplementet förekommer inte i kurslitteraturen. Vi behöver komplementet för nästa övning.
+
+\begin{exercise}
+Övertyga dig om \emph{de Morgans lagar för mängder} genom att rita Venn-diagram. Här är de Morgans lagar:
+\begin{enumerate}[widest={\sffamily(QQ)}, leftmargin=1cm, font=\sffamily, rightmargin=2cm]
+\item[(a)]\quad $(A\cup B)^{\mathrm{c}}=A^{\mathrm{c}}\cap B^{\mathrm{c}}$,
+\item[(b)]\quad $(A\cap B)^{\mathrm{c}}=A^{\mathrm{c}}\cup B^{\mathrm{c}}$.
+\end{enumerate}
+\end{exercise}
+
+I Avsnitt 1.2 i kurslitteraturen kan du läsa om de Morgans lagar för logiska utsagor.
+
+\begin{exercise}
+Övertyga dig om \emph{de distributiva lagarna för mängder} genom att rita Venn-diagram. Här är de distributiva lagarna:
+\begin{enumerate}[widest={\sffamily(QQ)}, leftmargin=1cm, font=\sffamily, rightmargin=2cm]
+\item[(a)]\quad $(A\cup B)\cap C=(A\cap C)\cup(B\cap C)$,
+\item[(b)]\quad $(A\cap B)\cup C=(A\cup C)\cap(B\cup C)$.
+\end{enumerate}
+\end{exercise}
+
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Matematisk logik}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\begin{exercise}
+%Givet logiska utsagor $P$ och $Q$ är $R=P\Rightarrow Q$ en ny utsaga. Det är lite lurigt att förstå sanningstabellen för implikationen $R$ så låt oss istället försöka förstå sanningsvärdena för $\neg R$. En granne hävdar att varje gång det regnar så har han på sig stövlar. Vi låter
+%\begin{equation}
+%P=\text{``det regnar''}\quad\text{och}\quad Q=\text{``grannen har stövlar''}.
+%\end{equation}
+%Grannen hävdar alltså att $P\Rightarrow Q$. Vi tror inte på honom och vill därför motbevisa honom. Hur skulle det kunna gå till? Det går inte att motbevisa grannen en dag då det inte regnar. Det enda sättet att motbevisa honom är om vi lyckas träffa honom en dag då det regnar och han inte har på sig stövlar. Dvs. $\neg R$ är ekvivalent med $P\wedge(\neg Q)$.
+%\end{exercise}
+
+\begin{problem}
+%Betrakta följande beräkning:
+%\begin{align*}
+%\sqrt{x}=2-x\quad&\Rightarrow\quad x=(2-x)^{2}\\
+%&\Leftrightarrow\quad x=4-4x+x^{2}\\
+%&\Leftrightarrow\quad x^{2}-5x=-4\\
+%&\Leftrightarrow\quad \left(x-\frac{5}{2}\right)^{2}=-4+\frac{25}{4}\\
+%&\Leftrightarrow\quad x=\frac{5}{2}\pm\frac{3}{2}\\
+%&\Leftrightarrow\quad x=1\quad\text{eller}\quad x=4
+%\end{align*}
+%Beräkningen visar att
+%\begin{align*}
+%\sqrt{x}=2-x\quad&\Rightarrow\quad x=1\quad\text{eller}\quad x=4.
+%\end{align*}
+Antag att vi har kommit fram till att
+\begin{align*}
+\sqrt{x}=2-x\quad&\Rightarrow\quad x=1\quad\text{eller}\quad x=4.
+\end{align*}
+Vad betyder detta för lösningarna till ekvationen $\sqrt{x}=2-x$? Vilka slutsatser kan vi dra? Hur många lösningar kan ekvationen ha? Kan ekvationen ha oändligt många lösningar? Är det säkert att ekvationen har någon lösning?
+\end{problem}
+
+\begin{problem}
+Antag att vi har kommit fram till att
+\begin{align*}
+x^{3}+x^{2}-x-1=0\quad&\Leftarrow\quad x=-1\quad\text{eller}\quad x=1.
+\end{align*}
+Vad betyder detta för lösningarna till ekvationen $x^{3}+x^{2}-x-1=0$? Vilka slutsatser kan vi dra? Hur många lösningar kan ekvationen ha? Kan ekvationen ha oändligt många lösningar? Är det helt säkert att ekvationen har någon lösning?
+\end{problem}
+
+\begin{exercise}
+Lös ekvationerna
+\begin{enumerate}[widest={\sffamily(QQ)}, leftmargin=1cm, font=\sffamily, rightmargin=2cm]
+\item[(a)]\quad $x^{2}-x-6=0$,
+\item[(b)]\quad $\sqrt{2-x}=x$,
+%\item[(c)]\quad $\sqrt[3]{13x-4-10x^{2}}=x-2$,
+%\item[(d)]\quad $\dfrac{x^{2}-3x+2}{x-1}=\dfrac{x+6}{x+1}$,
+%\item[(c)]\quad $\sin(2x+\pi)=\frac{\pi}{4}$,
+\end{enumerate}
+och markera i varje steg om det är ekvivalens ($\Leftrightarrow$) eller enbart implikation ($\Rightarrow$) som gäller mellan påståendena.
+\end{exercise}
+
+\begin{exercise}
+Visa att påståendet $P\Rightarrow Q$ är ekvivalent med $\neg Q\Rightarrow\neg P$ med hjälp av en sanningstabell.
+\end{exercise}
+
+Givet påståendet $P\Rightarrow Q$ kallas påståendet $\neg Q\Rightarrow\neg P$ för \emph{det kontra\-positiva påståendet} eller \emph{kontrapositionen av $P\Rightarrow Q$}. Övningen visar att istället för att bevisa $P\Rightarrow Q$ så kan vi bevisa kontrapositionen $\neg Q\Rightarrow\neg P$ eftersom påståendena är ekvivalenta.
+
+
+\end{document}

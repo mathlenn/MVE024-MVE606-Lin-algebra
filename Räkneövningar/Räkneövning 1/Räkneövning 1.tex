@@ -1,0 +1,149 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+% Makron för Gausselimination: \gauss, \radop, \radbyte, \radmult, \losning, ...
+\input{../include/gausselim}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 1\\ Linjära ekvationssystem}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+I samtliga övningar ska systemet lösas med \dfn{Gausselimination}: skriv
+systemet som en totalmatris, för den till trappstegsform med elementära
+radoperationer och avgör sedan om systemet har en entydig lösning, oändligt
+många lösningar eller ingen lösning. Ange i förekommande fall lösningsmängden
+på parameterform.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Gausselimination}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + 2y &= 5\\
+ 3x - y &= 1
+\end{aligned}\right.
+\end{equation*}
+med Gausselimination.
+\end{exercise}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y + z &= 6\\
+ 2x - y + z &= 3\\
+ x + 2y - z &= 2
+\end{aligned}\right.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ 2y + z &= 1\\
+ x + y + z &= 4\\
+ 2x + y - z &= 0
+\end{aligned}\right.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + 2y - z &= 3\\
+ 2x + 5y + z &= 8\\
+ x + 3y + 2z &= 5
+\end{aligned}\right.
+\end{equation*}
+och ange lösningsmängden på parameterform.
+\end{exercise}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y + 2z &= 1\\
+ 2x + 3y + z &= 4\\
+ 3x + 4y + 3z &= 6
+\end{aligned}\right.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Lös ekvationssystemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x_1 + 2x_2 - x_3 + 3x_4 &= 2\\
+ 2x_1 + 4x_2 - x_3 + 4x_4 &= 5\\
+ -x_1 - 2x_2 + 2x_3 - 5x_4 &= -1
+\end{aligned}\right.
+\end{equation*}
+och ange lösningsmängden på parameterform.
+\end{exercise}
+
+\begin{exercise}
+Avgör om det homogena systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y - z &= 0\\
+ 2x - y + 4z &= 0\\
+ x + 2y - 3z &= 0
+\end{aligned}\right.
+\end{equation*}
+har icke-triviala lösningar, och bestäm i så fall alla lösningar.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{System med parametrar}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+För vilka värden på konstanterna $a$ och $b$ har systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x + y + z &= 1\\
+ x + 2y + 3z &= 2\\
+ x + 3y + az &= b
+\end{aligned}\right.
+\end{equation*}
+\begin{enumerate}
+\item en entydig lösning,
+\item oändligt många lösningar,
+\item ingen lösning?
+\end{enumerate}
+Bestäm lösningarna i fallen (a) och (b).
+\end{exercise}
+
+\begin{exercise}
+Undersök för varje reellt tal $a$ hur många lösningar systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ ax + y + z &= 1\\
+ x + ay + z &= 1\\
+ x + y + az &= 1
+\end{aligned}\right.
+\end{equation*}
+har, och bestäm dem.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{En tillämpning}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Bestäm andragradspolynomet $p(t) = c_0 + c_1 t + c_2 t^2$ vars graf går genom punkterna $(1,2)$, $(2,3)$ och $(3,6)$.
+\end{exercise}
+
+\end{document}
