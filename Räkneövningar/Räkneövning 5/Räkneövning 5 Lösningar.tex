@@ -223,21 +223,21 @@ $\vek x\T K\vek x = (\vek x\T K\vek x)\T = \vek x\T K\T\vek x = -\vek x\T K\vek 
 \end{solution}
 
 \begin{problem}
-En enkel befolkningsmodell delar in en population i unga och vuxna. Varje år överlever hälften av de unga och
-blir vuxna, medan varje vuxen i genomsnitt får $1{,}5$ ungar och $80$\,\% av de vuxna överlever.
+En enkel befolkningsmodell delar in en population i unga och vuxna. Varje år överlever $40$\,\% av de unga och
+blir vuxna, medan varje vuxen i genomsnitt får $1{,}2$ ungar och $80$\,\% av de vuxna överlever.
 Med $\vek x_k = \skol{u_k\\v_k}$ (antal unga och vuxna år $k$) blir modellen $\vek x_{k+1} = A\vek x_k$.
 \begin{enumerate}
 \item Bestäm matrisen $A$.
-\item Beräkna $\vek x_2$ om $\vek x_0 = \skol{100\\100}$.
+\item Beräkna $\vek x_2$ om $\vek x_0 = \skol{100\\50}$.
 \item Uttryck $\vek x_k$ med hjälp av en matrispotens.
 \end{enumerate}
 \end{problem}
 
 \begin{solution}
 \begin{enumerate}
-\item $u_{k+1} = 1{,}5\,v_k$ och $v_{k+1} = 0{,}5\,u_k + 0{,}8\,v_k$, så $A = \kol{0 & 1{,}5\\ 0{,}5 & 0{,}8}$.
-\item $\vek x_1 = A\vek x_0 = \skol{150\\130}$ och $\vek x_2 = A\vek x_1 = \skol{195\\179}$.
-\item $\vek x_k = A^k\vek x_0$. (Hur $A^k$ beter sig för stora $k$ studerar vi med egenvärden i kapitel 5.)
+\item $u_{k+1} = 1{,}2\,v_k$ och $v_{k+1} = 0{,}4\,u_k + 0{,}8\,v_k$, så $A = \kol{0 & 1{,}2\\ 0{,}4 & 0{,}8}$.
+\item $\vek x_1 = A\vek x_0 = \skol{60\\80}$ och $\vek x_2 = A\vek x_1 = \skol{96\\88}$.
+\item $\vek x_k = A^k\vek x_0$. (Hur $A^k$ beter sig för stora $k$ studerar vi med egenvärden i kapitel 5; se Räkneövning 10.)
 \end{enumerate}
 \end{solution}
 

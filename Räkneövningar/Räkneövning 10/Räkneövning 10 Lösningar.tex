@@ -1,0 +1,214 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 10 -- Lösningsförslag\\ Egenvärden, egenvektorer och diagonalisering}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 5.1--5.4 i kursboken. Det karakteristiska polynomet är $p_A(\lambda) = \det(A - \lambda I)$
+och egenrummet till egenvärdet $\lambda$ är $E_\lambda = \nollrum(A - \lambda I)$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Egenvärden och egenvektorer}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{4&1\\2&3}$. Avgör, utan att beräkna det karakteristiska polynomet, vilka av vektorerna
+\begin{equation*}
+\text{(a)}\ \kol{1\\1}\qquad \text{(b)}\ \kol{1\\-2}\qquad \text{(c)}\ \kol{1\\0}
+\end{equation*}
+som är egenvektorer till $A$, och ange i så fall egenvärdet.
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $A\skol{1\\1} = \skol{5\\5} = 5\skol{1\\1}$: egenvektor med egenvärdet $5$.
+\item $A\skol{1\\-2} = \skol{2\\-4} = 2\skol{1\\-2}$: egenvektor med egenvärdet $2$.
+\item $A\skol{1\\0} = \skol{4\\2}$ är inte parallell med $\skol{1\\0}$: ingen egenvektor.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&2\\3&2}$.
+\begin{enumerate}
+\item Bestäm egenvärden och egenrum.
+\item Diagonalisera $A$, dvs bestäm en inverterbar matris $P$ och en diagonalmatris $D$ med $A = PDP^{-1}$.
+\item Bestäm en formel för $A^k$, $k = 1, 2, 3, \dots$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $p_A(\lambda) = \dett{1-\lambda&2\\3&2-\lambda} = (1-\lambda)(2-\lambda) - 6 = \lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1)$.
+\begin{itemize}
+\item $\lambda_1 = 4$: $A - 4I = \kol{-3&2\\3&-2}$ ger $3x_1 = 2x_2$, så $E_4 = \spn\left\{\skol{2\\3}\right\}$.
+\item $\lambda_2 = -1$: $A + I = \kol{2&2\\3&3}$ ger $x_1 = -x_2$, så $E_{-1} = \spn\left\{\skol{1\\-1}\right\}$.
+\end{itemize}
+\item Med egenvektorerna som kolonner:
+$P = \kol{2&1\\3&-1}$, $D = \kol{4&0\\0&-1}$ och $P^{-1} = \dfrac{1}{-5}\kol{-1&-1\\-3&2} = \dfrac15\kol{1&1\\3&-2}$.
+\item $A^k = PD^kP^{-1}$, så
+\begin{align*}
+A^k &= \frac15\kol{2&1\\3&-1}\kol{4^k&0\\0&(-1)^k}\kol{1&1\\3&-2}\\
+&= \frac15\kol{2\cdot4^k + 3(-1)^k & 2\cdot 4^k - 2(-1)^k\\ 3\cdot 4^k - 3(-1)^k & 3\cdot 4^k + 2(-1)^k}.
+\end{align*}
+Kontroll: $k = 1$ ger $\tfrac15\kol{5&10\\15&10} = A$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{4&-1&6\\2&1&6\\2&-1&8}$.
+\begin{enumerate}
+\item Visa att $p_A(\lambda) = -(\lambda - 2)^2(\lambda - 9)$. (Ledning: dra rad 1 från rad 2 och rad 3 i $A - \lambda I$.)
+\item Bestäm egenrummen och deras dimensioner.
+\item Är $A$ diagonaliserbar? Ange i så fall $P$ och $D$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Radoperationerna ändrar inte determinanten, och därefter kan vi bryta ut $\lambda - 2$ ur rad 2 och rad 3:
+\begin{align*}
+p_A(\lambda) &= \dett{4-\lambda&-1&6\\ \lambda-2&2-\lambda&0\\ \lambda-2&0&2-\lambda}
+= (\lambda-2)^2\dett{4-\lambda&-1&6\\1&-1&0\\1&0&-1}\\
+&= (\lambda-2)^2\bigl((4-\lambda)\cdot 1 + 1\cdot(-1) + 6\cdot 1\bigr) = (\lambda-2)^2(9-\lambda).
+\end{align*}
+(Determinanten utvecklades efter första raden.)
+\item $\lambda = 2$: alla rader i $A - 2I = \kol{2&-1&6\\2&-1&6\\2&-1&6}$ är lika, så egenrummet ges av $2x_1 - x_2 + 6x_3 = 0$:
+\begin{equation*}
+E_2 = \spn\left\{\kol{1\\2\\0}, \kol{-3\\0\\1}\right\},\qquad \dim E_2 = 2.
+\end{equation*}
+$\lambda = 9$: radreducering av $A - 9I$:
+\begin{align*}
+\gauss*[\radbyte{1}{3}{1}]{-5,-1,6; 2,-8,6; 2,-1,-1}
+&\radekv
+\gauss*[\radop{1}{2}{-1}{1}\radop{1}{3}{\tfrac52}{2}]{2,-1,-1; 2,-8,6; -5,-1,6}\\
+&\radekv
+\gauss*[\radop{2}{3}{-\tfrac12}{1}]{2,-1,-1; 0,-7,7; 0,-\tfrac72,\tfrac72}\\
+&\radekv
+\gauss*{2,-1,-1; 0,-7,7; 0,0,0}.
+\end{align*}
+Med $x_3 = t$ blir $x_2 = t$ och $x_1 = t$, så $E_9 = \spn\left\{\skol{1\\1\\1}\right\}$, $\dim E_9 = 1$.
+\item Ja: de geometriska multipliciteterna är lika med de algebraiska ($2$ och $1$), så det finns en bas av egenvektorer:
+\begin{equation*}
+P = \kol{1&-3&1\\2&0&1\\0&1&1},\qquad D = \kol{2&0&0\\0&2&0\\0&0&9}.
+\end{equation*}
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Visa att $A = \kol{2&1&0\\0&3&1\\0&0&2}$ inte är diagonaliserbar.
+\end{exercise}
+
+\begin{solution}
+$A$ är triangulär, så egenvärdena står på diagonalen: $\lambda = 2$ (algebraisk multiplicitet $2$) och $\lambda = 3$.
+För $\lambda = 2$ är $A - 2I = \kol{0&1&0\\0&1&1\\0&0&0}$, som ger $x_2 = 0$ och $x_3 = 0$. Alltså är $E_2 = \spn\{\ee_1\}$ endimensionellt.
+Den geometriska multipliciteten ($1$) är mindre än den algebraiska ($2$), så det finns ingen bas av egenvektorer.
+\end{solution}
+
+\begin{exercise}
+Bestäm (de komplexa) egenvärdena och egenvektorerna till $A = \kol{1&-2\\1&3}$.
+\end{exercise}
+
+\begin{solution}
+$p_A(\lambda) = (1 - \lambda)(3 - \lambda) + 2 = \lambda^2 - 4\lambda + 5$, med rötterna $\lambda = 2\pm\i$.
+För $\lambda = 2 + \i$ är
+\begin{equation*}
+A - (2 + \i)I = \kol{-1-\i & -2\\ 1 & 1-\i}.
+\end{equation*}
+Andra raden ger $x_1 = -(1 - \i)x_2$, så $\vek v = \skol{-1+\i\\1}$ är en egenvektor. (Kontroll med första raden: $(-1-\i)(-1+\i) - 2 = 2 - 2 = 0$.)
+Eftersom $A$ är reell är $\bar{\vek v} = \skol{-1-\i\\1}$ en egenvektor till $\bar\lambda = 2 - \i$.
+Egenvärdenas belopp är $\sqrt5$: avbildningen är en vridning kombinerad med en sträckning med faktorn $\sqrt5$ (i en lämplig bas).
+\end{solution}
+
+\begin{exercise}
+Antag att $A$ är en $3\times 3$-matris med egenvärdena $1$, $2$ och $3$.
+\begin{enumerate}
+\item Bestäm $\det A$ och spåret $\spar A$ (summan av diagonalelementen).
+\item Bestäm egenvärdena till $A^2$, $A^{-1}$ och $A^2 - 2A + I$.
+\item Beräkna $\det(A + I)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Determinanten är produkten och spåret summan av egenvärdena: $\det A = 6$ och $\spar A = 6$.
+\item Om $A\vek v = \lambda\vek v$ är $A^2\vek v = \lambda^2\vek v$, $A^{-1}\vek v = \lambda^{-1}\vek v$ och $(A^2 - 2A + I)\vek v = (\lambda - 1)^2\vek v$.
+Egenvärdena är alltså $1, 4, 9$ för $A^2$; $1, \tfrac12, \tfrac13$ för $A^{-1}$; och $0, 1, 4$ för $A^2 - 2A + I$.
+\item $A + I$ har egenvärdena $2, 3, 4$, så $\det(A + I) = 24$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+För vilka reella $a$ är matriserna diagonaliserbara?
+\begin{equation*}
+\text{(a)}\ \kol{1&a\\0&1}\qquad\qquad \text{(b)}\ \kol{1&1\\0&a}
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Egenvärdet $1$ har algebraisk multiplicitet $2$. Om $a\neq 0$ är $A - I = \kol{0&a\\0&0}$ av rang $1$, så $\dim E_1 = 1$ och matrisen är inte diagonaliserbar.
+Om $a = 0$ är matrisen redan diagonal. Svar: endast $a = 0$.
+\item Egenvärdena är $1$ och $a$. Om $a\neq 1$ är de olika, och två olika egenvärden ger två oberoende egenvektorer: diagonaliserbar.
+Om $a = 1$ är vi i fall (a) med $a = 1 \neq 0$: inte diagonaliserbar. Svar: alla $a\neq 1$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+I befolkningsmodellen i Räkneövning 5 är $\vek x_{k+1} = A\vek x_k$ med
+\begin{equation*}
+A = \kol{0 & 1{,}2\\ 0{,}4 & 0{,}8},\qquad \vek x_0 = \kol{100\\50}.
+\end{equation*}
+\begin{enumerate}
+\item Bestäm egenvärden och egenvektorer till $A$.
+\item Skriv $\vek x_0$ som en linjärkombination av egenvektorerna och bestäm en formel för $\vek x_k$.
+\item Hur växer populationen på lång sikt, och vad blir den långsiktiga kvoten mellan unga och vuxna?
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item $p_A(\lambda) = \lambda^2 - 0{,}8\lambda - 0{,}48 = (\lambda - 1{,}2)(\lambda + 0{,}4)$.
+För $\lambda_1 = 1{,}2$ ger $A - 1{,}2I = \kol{-1{,}2&1{,}2\\0{,}4&-0{,}4}$ egenvektorn $\vek v_1 = \skol{1\\1}$.
+För $\lambda_2 = -0{,}4$ ger $A + 0{,}4I = \kol{0{,}4&1{,}2\\0{,}4&1{,}2}$ egenvektorn $\vek v_2 = \skol{3\\-1}$.
+\item $c_1\vek v_1 + c_2\vek v_2 = \vek x_0$ ger $c_1 + 3c_2 = 100$ och $c_1 - c_2 = 50$, så $c_2 = 12{,}5$ och $c_1 = 62{,}5$. Därmed är
+\begin{equation*}
+\vek x_k = A^k\vek x_0 = c_1\lambda_1^k\vek v_1 + c_2\lambda_2^k\vek v_2 = 62{,}5\cdot 1{,}2^k\kol{1\\1} + 12{,}5\cdot(-0{,}4)^k\kol{3\\-1}.
+\end{equation*}
+Kontroll: $k = 1$ ger $\skol{75 - 15\\75 + 5} = \skol{60\\80}$, som i Räkneövning 5.
+\item Termen med $(-0{,}4)^k$ går mot noll, så $\vek x_k\approx 62{,}5\cdot 1{,}2^k\skol{1\\1}$ för stora $k$.
+Populationen växer med $20$\,\% per år och kvoten mellan unga och vuxna närmar sig $1:1$, riktningen hos den dominanta egenvektorn.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}
+\begin{enumerate}
+\item Visa att similära matriser har samma karakteristiska polynom: om $B = S^{-1}AS$ så är $p_B = p_A$.
+\item Visa att $A$ och $A\T$ har samma egenvärden. Har de också samma egenvektorer?
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item $B - \lambda I = S^{-1}AS - \lambda S^{-1}S = S^{-1}(A - \lambda I)S$, så
+$\det(B - \lambda I) = \det(S^{-1})\det(A - \lambda I)\det S = \det(A - \lambda I)$.
+\item $\det(A\T - \lambda I) = \det\bigl((A - \lambda I)\T\bigr) = \det(A - \lambda I)$. Egenvektorerna är i allmänhet olika:
+$A = \kol{1&1\\0&2}$ har egenvektorn $\ee_1$ (med $\lambda = 1$), men $A\T\ee_1 = \skol{1\\1}$, så $\ee_1$ är inte egenvektor till $A\T$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

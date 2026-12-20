@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 10\\ Egenvärden, egenvektorer och diagonalisering}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 5.1--5.4 i kursboken. Det karakteristiska polynomet är $p_A(\lambda) = \det(A - \lambda I)$
+och egenrummet till egenvärdet $\lambda$ är $E_\lambda = \nollrum(A - \lambda I)$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Egenvärden och egenvektorer}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{4&1\\2&3}$. Avgör, utan att beräkna det karakteristiska polynomet, vilka av vektorerna
+\begin{equation*}
+\text{(a)}\ \kol{1\\1}\qquad \text{(b)}\ \kol{1\\-2}\qquad \text{(c)}\ \kol{1\\0}
+\end{equation*}
+som är egenvektorer till $A$, och ange i så fall egenvärdet.
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{1&2\\3&2}$.
+\begin{enumerate}
+\item Bestäm egenvärden och egenrum.
+\item Diagonalisera $A$, dvs bestäm en inverterbar matris $P$ och en diagonalmatris $D$ med $A = PDP^{-1}$.
+\item Bestäm en formel för $A^k$, $k = 1, 2, 3, \dots$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{4&-1&6\\2&1&6\\2&-1&8}$.
+\begin{enumerate}
+\item Visa att $p_A(\lambda) = -(\lambda - 2)^2(\lambda - 9)$. (Ledning: dra rad 1 från rad 2 och rad 3 i $A - \lambda I$.)
+\item Bestäm egenrummen och deras dimensioner.
+\item Är $A$ diagonaliserbar? Ange i så fall $P$ och $D$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Visa att $A = \kol{2&1&0\\0&3&1\\0&0&2}$ inte är diagonaliserbar.
+\end{exercise}
+
+\begin{exercise}
+Bestäm (de komplexa) egenvärdena och egenvektorerna till $A = \kol{1&-2\\1&3}$.
+\end{exercise}
+
+\begin{exercise}
+Antag att $A$ är en $3\times 3$-matris med egenvärdena $1$, $2$ och $3$.
+\begin{enumerate}
+\item Bestäm $\det A$ och spåret $\spar A$ (summan av diagonalelementen).
+\item Bestäm egenvärdena till $A^2$, $A^{-1}$ och $A^2 - 2A + I$.
+\item Beräkna $\det(A + I)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+För vilka reella $a$ är matriserna diagonaliserbara?
+\begin{equation*}
+\text{(a)}\ \kol{1&a\\0&1}\qquad\qquad \text{(b)}\ \kol{1&1\\0&a}
+\end{equation*}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+I befolkningsmodellen i Räkneövning 5 är $\vek x_{k+1} = A\vek x_k$ med
+\begin{equation*}
+A = \kol{0 & 1{,}2\\ 0{,}4 & 0{,}8},\qquad \vek x_0 = \kol{100\\50}.
+\end{equation*}
+\begin{enumerate}
+\item Bestäm egenvärden och egenvektorer till $A$.
+\item Skriv $\vek x_0$ som en linjärkombination av egenvektorerna och bestäm en formel för $\vek x_k$.
+\item Hur växer populationen på lång sikt, och vad blir den långsiktiga kvoten mellan unga och vuxna?
+\end{enumerate}
+\end{problem}
+
+\begin{problem}
+\begin{enumerate}
+\item Visa att similära matriser har samma karakteristiska polynom: om $B = S^{-1}AS$ så är $p_B = p_A$.
+\item Visa att $A$ och $A\T$ har samma egenvärden. Har de också samma egenvektorer?
+\end{enumerate}
+\end{problem}
+
+\end{document}

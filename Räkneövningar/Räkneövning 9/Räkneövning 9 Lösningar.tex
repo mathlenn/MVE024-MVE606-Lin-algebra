@@ -1,0 +1,206 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 9 -- Lösningsförslag\\ Linjära rum, matrisrepresentation och skalärproduktrum}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 4.4--4.7 i kursboken. $P_n$ betecknar det linjära rummet av polynom av grad högst $n$,
+och $[L]_{\mathcal C\leftarrow\mathcal B}$ betecknar matrisrepresentationen av $L$ i baserna $\mathcal B$ och $\mathcal C$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Linjära rum, underrum och baser}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör vilka av mängderna som är underrum. Ange dimensionen för de ändligdimensionella underrummen.
+\begin{enumerate}
+\item $\{p\in P_2 \st p(1) = 0\}$
+\item $\{p\in P_2 \st p(0) = 1\}$
+\item De symmetriska matriserna i $\R^{2\times 2}$
+\item $\{f \st f \text{ kontinuerlig på } [0,1] \text{ och } f(0) = f(1)\}$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Underrum: om $p(1) = q(1) = 0$ är $(\alpha p + \beta q)(1) = 0$. Polynomen kan skrivas $p(x) = (x - 1)(a + bx)$, så en bas är
+$(x - 1,\ x(x-1))$ och dimensionen är $2$.
+\item Inte underrum: nollpolynomet uppfyller inte $p(0) = 1$.
+\item Underrum: summor och multipler av symmetriska matriser är symmetriska. Varje symmetrisk matris är
+$\kol{a&b\\b&c} = a\kol{1&0\\0&0} + b\kol{0&1\\1&0} + c\kol{0&0\\0&1}$, så dimensionen är $3$.
+\item Underrum av samma skäl som i (a). Det är oändligdimensionellt.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+\begin{enumerate}
+\item Avgör om polynomen $1 + x$, $x + x^2$ och $1 + 2x + x^2$ är linjärt oberoende i $P_2$.
+\item Visa att $\mathcal B = (1 + x,\ 1 - x,\ x^2)$ är en bas för $P_2$ och bestäm komponenterna för $p(x) = 3 + x - 2x^2$ i $\mathcal B$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item De är beroende: $(1 + x) + (x + x^2) = 1 + 2x + x^2$.
+\item Komponentavbildningen i standardbasen $(1, x, x^2)$ överför frågan till $\R^3$: vektorerna
+$\skol{1\\1\\0}$, $\skol{1\\-1\\0}$, $\skol{0\\0\\1}$ har determinanten $\dett{1&1&0\\1&-1&0\\0&0&1} = -2\neq 0$ och är därför en bas.
+Ansatsen $a(1 + x) + b(1 - x) + cx^2 = 3 + x - 2x^2$ ger $a + b = 3$, $a - b = 1$ och $c = -2$, dvs $a = 2$, $b = 1$.
+Alltså $[p]_{\mathcal B} = \skol{2\\1\\-2}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm en bas för underrummet $U = \{p\in P_3 \st p(1) = 0 \text{ och } p'(1) = 0\}$ och dess dimension.
+\end{exercise}
+
+\begin{solution}
+Skriv $p(x) = a_0 + a_1x + a_2x^2 + a_3x^3$. Villkoren blir
+\begin{equation*}
+a_0 + a_1 + a_2 + a_3 = 0,\qquad a_1 + 2a_2 + 3a_3 = 0.
+\end{equation*}
+Systemet är på trappstegsform med fria variabler $a_2$ och $a_3$: $a_1 = -2a_2 - 3a_3$ och $a_0 = -a_1 - a_2 - a_3 = a_2 + 2a_3$. Alltså
+\begin{equation*}
+p(x) = a_2(1 - 2x + x^2) + a_3(2 - 3x + x^3),
+\end{equation*}
+och en bas är $\bigl((x-1)^2,\ (x-1)^2(x+2)\bigr)$. Dimensionen är $2$. (Villkoren betyder att $x = 1$ är ett dubbelt nollställe.)
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Matrisrepresentation och basbyte}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $L:P_2\to P_2$ ges av $L(p)(x) = (1 + x)p'(x)$ och låt $\mathcal B = (1, x, x^2)$.
+\begin{enumerate}
+\item Visa att $L$ är linjär och bestäm $[L]_{\mathcal B\leftarrow\mathcal B}$.
+\item Beräkna $L(p)$ för $p(x) = 3 - x + 4x^2$ med hjälp av matrisen, och kontrollera genom direkt räkning.
+\item Bestäm $\nollrum(L)$ och värderummet $R(L)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Derivering är linjär och multiplikation med $1 + x$ likaså. Kolonnerna är komponenterna för bilderna av basvektorerna:
+$L(1) = 0$, $L(x) = 1 + x$ och $L(x^2) = 2x(1 + x) = 2x + 2x^2$, så
+\begin{equation*}
+[L]_{\mathcal B\leftarrow\mathcal B} = \kol{0&1&0\\0&1&2\\0&0&2}.
+\end{equation*}
+\item $[p]_{\mathcal B} = \skol{3\\-1\\4}$ och $[L(p)]_{\mathcal B} = \skol{-1\\-1 + 8\\8} = \skol{-1\\7\\8}$, dvs $L(p) = -1 + 7x + 8x^2$.
+Direkt: $(1 + x)(-1 + 8x) = -1 + 7x + 8x^2$.
+\item $L(p) = 0$ precis när $p' = 0$, så $\nollrum(L)$ är de konstanta polynomen. Värderummet spänns upp av kolonnerna, dvs
+$R(L) = \spn\{1 + x,\ x + x^2\}$, med dimension $2$. (Rangsatsen: $1 + 2 = 3 = \dim P_2$.)
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $L:\R^2\to\R^2$ vara speglingen i linjen $y = x$ och låt $\mathcal D = (\vek d_1,\vek d_2)$ med $\vek d_1 = \skol{1\\1}$, $\vek d_2 = \skol{1\\-1}$.
+\begin{enumerate}
+\item Bestäm $[L]_{\mathcal E\leftarrow\mathcal E}$ i standardbasen $\mathcal E$.
+\item Bestäm basbytesmatrisen $S = [I]_{\mathcal E\leftarrow\mathcal D}$ och beräkna $[L]_{\mathcal D\leftarrow\mathcal D} = S^{-1}[L]_{\mathcal E\leftarrow\mathcal E}S$.
+\item Förklara resultatet geometriskt.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $L\skol{x\\y} = \skol{y\\x}$, så $[L]_{\mathcal E\leftarrow\mathcal E} = \kol{0&1\\1&0}$.
+\item Kolonnerna i $S$ är $\vek d_1$ och $\vek d_2$ uttryckta i standardbasen: $S = \kol{1&1\\1&-1}$, med $S^{-1} = \tfrac12\kol{1&1\\1&-1}$. Då är
+\begin{align*}
+[L]_{\mathcal D\leftarrow\mathcal D} &= \frac12\kol{1&1\\1&-1}\kol{0&1\\1&0}\kol{1&1\\1&-1}\\
+&= \frac12\kol{1&1\\1&-1}\kol{1&-1\\1&1} = \kol{1&0\\0&-1}.
+\end{align*}
+\item $\vek d_1$ ligger på speglingslinjen och avbildas på sig själv, medan $\vek d_2$ är vinkelrät mot linjen och byter riktning.
+I en bas anpassad efter avbildningen blir matrisen diagonal. Det är grundidén bakom diagonalisering i kapitel 5.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm matrisrepresentationen av transponeringen $T:\R^{2\times 2}\to\R^{2\times 2}$, $T(X) = X\T$, i basen
+$\mathcal B = (E_{11}, E_{12}, E_{21}, E_{22})$, där $E_{ij}$ har en etta på plats $(i,j)$ och nollor i övrigt.
+\end{exercise}
+
+\begin{solution}
+$T(E_{11}) = E_{11}$, $T(E_{12}) = E_{21}$, $T(E_{21}) = E_{12}$ och $T(E_{22}) = E_{22}$, så
+\begin{equation*}
+[T]_{\mathcal B\leftarrow\mathcal B} = \kol{1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1}.
+\end{equation*}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Skalärproduktrum}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör om formeln definierar en skalärprodukt på $\R^2$.
+\begin{enumerate}
+\item $\ip{\vek u}{\vek v} = u_1v_1 - u_2v_2$
+\item $\ip{\vek u}{\vek v} = 2u_1v_1 + u_1v_2 + u_2v_1 + u_2v_2$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Nej: $\ip{\ee_2}{\ee_2} = -1 < 0$, så formeln är inte positivt definit.
+\item Ja. Formeln är $\vek u\T A\vek v$ med den symmetriska matrisen $A = \kol{2&1\\1&1}$, så symmetri och linjäritet gäller. Dessutom är
+\begin{equation*}
+\ip{\vek u}{\vek u} = 2u_1^2 + 2u_1u_2 + u_2^2 = u_1^2 + (u_1 + u_2)^2 > 0 \quad\text{om } \vek u\neq\nollvek.
+\end{equation*}
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+På $P_2$ definieras skalärprodukten $\ip{p}{q} = \displaystyle\int_{-1}^{1}p(x)q(x)\,\d x$.
+\begin{enumerate}
+\item Beräkna $\ip{1}{x}$, $\ip{1}{x^2}$ och $\norm{x}$.
+\item Använd Gram--Schmidts metod på $(1, x, x^2)$ för att bestämma en ortogonal bas för $P_2$.
+\item Bestäm det polynom $q\in P_1$ som bäst approximerar $f(x) = x^3$ i normen $\norm{f - q}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\ip{1}{x} = \int_{-1}^1 x\,\d x = 0$ (udda integrand), $\ip{1}{x^2} = \tfrac23$ och $\norm{x}^2 = \int_{-1}^1x^2\,\d x = \tfrac23$, så $\norm{x} = \sqrt{2/3}$.
+\item $u_1 = 1$. Eftersom $\ip{x}{1} = 0$ blir $u_2 = x$. Slutligen, med $\ip{x^2}{x} = 0$ och $\ip{1}{1} = 2$,
+\begin{equation*}
+u_3 = x^2 - \frac{\ip{x^2}{1}}{\ip{1}{1}}\cdot 1 - \frac{\ip{x^2}{x}}{\ip{x}{x}}\,x = x^2 - \frac13.
+\end{equation*}
+(Detta är, så när som på normering, de första Legendrepolynomen.)
+\item Den bästa approximationen är den ortogonala projektionen på $P_1 = \spn\{1, x\}$, med den ortogonala basen $(1, x)$:
+\begin{equation*}
+q = \frac{\ip{x^3}{1}}{\ip{1}{1}}\cdot 1 + \frac{\ip{x^3}{x}}{\ip{x}{x}}\,x = 0 + \frac{2/5}{2/3}\,x = \frac35 x.
+\end{equation*}
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Använd Cauchy--Schwarz olikhet $\abs{\ip{u}{v}}\leq\norm{u}\norm{v}$ i lämpliga skalärproduktrum för att visa att
+\begin{enumerate}
+\item $(a + b + c)^2 \leq 3(a^2 + b^2 + c^2)$ för alla reella $a$, $b$, $c$,
+\item $\left(\displaystyle\int_0^1 f(x)\,\d x\right)^2 \leq \displaystyle\int_0^1 f(x)^2\,\d x$ för varje kontinuerlig funktion $f$ på $[0,1]$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Använd $\R^3$ med $\vek u = \skol{a\\b\\c}$ och $\vek v = \skol{1\\1\\1}$: $(\vek u\cdot\vek v)^2 \leq \norm{\vek u}^2\norm{\vek v}^2 = 3(a^2 + b^2 + c^2)$.
+\item Använd skalärprodukten $\ip{f}{g} = \int_0^1 fg\,\d x$ med $g = 1$, som har $\norm{g} = 1$: $\ip{f}{1}^2\leq\norm{f}^2\cdot 1$.
+\end{enumerate}
+\end{solution}
+
+\end{document}
