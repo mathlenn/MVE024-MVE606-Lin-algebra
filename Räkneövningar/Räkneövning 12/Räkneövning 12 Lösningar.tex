@@ -1,0 +1,179 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 12 -- Lösningsförslag\\ Singulärvärdesuppdelning och system av differentialekvationer}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 5.8--5.9 och 7.2 i kursboken. Singulärvärdesuppdelningen skrivs $A = U\Sigma V\T$ och
+pseudoinversen $A^+ = V_r\Sigma_r^{-1}U_r\T$, där $A = U_r\Sigma_rV_r\T$ är den kompakta SVD:n.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Singulärvärdesuppdelning}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{3&0\\4&5}$.
+\begin{enumerate}
+\item Bestäm singulärvärdena och en singulärvärdesuppdelning $A = U\Sigma V\T$.
+\item Bilden av enhetscirkeln under $\vek x\mapsto A\vek x$ är en ellips. Ange halvaxlarnas längder och riktningar.
+\item Bestäm $\max_{\vek x\neq\nollvek}\dfrac{\norm{A\vek x}}{\norm{\vek x}}$ och konditionstalet $\sigma_1/\sigma_2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $A\T A = \kol{25&20\\20&25}$ har egenvärdena $45$ och $5$ med egenvektorerna $\tfrac1{\sqrt2}\skol{1\\1}$ och $\tfrac1{\sqrt2}\skol{1\\-1}$.
+Singulärvärdena är $\sigma_1 = \sqrt{45} = 3\sqrt5$ och $\sigma_2 = \sqrt5$. Vänstersingulärvektorerna fås ur $\vek u_i = A\vek v_i/\sigma_i$:
+\begin{gather*}
+\vek u_1 = \frac{1}{3\sqrt5}\cdot\frac{1}{\sqrt2}\kol{3\\9} = \frac1{\sqrt{10}}\kol{1\\3},\\
+\vek u_2 = \frac{1}{\sqrt5}\cdot\frac1{\sqrt2}\kol{3\\-1} = \frac1{\sqrt{10}}\kol{3\\-1}.
+\end{gather*}
+Alltså
+\begin{equation*}
+A = \underbrace{\frac1{\sqrt{10}}\kol{1&3\\3&-1}}_{U}\underbrace{\kol{3\sqrt5&0\\0&\sqrt5}}_{\Sigma}\underbrace{\frac1{\sqrt2}\kol{1&1\\1&-1}}_{V\T}.
+\end{equation*}
+\item $V\T$ vrider (eller speglar) cirkeln till sig själv, $\Sigma$ sträcker den till en ellips och $U$ vrider ellipsen. Halvaxlarna har längderna
+$3\sqrt5$ i riktningen $\vek u_1 = \tfrac1{\sqrt{10}}\skol{1\\3}$ och $\sqrt5$ i riktningen $\vek u_2 = \tfrac1{\sqrt{10}}\skol{3\\-1}$.
+\item Den största förstoringen är $\sigma_1 = 3\sqrt5$ (för $\vek x = \vek v_1$) och konditionstalet är $\sigma_1/\sigma_2 = 3$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{3&0\\4&5}$ vara matrisen i Övning 1.
+\begin{enumerate}
+\item Bestäm den bästa approximationen $A_1$ av rang $1$, $A_1 = \sigma_1\vek u_1\vek v_1\T$.
+\item Beräkna $A - A_1$ och visa att $A - A_1 = \sigma_2\vek u_2\vek v_2\T$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $A_1 = 3\sqrt5\cdot\dfrac{1}{\sqrt{10}\sqrt2}\kol{1\\3}\kol{1&1} = \dfrac{3\sqrt5}{\sqrt{20}}\kol{1&1\\3&3} = \dfrac32\kol{1&1\\3&3}$.
+\item $A - A_1 = \kol{3 - \tfrac32 & -\tfrac32\\ 4 - \tfrac92 & 5 - \tfrac92} = \dfrac12\kol{3&-3\\-1&1}$, och
+$\sigma_2\vek u_2\vek v_2\T = \sqrt5\cdot\dfrac1{\sqrt{20}}\kol{3\\-1}\kol{1&-1} = \dfrac12\kol{3&-3\\-1&1}$.
+Felets största förstoring är $\sigma_2 = \sqrt5$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&1\\1&1\\1&1}$ och $\vek b = \skol{1\\2\\3}$.
+\begin{enumerate}
+\item Bestäm den kompakta SVD:n av $A$.
+\item Bestäm pseudoinversen $A^+$.
+\item Bestäm minstakvadratlösningen med minsta norm, $\hat{\vek x} = A^+\vek b$, och beskriv alla minstakvadratlösningar.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Alla kolonner är lika, så $\rang(A) = 1$ och $A = \skol{1\\1\\1}\kol{1&1} = \sqrt6\cdot\dfrac1{\sqrt3}\skol{1\\1\\1}\cdot\dfrac1{\sqrt2}\kol{1&1}$.
+Alltså är $\sigma_1 = \sqrt6$, $U_r = \tfrac1{\sqrt3}\skol{1\\1\\1}$ och $V_r = \tfrac1{\sqrt2}\skol{1\\1}$.
+\item $A^+ = V_r\Sigma_r^{-1}U_r\T = \dfrac{1}{\sqrt6}\cdot\dfrac{1}{\sqrt2\sqrt3}\kol{1\\1}\kol{1&1&1} = \dfrac16\kol{1&1&1\\1&1&1}$.
+\item $\hat{\vek x} = A^+\vek b = \tfrac16\skol{6\\6} = \skol{1\\1}$. Då är $A\hat{\vek x} = \skol{2\\2\\2}$, projektionen av $\vek b$ på $\kolrum(A)$
+(medelvärdet $2$ i varje komponent). Alla minstakvadratlösningar är $\hat{\vek x} + t\skol{1\\-1}$, dvs linjen $x_1 + x_2 = 2$, och $\hat{\vek x}$ är dess punkt närmast origo.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+\begin{enumerate}
+\item Visa att singulärvärdena till en symmetrisk matris är beloppen av dess egenvärden.
+\item Bestäm singulärvärdena till $A = \kol{1&2\\2&-2}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Om $A = PDP\T$ är $A\T A = A^2 = PD^2P\T$, så egenvärdena till $A\T A$ är $\lambda_i^2$ och singulärvärdena $\sqrt{\lambda_i^2} = \abs{\lambda_i}$.
+\item $p_A(\lambda) = (1 - \lambda)(-2 - \lambda) - 4 = \lambda^2 + \lambda - 6 = (\lambda + 3)(\lambda - 2)$. Singulärvärdena är $3$ och $2$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{System av differentialekvationer}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Lös begynnelsevärdesproblemet $\vek x'(t) = A\vek x(t)$, $\vek x(0) = \skol{3\\2}$, där $A = \kol{1&2\\3&2}$ är matrisen i Övning 2 i Räkneövning 10.
+Beskriv lösningens beteende då $t\to\infty$.
+\end{exercise}
+
+\begin{solution}
+Från Räkneövning 10 har $A$ egenvärdena $4$ och $-1$ med egenvektorerna $\skol{2\\3}$ och $\skol{1\\-1}$. Den allmänna lösningen är
+\begin{equation*}
+\vek x(t) = c_1\e^{4t}\kol{2\\3} + c_2\e^{-t}\kol{1\\-1}.
+\end{equation*}
+Begynnelsevillkoret ger $2c_1 + c_2 = 3$ och $3c_1 - c_2 = 2$, så $c_1 = c_2 = 1$ och
+\begin{equation*}
+\vek x(t) = \e^{4t}\kol{2\\3} + \e^{-t}\kol{1\\-1}.
+\end{equation*}
+Den första termen dominerar: $\norm{\vek x(t)}\to\infty$ och $\vek x(t)$ blir alltmer parallell med $\skol{2\\3}$. Origo är en instabil jämvikt (en sadelpunkt).
+\end{solution}
+
+\begin{exercise}
+Två tankar är förbundna så att saltmängderna $x_1(t)$ och $x_2(t)$ (kg) uppfyller
+\begin{equation*}
+\left\{\begin{aligned} x_1' &= -2x_1 + x_2\\ x_2' &= x_1 - 2x_2\end{aligned}\right.
+\qquad x_1(0) = 4,\quad x_2(0) = 0.
+\end{equation*}
+Lös systemet och tolka de två egenmoderna.
+\end{exercise}
+
+\begin{solution}
+$A = \kol{-2&1\\1&-2}$ är symmetrisk med egenvärdena $-1$ (egenvektor $\skol{1\\1}$) och $-3$ (egenvektor $\skol{1\\-1}$). Ansatsen
+$\vek x(t) = c_1\e^{-t}\skol{1\\1} + c_2\e^{-3t}\skol{1\\-1}$ och begynnelsevillkoret ger $c_1 + c_2 = 4$ och $c_1 - c_2 = 0$, så $c_1 = c_2 = 2$:
+\begin{equation*}
+x_1(t) = 2\e^{-t} + 2\e^{-3t},\qquad x_2(t) = 2\e^{-t} - 2\e^{-3t}.
+\end{equation*}
+Moden $\skol{1\\1}$ beskriver den totala saltmängden, som avtar som $\e^{-t}$. Moden $\skol{1\\-1}$ beskriver skillnaden mellan tankarna, som utjämnas snabbare, som $\e^{-3t}$.
+\end{solution}
+
+\begin{exercise}
+Den dämpade svängningsekvationen $y'' + 2y' + 5y = 0$ skrivs som ett system med $\vek x = \skol{y\\y'}$.
+\begin{enumerate}
+\item Bestäm matrisen $A$ i $\vek x' = A\vek x$ och dess egenvärden.
+\item Avgör om jämvikten $\vek x = \nollvek$ är stabil och beskriv lösningarna kvalitativt.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $x_1' = y' = x_2$ och $x_2' = y'' = -5x_1 - 2x_2$, så $A = \kol{0&1\\-5&-2}$.
+$p_A(\lambda) = \lambda^2 + 2\lambda + 5$, med rötterna $\lambda = -1\pm 2\i$.
+\item Realdelen $-1$ är negativ, så alla lösningar går mot noll: jämvikten är asymptotiskt stabil. Imaginärdelen $\pm 2$ ger svängningar, och lösningarna är
+$y(t) = \e^{-t}(C_1\cos 2t + C_2\sin 2t)$; i fasplanet $(y, y')$ är banorna spiraler in mot origo.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $A\in\R^{m\times n}$ ha den kompakta SVD:n $A = U_r\Sigma_rV_r\T$.
+\begin{enumerate}
+\item Visa att $AA^+ = U_rU_r\T$, dvs den ortogonala projektionen på $\kolrum(A)$.
+\item Visa att $A^+ = A^{-1}$ om $A$ är kvadratisk och inverterbar.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item $AA^+ = U_r\Sigma_rV_r\T V_r\Sigma_r^{-1}U_r\T = U_r\Sigma_r\Sigma_r^{-1}U_r\T = U_rU_r\T$, eftersom $V_r\T V_r = I$.
+Kolonnerna i $U_r$ är en ON-bas för $\kolrum(A)$, så $U_rU_r\T$ är projektionen på $\kolrum(A)$ (sats 4.8).
+\item Då är $r = n$, och $U = U_r$, $V = V_r$ är kvadratiska ortogonala matriser. Alltså är
+$A^+A = V\Sigma^{-1}U\T U\Sigma V\T = I$, så $A^+ = A^{-1}$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

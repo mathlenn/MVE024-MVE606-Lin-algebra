@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 13 -- Lösningsförslag\\ LU-, Cholesky- och QR-faktorisering}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 6.1--6.3 i kursboken. I LU-faktoriseringen $A = LU$ (eller $PA = LU$ med radbyten) har $L$ ettor på diagonalen.
+I Cholesky-faktoriseringen $A = LL\T$ har $L$ positiv diagonal, och i den tunna QR-faktoriseringen $A = QR$ är $Q\T Q = I$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{LU-faktorisering}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{2&1&1\\4&3&3\\8&7&9}$.
+\begin{enumerate}
+\item Bestäm LU-faktoriseringen av $A$ genom att spara multiplikatorerna i Gausseliminationen.
+\item Lös $A\vek x = \vek b$ med $\vek b = \skol{4\\10\\24}$ genom framåt- och bakåtsubstitution.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{-4}{2}]{2,1,1; 4,3,3; 8,7,9}
+\radekv
+\gauss*[\radop{2}{3}{-3}{1}]{2,1,1; 0,1,1; 0,3,5}
+\radekv
+\gauss*{2,1,1; 0,1,1; 0,0,2} = U.
+\end{align*}
+Multiplikatorerna är $\ell_{21} = 2$, $\ell_{31} = 4$ och $\ell_{32} = 3$ (talen som subtraherades, dvs faktorerna i cirklarna med ombytt tecken), så
+\begin{equation*}
+L = \kol{1&0&0\\2&1&0\\4&3&1},\qquad U = \kol{2&1&1\\0&1&1\\0&0&2}.
+\end{equation*}
+\item Framåtsubstitution i $L\vek y = \vek b$: $y_1 = 4$, $y_2 = 10 - 2\cdot 4 = 2$, $y_3 = 24 - 4\cdot 4 - 3\cdot 2 = 2$.
+Bakåtsubstitution i $U\vek x = \vek y$: $x_3 = 1$, $x_2 = 2 - x_3 = 1$, $x_1 = \tfrac12(4 - x_2 - x_3) = 1$. Alltså $\vek x = \skol{1\\1\\1}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm en faktorisering $PA = LU$ med partiell pivotering (i varje steg väljs det element i kolonnen som har störst belopp som pivotelement) för
+\begin{equation*}
+A = \kol{1&2&0\\2&2&4\\1&3&1}.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+Kolonn 1: det största elementet är $2$ i rad 2, så rad 1 och 2 byter plats. Därefter elimineras med multiplikatorerna $\tfrac12$ och $\tfrac12$:
+\begin{align*}
+\gauss*[\radbyte{1}{2}{1}]{1,2,0; 2,2,4; 1,3,1}
+&\radekv
+\gauss*[\radop{1}{2}{-\tfrac12}{1}\radop{1}{3}{-\tfrac12}{2}]{2,2,4; 1,2,0; 1,3,1}
+\radekv
+\gauss*[\radbyte{2}{3}{1}]{2,2,4; 0,1,-2; 0,2,-1}\\
+&\radekv
+\gauss*[\radop{2}{3}{-\tfrac12}{1}]{2,2,4; 0,2,-1; 0,1,-2}
+\radekv
+\gauss*{2,2,4; 0,2,-1; 0,0,-\tfrac32} = U.
+\end{align*}
+I kolonn 2 är $2 > 1$, så rad 2 och 3 byter plats; multiplikatorerna i kolonn 1 följer med i bytet. Resultatet är
+\begin{equation*}
+P = \kol{0&1&0\\0&0&1\\1&0&0},\qquad
+L = \kol{1&0&0\\ \tfrac12&1&0\\ \tfrac12&\tfrac12&1},\qquad
+U = \kol{2&2&4\\0&2&-1\\0&0&-\tfrac32}.
+\end{equation*}
+$PA$ innehåller raderna $2, 3, 1$ ur $A$, och man kontrollerar att $LU = PA$.
+\end{solution}
+
+\begin{exercise}
+\begin{enumerate}
+\item Visa att $A = \kol{0&1\\1&1}$ saknar LU-faktorisering (utan radbyten), men att $PA$ har en för en lämplig permutationsmatris $P$.
+\item Systemet $\kol{\varepsilon&1\\1&1}\vek x = \kol{1\\2}$ med $\varepsilon = 10^{-20}$ löses i flyttal med ungefär $16$ siffrors noggrannhet.
+Förklara vad som går fel om man eliminerar utan pivotering, och varför partiell pivotering hjälper.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Om $\kol{0&1\\1&1} = \kol{1&0\\\ell&1}\kol{u_{11}&u_{12}\\0&u_{22}}$ så ger elementet $(1,1)$ att $u_{11} = 0$, men elementet $(2,1)$ ger $\ell u_{11} = 1$, en motsägelse.
+Med $P = \kol{0&1\\1&0}$ är $PA = \kol{1&1\\0&1}$, som redan är övre triangulär: $L = I$, $U = PA$.
+\item Utan pivotering blir multiplikatorn $1/\varepsilon = 10^{20}$ och rad 2 blir $\kol{0 & 1 - 10^{20} \mid 2 - 10^{20}}$. I flyttal avrundas båda talen till $-10^{20}$,
+så $x_2 = 1$ och därefter $x_1 = (1 - x_2)/\varepsilon = 0$. Den exakta lösningen är däremot $x_1 \approx 1$, $x_2\approx 1$.
+Med partiell pivotering byts raderna först; multiplikatorn blir $\varepsilon$, och vi får $x_2 \approx 1$ och $x_1 = 2 - x_2 \approx 1$, med full noggrannhet.
+Pivotering håller multiplikatorerna $\leq 1$ till beloppet så att avrundningsfel inte förstärks.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Cholesky- och QR-faktorisering}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+\begin{enumerate}
+\item Bestäm Cholesky-faktoriseringen $A = LL\T$ av $A = \kol{4&2&-2\\2&10&2\\-2&2&6}$.
+\item Förklara varför $B = \kol{1&2\\2&1}$ saknar Cholesky-faktorisering.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Vi jämför elementen i $A$ och $LL\T$ kolonn för kolonn, med $L = \kol{\ell_{11}&0&0\\ \ell_{21}&\ell_{22}&0\\ \ell_{31}&\ell_{32}&\ell_{33}}$:
+\begin{itemize}
+\item kolonn 1: $\ell_{11} = \sqrt{4} = 2$, $\ell_{21} = 2/\ell_{11} = 1$, $\ell_{31} = -2/\ell_{11} = -1$,
+\item kolonn 2: $\ell_{22} = \sqrt{10 - \ell_{21}^2} = 3$, $\ell_{32} = (2 - \ell_{31}\ell_{21})/\ell_{22} = 1$,
+\item kolonn 3: $\ell_{33} = \sqrt{6 - \ell_{31}^2 - \ell_{32}^2} = 2$.
+\end{itemize}
+Alltså $L = \kol{2&0&0\\1&3&0\\-1&1&2}$.
+\item En symmetrisk matris har en Cholesky-faktorisering precis när den är positivt definit (sats 6.1). $B$ har egenvärdena $3$ och $-1$ och är alltså indefinit.
+Konkret ger algoritmen $\ell_{11} = 1$, $\ell_{21} = 2$ och $\ell_{22}^2 = 1 - 4 = -3 < 0$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&3\\2&3\\2&0}$ och $\vek b = \skol{1\\2\\3}$.
+\begin{enumerate}
+\item Bestäm den tunna QR-faktoriseringen av $A$ med Gram--Schmidts metod.
+\item Bestäm minstakvadratlösningen till $A\vek x = \vek b$ genom att lösa $R\vek x = Q\T\vek b$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $r_{11} = \norm{\vek a_1} = 3$ och $\vek q_1 = \tfrac13\skol{1\\2\\2}$. Sedan är $r_{12} = \vek q_1\cdot\vek a_2 = \tfrac13(3 + 6 + 0) = 3$ och
+\begin{equation*}
+\vek a_2 - r_{12}\vek q_1 = \kol{3\\3\\0} - \kol{1\\2\\2} = \kol{2\\1\\-2},\qquad r_{22} = 3,\qquad \vek q_2 = \frac13\kol{2\\1\\-2}.
+\end{equation*}
+Alltså $Q = \dfrac13\kol{1&2\\2&1\\2&-2}$ och $R = \kol{3&3\\0&3}$.
+\item $Q\T\vek b = \tfrac13\skol{1 + 4 + 6\\ 2 + 2 - 6} = \skol{11/3\\ -2/3}$. Bakåtsubstitution i $R\vek x = Q\T\vek b$: $x_2 = -\tfrac29$ och
+$x_1 = \tfrac13\left(\tfrac{11}3 - 3x_2\right) = \tfrac{13}{9}$. Alltså $\hat{\vek x} = \tfrac19\skol{13\\-2}$.
+(Normalekvationerna $A\T A\vek x = A\T\vek b$ ger samma svar, men QR undviker att bilda $A\T A$, vars konditionstal är kvadraten på $A$:s.)
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Kostnad och känslighet}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+LU-faktorisering av en $n\times n$-matris kostar ungefär $\tfrac23n^3$ flyttalsoperationer, och framåt- respektive bakåtsubstitution kostar ungefär $n^2$ operationer var.
+\begin{enumerate}
+\item Uppskatta antalet operationer för att lösa $A\vek x = \vek b_k$, $k = 1,\dots,100$, med $n = 1000$ om man (i) gör om Gausseliminationen för varje högerled, (ii) LU-faktoriserar en gång.
+\item Varför beräknar man nästan aldrig $A^{-1}$ för att lösa ett system?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item (i) $100\cdot\tfrac23\cdot 10^9\approx 6{,}7\cdot10^{10}$. (ii) $\tfrac23\cdot 10^9 + 100\cdot 2\cdot 10^6 \approx 8{,}7\cdot10^8$, ungefär $75$ gånger färre.
+\item Att beräkna $A^{-1}$ kostar ungefär $2n^3$ operationer, tre gånger mer än LU, och multiplikationen $A^{-1}\vek b$ kostar lika mycket som de två substitutionerna. Dessutom är lösning via LU med pivotering i regel noggrannare.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&1\\1&1{,}0001}$. Lös $A\vek x = \vek b$ för $\vek b = \skol{2\\2{,}0001}$ och för $\vek b = \skol{2\\2{,}0002}$. Förklara resultatet.
+\end{exercise}
+
+\begin{solution}
+Subtraktion av rad 1 från rad 2 ger $0{,}0001\,x_2 = b_2 - 2$. För det första högerledet är $x_2 = 1$, $x_1 = 1$; för det andra är $x_2 = 2$, $x_1 = 0$.
+En relativ ändring av $\vek b$ på ungefär $3\cdot10^{-5}$ ger en ändring av lösningen av storleksordningen $1$. Matrisen är nästan singulär (kolonnerna är nästan parallella),
+och konditionstalet $\sigma_1/\sigma_2\approx 4\cdot 10^4$ mäter hur mycket relativa fel i data kan förstärkas.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $A\in\R^{m\times n}$ ha full kolonnrang och den tunna QR-faktoriseringen $A = QR$.
+\begin{enumerate}
+\item Visa att $R$ är inverterbar.
+\item Visa att normalekvationerna $A\T A\vek x = A\T\vek b$ är ekvivalenta med $R\vek x = Q\T\vek b$.
+\item Visa att $A\T A = R\T R$. Vilken faktorisering av $A\T A$ är detta?
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Om $R\vek x = \nollvek$ är $A\vek x = QR\vek x = \nollvek$, så $\vek x = \nollvek$ eftersom $A$ har full kolonnrang. Den kvadratiska matrisen $R$ har alltså trivialt nollrum.
+\item $A\T A = R\T Q\T QR = R\T R$ och $A\T\vek b = R\T Q\T\vek b$. Normalekvationerna blir $R\T R\vek x = R\T Q\T\vek b$, och eftersom $R\T$ är inverterbar är detta ekvivalent med $R\vek x = Q\T\vek b$.
+\item Se (b). Eftersom $R$ är övre triangulär med positiv diagonal är $A\T A = R\T R$ Cholesky-faktoriseringen av $A\T A$, med $L = R\T$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

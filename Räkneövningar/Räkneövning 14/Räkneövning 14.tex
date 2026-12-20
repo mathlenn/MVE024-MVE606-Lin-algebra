@@ -1,0 +1,96 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 14\\ Iterativa metoder och numeriska egenvärdesmetoder}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 6.4--6.9 i kursboken. Räkningarna är tänkta att göras för hand eller med miniräknare;
+motsvarande algoritmer implementeras i laboration 4. Spektralradien betecknas $\rho(G) = \max\abs{\lambda}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Jacobi och Gauss--Seidel}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{4&1&0\\1&4&1\\0&1&4},\qquad \vek b = \kol{5\\6\\5}.
+\end{equation*}
+\begin{enumerate}
+\item Visa att $A$ är strängt diagonaldominant och att $\vek x^* = \skol{1\\1\\1}$ är den exakta lösningen.
+\item Gör två iterationer med Jacobis metod med start i $\vek x^0 = \nollvek$.
+\item Gör två iterationer med Gauss--Seidels metod med start i $\vek x^0 = \nollvek$.
+\item Jämför felen $\norm{\vek x^2 - \vek x^*}_\infty$ för de två metoderna.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{1&2\\3&1}$.
+\begin{enumerate}
+\item Bestäm Jacobis iterationsmatris $B_J = -D^{-1}(A - D)$, där $D$ är diagonalen i $A$, och dess spektralradie. Konvergerar Jacobis metod?
+\item Hur kan ekvationerna i systemet $A\vek x = \vek b$ ordnas om så att Jacobis metod säkert konvergerar?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Lös $A\vek x = \vek b$ med $A = \kol{4&1\\1&3}$ och $\vek b = \skol{1\\2}$ med konjugerade gradient-metoden, med start i $\vek x^0 = \nollvek$.
+Visa att metoden ger den exakta lösningen efter två steg.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Potensmetoden och dess varianter}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{2&1\\1&2}$ och $\vek x^0 = \skol{1\\0}$.
+\begin{enumerate}
+\item Beräkna $\vek x^k = A^k\vek x^0$ för $k = 1, 2, 3$ (utan normering) och Rayleighkvoterna $R_A(\vek x^k)$.
+\item Mot vilket egenvärde och vilken egenriktning konvergerar metoden, och med vilken faktor minskar felet i riktningen per steg?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+För matrisen i Övning 4 används inversa potensmetoden med skiftet $\mu = 0{,}9$, dvs potensmetoden tillämpad på $(A - \mu I)^{-1}$.
+\begin{enumerate}
+\item Bestäm egenvärdena till $(A - \mu I)^{-1}$.
+\item Mot vilket egenvärde till $A$ konvergerar metoden, och hur snabbt?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Förklara vad som händer om potensmetoden används på
+\begin{enumerate}
+\item $A = \kol{0&1\\1&0}$ med $\vek x^0 = \skol{1\\0}$,
+\item $A = \kol{2&1\\1&2}$ med $\vek x^0 = \skol{1\\-1}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Gör ett steg av QR-iterationen ($A_0 = A = Q_0R_0$, $A_1 = R_0Q_0$) för $A = \kol{2&1\\1&2}$. Jämför diagonalelementen i $A_1$ med egenvärdena.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+En iterativ metod $\vek x^{k+1} = G\vek x^k + \vek c$ har felet $\vek e^k = \vek x^k - \vek x^*$, där $\vek x^* = G\vek x^* + \vek c$.
+\begin{enumerate}
+\item Visa att $\vek e^{k} = G^k\vek e^0$.
+\item Antag att $G$ är diagonaliserbar. Visa att $\vek e^k\to\nollvek$ för varje $\vek e^0$ om och endast om $\rho(G) < 1$.
+\item Om $\rho(G) = 0{,}9$, ungefär hur många iterationer krävs för att minska felet med en faktor $10^{-6}$?
+\end{enumerate}
+\end{problem}
+
+\end{document}
