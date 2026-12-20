@@ -1,0 +1,228 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/gausselim}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/tenta}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Övningstenta 1 -- Lösningsförslag\\ MVE024/MVE611 Linjär algebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\noindent\textbf{Skrivtid:} 4 timmar. \textbf{Hjälpmedel:} inga (kursens formelblad bifogas).\\
+\textbf{Poäng:} Del A omfattar 30 poäng och del B 20 poäng, totalt 50 poäng.
+Betygsgränser: 20 poäng för betyg 3, 30 poäng för betyg 4 och 40 poäng för betyg 5.
+Bonuspoäng från kursens frivilliga moment räknas in i del A.\\
+Alla svar ska motiveras och beräkningar redovisas så att de är lätta att följa.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del A}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+Låt $P = (1,2,0)$, $Q = (2,0,1)$ och $R = (0,1,2)$.
+\begin{enumerate}
+\item Bestäm en ekvation för planet $\Pi$ genom $P$, $Q$ och $R$. \poang{2}
+\item Bestäm avståndet från punkten $S = (2,2,2)$ till $\Pi$ och den punkt i $\Pi$ som ligger närmast $S$. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item $\vAB{PQ} = \skol{1\\-2\\1}$ och $\vAB{PR} = \skol{-1\\-1\\2}$ ger normalen
+$\vAB{PQ}\times\vAB{PR} = \skol{(-2)\cdot 2 - 1\cdot(-1)\\ 1\cdot(-1) - 1\cdot 2\\ 1\cdot(-1) - (-2)(-1)} = \skol{-3\\-3\\-3}$. Med $\vek n = \skol{1\\1\\1}$ och punkten $P$ blir planet
+$x + y + z = 3$. (Kontroll: $Q$ och $R$ ger också $3$.)
+\item Med $Q_0 = (3,0,0)\in\Pi$ är $\vAB{Q_0S} = \skol{-1\\2\\2}$ och $\vAB{Q_0S}\cdot\vek n = 3$. Avståndet är $\dfrac{3}{\abs{\vek n}} = \dfrac{3}{\sqrt3} = \sqrt3$, och den närmaste punkten är
+$\vAB{OS} - \dfrac{3}{3}\vek n = \skol{1\\1\\1}$, dvs $(1,1,1)$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+Bestäm för alla värden på konstanterna $a$ och $b$ antalet lösningar till systemet
+\begin{equation*}
+\left\{\begin{aligned}
+x + 2y + z &= 1\\
+2x + 5y + 3z &= 3\\
+x + 3y + az &= b
+\end{aligned}\right.
+\end{equation*}
+Ange lösningarna i det fall då systemet har oändligt många lösningar. \poang{5}
+\end{uppgift}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,1,1; 2,5,3,3; 1,3,a,b}
+&\radekv
+\gauss[\radop{2}{3}{-1}{1}]{1,2,1,1; 0,1,1,1; 0,1,a-1,b-1}\\
+&\radekv
+\gauss[\pivot{1}{1}\pivot{2}{2}\mojligpivot{3}{3}]{1,2,1,1; 0,1,1,1; 0,0,a-2,b-2}.
+\end{align*}
+\begin{itemize}
+\item $a\neq 2$: tre pivotelement, entydig lösning.
+\item $a = 2$, $b\neq 2$: sista raden är $0 = b - 2\neq 0$, ingen lösning.
+\item $a = 2$, $b = 2$: $z = t$ fri, $y = 1 - t$ och $x = 1 - 2y - z = -1 + t$, dvs oändligt många lösningar
+\begin{equation*}
+\losning{x\\y\\z}{-1\\1\\0}{t}{1\\-1\\1}.
+\end{equation*}
+\end{itemize}
+\end{solution}
+
+\begin{uppgift}
+Låt $A = \kol{1&2&0&1\\2&4&1&3\\1&2&1&2}$.
+Bestäm en bas för nollrummet $\nollrum(A)$, en bas för kolonnrummet $\kolrum(A)$ samt $\rang(A)$. Kontrollera ditt svar med rangsatsen. \poang{5}
+\end{uppgift}
+
+\begin{solution}
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,0,1; 2,4,1,3; 1,2,1,2}
+\radekv
+\gauss*[\radop{2}{3}{-1}{1}]{1,2,0,1; 0,0,1,1; 0,0,1,1}
+\radekv
+\gauss*[\pivoter]{1,2,0,1; 0,0,1,1; 0,0,0,0}.
+\end{align*}
+Pivotkolonnerna är 1 och 3, så $\rang(A) = 2$ och en bas för $\kolrum(A)$ är $\skol{1\\2\\1}$, $\skol{0\\1\\1}$ (kolonnerna i $A$).
+Med $x_2 = s$, $x_4 = t$ blir $x_3 = -t$ och $x_1 = -2s - t$, så en bas för $\nollrum(A)$ är $\skol{-2\\1\\0\\0}$, $\skol{-1\\0\\-1\\1}$.
+Rangsatsen: $2 + 2 = 4$ = antalet kolonner.
+\end{solution}
+
+\begin{uppgift}
+Låt $A = \kol{1&0&1\\1&1&0\\0&1&1}$.
+\begin{enumerate}
+\item Beräkna $A^{-1}$. \poang{3}
+\item Beräkna $\det(2A^{-1}A\T)$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item
+\begin{align*}
+\gauss*[\streck{3}\radop{1}{2}{-1}{1}]{1,0,1,1,0,0; 1,1,0,0,1,0; 0,1,1,0,0,1}
+&\radekv
+\gauss*[\streck{3}\radop{2}{3}{-1}{1}]{1,0,1,1,0,0; 0,1,-1,-1,1,0; 0,1,1,0,0,1}\\
+&\radekv
+\gauss*[\streck{3}\radmult{3}{\tfrac12}]{1,0,1,1,0,0; 0,1,-1,-1,1,0; 0,0,2,1,-1,1}\\
+&\radekv
+\gauss*[\streck{3}\radop{3}{1}{-1}{2}\radop{3}{2}{1}{1}]{1,0,1,1,0,0; 0,1,-1,-1,1,0; 0,0,1,\tfrac12,-\tfrac12,\tfrac12}\\
+&\radekv
+\gauss*[\streck{3}]{1,0,0,\tfrac12,\tfrac12,-\tfrac12; 0,1,0,-\tfrac12,\tfrac12,\tfrac12; 0,0,1,\tfrac12,-\tfrac12,\tfrac12}.
+\end{align*}
+Alltså $A^{-1} = \dfrac12\kol{1&1&-1\\-1&1&1\\1&-1&1}$. (Kontroll: $AA^{-1} = I$.)
+\item $\det A = 1\cdot(1 - 0) - 0 + 1\cdot(1 - 0) = 2$. Då är
+$\det(2A^{-1}A\T) = 2^3\cdot\dfrac{1}{\det A}\cdot\det A = 8$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+Anpassa en rät linje $y = c_0 + c_1t$ till datapunkterna $(-1, 0)$, $(0, 1)$, $(1, 3)$ och $(2, 4)$ med minstakvadratmetoden. \poang{5}
+\end{uppgift}
+
+\begin{solution}
+$A = \kol{1&-1\\1&0\\1&1\\1&2}$, $\vek y = \skol{0\\1\\3\\4}$, $A\T A = \kol{4&2\\2&6}$ och $A\T\vek y = \skol{8\\11}$. Normalekvationerna ger
+\begin{equation*}
+\kol{c_0\\c_1} = \frac{1}{20}\kol{6&-2\\-2&4}\kol{8\\11} = \frac1{20}\kol{26\\28} = \kol{1{,}3\\1{,}4}.
+\end{equation*}
+Linjen är $y = 1{,}3 + 1{,}4t$.
+\end{solution}
+
+\begin{uppgift}
+Låt $A = \kol{4&-2\\1&1}$.
+\begin{enumerate}
+\item Diagonalisera $A$, dvs bestäm $P$ och $D$ med $A = PDP^{-1}$. \poang{3}
+\item Beräkna $A^5\skol{3\\2}$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item $p_A(\lambda) = (4 - \lambda)(1 - \lambda) + 2 = \lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3)$.
+$A - 2I = \kol{2&-2\\1&-1}$ ger egenvektorn $\skol{1\\1}$, och $A - 3I = \kol{1&-2\\1&-2}$ ger $\skol{2\\1}$. Alltså $P = \kol{1&2\\1&1}$, $D = \kol{2&0\\0&3}$.
+\item $\skol{3\\2} = \skol{1\\1} + \skol{2\\1}$, så $A^5\skol{3\\2} = 2^5\skol{1\\1} + 3^5\skol{2\\1} = \skol{32 + 486\\ 32 + 243} = \skol{518\\275}$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del B}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+Låt $Q(\vek x) = 5x_1^2 + 5x_2^2 + 2x_3^2 + 8x_1x_2$.
+\begin{enumerate}
+\item Bestäm ett ortogonalt variabelbyte $\vek x = P\vek y$ som överför $Q$ till en form utan blandade termer. \poang{3}
+\item Bestäm största och minsta värdet av $Q$ på enhetssfären $\norm{\vek x} = 1$ och avgör vilken sorts yta $Q(\vek x) = 9$ är. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item $Q = \vek x\T A\vek x$ med $A = \kol{5&4&0\\4&5&0\\0&0&2}$. Blocket $\kol{5&4\\4&5}$ har egenvärdena $9$ och $1$ med egenvektorerna $\skol{1\\1}$ och $\skol{1\\-1}$,
+och $\ee_3$ är en egenvektor med egenvärdet $2$. Med
+\begin{equation*}
+P = \kol{\tfrac1{\sqrt2}&\tfrac1{\sqrt2}&0\\ \tfrac1{\sqrt2}&-\tfrac1{\sqrt2}&0\\ 0&0&1}
+\end{equation*}
+blir $Q = 9y_1^2 + y_2^2 + 2y_3^2$.
+\item På enhetssfären är $Q$ Rayleighkvoten, så maximum är $9$ (i $\pm\tfrac1{\sqrt2}\skol{1\\1\\0}$) och minimum $1$ (i $\pm\tfrac1{\sqrt2}\skol{1\\-1\\0}$).
+Alla egenvärden är positiva, så $Q = 9$, dvs $y_1^2 + \tfrac{y_2^2}{9} + \tfrac{y_3^2}{9/2} = 1$, är en ellipsoid med halvaxlarna $1$, $3$ och $3/\sqrt2$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+Låt $L:P_2\to P_2$ ges av $L(p)(x) = p(x+1) - p(x)$.
+\begin{enumerate}
+\item Visa att $L$ är linjär och bestäm matrisen för $L$ i basen $(1, x, x^2)$. \poang{2}
+\item Bestäm $\nollrum(L)$ och värderummet $R(L)$. \poang{1}
+\item Bestäm egenvärdena till $L$. Är $L$ diagonaliserbar? \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item $L(\alpha p + \beta q)(x) = \alpha p(x+1) + \beta q(x+1) - \alpha p(x) - \beta q(x) = \alpha L(p)(x) + \beta L(q)(x)$.
+$L(1) = 0$, $L(x) = 1$ och $L(x^2) = (x+1)^2 - x^2 = 1 + 2x$, så matrisen är $\kol{0&1&1\\0&0&2\\0&0&0}$.
+\item $\nollrum(L)$ består av de konstanta polynomen, och $R(L) = \spn\{1,\ 1 + 2x\} = P_1$.
+\item Matrisen är triangulär med nollor på diagonalen, så det enda egenvärdet är $0$, med algebraisk multiplicitet $3$. Egenrummet $\nollrum(L)$ är endimensionellt, så $L$ är inte diagonaliserbar.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+Låt $A = \kol{2&1&0\\4&3&1\\0&2&3}$ och $\vek b = \skol{3\\8\\5}$.
+\begin{enumerate}
+\item Bestäm LU-faktoriseringen av $A$ och använd den för att lösa $A\vek x = \vek b$. \poang{3}
+\item Bestäm spektralradien för Jacobis iterationsmatris $B_J = -D^{-1}(A - D)$. Konvergerar Jacobis metod för detta system? Ungefär hur många iterationer krävs för att minska felet med en faktor $10^{6}$? \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item Elimination med multiplikatorerna $\ell_{21} = 2$, $\ell_{31} = 0$ och $\ell_{32} = 2$ ger
+\begin{equation*}
+L = \kol{1&0&0\\2&1&0\\0&2&1},\qquad U = \kol{2&1&0\\0&1&1\\0&0&1}.
+\end{equation*}
+$L\vek y = \vek b$ ger $\vek y = \skol{3\\2\\1}$ och $U\vek x = \vek y$ ger $\vek x = \skol{1\\1\\1}$.
+\item $D = \diag(2,3,3)$ och $B_J = \kol{0&-\tfrac12&0\\-\tfrac43&0&-\tfrac13\\0&-\tfrac23&0}$, med $\det(B_J - \lambda I) = -\lambda^3 + \tfrac89\lambda$.
+Egenvärdena är $0$ och $\pm\tfrac{2\sqrt2}{3}$, så $\rho(B_J) = \tfrac{2\sqrt2}{3}\approx 0{,}943 < 1$ och metoden konvergerar (trots att $A$ inte är diagonaldominant).
+Felet avtar ungefär som $0{,}943^k$, och $k\approx\dfrac{6\ln 10}{-\ln 0{,}943}\approx 235$ iterationer.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+\begin{enumerate}
+\item Definiera vad som menas med att vektorerna $\vek v_1,\dots,\vek v_p\in\R^n$ är linjärt oberoende. \poang{1}
+\item Visa att om $A\vek u = \lambda\vek u$ och $A\vek v = \mu\vek v$ med $\vek u,\vek v\neq\nollvek$ och $\lambda\neq\mu$, så är $\vek u$ och $\vek v$ linjärt oberoende. \poang{2}
+\item Antag att $A\in\R^{n\times n}$ uppfyller $A^2 = A$. Visa att varje egenvärde till $A$ är $0$ eller $1$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item Vektorerna är linjärt oberoende om ekvationen $c_1\vek v_1 + \dots + c_p\vek v_p = \nollvek$ bara har lösningen $c_1 = \dots = c_p = 0$.
+\item Antag att $c_1\vek u + c_2\vek v = \nollvek$. Multiplikation med $A$ ger $c_1\lambda\vek u + c_2\mu\vek v = \nollvek$, och subtraktion av $\lambda$ gånger den första ekvationen ger
+$c_2(\mu - \lambda)\vek v = \nollvek$. Eftersom $\mu\neq\lambda$ och $\vek v\neq\nollvek$ är $c_2 = 0$, och då ger $c_1\vek u = \nollvek$ att $c_1 = 0$.
+\item Om $A\vek v = \lambda\vek v$ med $\vek v\neq\nollvek$ är $\lambda\vek v = A\vek v = A^2\vek v = \lambda^2\vek v$, så $(\lambda^2 - \lambda)\vek v = \nollvek$ och $\lambda(\lambda - 1) = 0$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/gausselim}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/tenta}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Övningstenta 2\\ MVE024/MVE611 Linjär algebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\noindent\textbf{Skrivtid:} 4 timmar. \textbf{Hjälpmedel:} inga (kursens formelblad bifogas).\\
+\textbf{Poäng:} Del A omfattar 30 poäng och del B 20 poäng, totalt 50 poäng.
+Betygsgränser: 20 poäng för betyg 3, 30 poäng för betyg 4 och 40 poäng för betyg 5.
+Bonuspoäng från kursens frivilliga moment räknas in i del A.\\
+Alla svar ska motiveras och beräkningar redovisas så att de är lätta att följa.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del A}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+\begin{enumerate}
+\item Visa att linjen $\skol{x\\y\\z} = \skol{1\\0\\2} + t\skol{2\\1\\-1}$ är parallell med planet $x - y + z = 7$ och beräkna avståndet mellan dem. \poang{3}
+\item Beräkna arean av triangeln med hörnen $A = (1,0,2)$, $B = (3,1,1)$ och $C = (2,2,4)$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+För vilka $a$ är vektorerna $\vek v_1 = \skol{1\\1\\1}$, $\vek v_2 = \skol{1\\2\\a}$ och $\vek v_3 = \skol{1\\a\\2}$ linjärt beroende?
+Ange för vart och ett av dessa $a$ ett linjärt samband mellan vektorerna. \poang{5}
+\end{uppgift}
+
+\begin{uppgift}
+Bestäm de värden på $t$ för vilka matrisen
+$A = \kol{1&1&0&0\\1&t&1&0\\0&1&t&1\\0&0&1&1}$
+är inverterbar. \poang{5}
+\end{uppgift}
+
+\begin{uppgift}
+Låt $W = \spn\left\{\skol{1\\1\\0}, \skol{2\\0\\1}\right\}$ och $\vek b = \skol{2\\3\\4}$.
+\begin{enumerate}
+\item Bestäm en ortogonal bas för $W$. \poang{2}
+\item Bestäm den ortogonala projektionen av $\vek b$ på $W$ och avståndet från $\vek b$ till $W$. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+Lös begynnelsevärdesproblemet
+\begin{equation*}
+\vek x'(t) = \kol{1&4\\2&3}\vek x(t),\qquad \vek x(0) = \kol{1\\0}.
+\end{equation*}
+\poang{5}
+\end{uppgift}
+
+\begin{uppgift}
+Bestäm en ortogonal matris $P$ och en diagonalmatris $D$ sådana att $A = PDP\T$, där $A = \kol{1&2&2\\2&1&2\\2&2&1}$. \poang{5}
+\end{uppgift}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del B}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+Låt $A = \kol{4&2&2\\2&5&3\\2&3&6}$.
+\begin{enumerate}
+\item Bestäm Cholesky-faktoriseringen $A = LL\T$. Vad säger existensen av faktoriseringen om $A$? \poang{3}
+\item Använd faktoriseringen för att lösa $A\vek x = \skol{8\\10\\11}$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+Låt $A = \kol{2&2\\1&1\\2&2}$ och $\vek b = \skol{1\\0\\0}$.
+\begin{enumerate}
+\item Bestäm singulärvärdena och den kompakta singulärvärdesuppdelningen av $A$. \poang{2}
+\item Bestäm pseudoinversen $A^+$ och minstakvadratlösningen med minsta norm till $A\vek x = \vek b$. Ange alla minstakvadratlösningar. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+På $P_2$ definieras $\ip{p}{q} = p(-1)q(-1) + p(0)q(0) + p(1)q(1)$.
+\begin{enumerate}
+\item Visa att detta är en skalärprodukt på $P_2$. \poang{2}
+\item Bestäm en ortogonal bas för $P_2$ genom att använda Gram--Schmidts metod på $(1, x, x^2)$. \poang{2}
+\item Bestäm det polynom i $P_1$ som ligger närmast $q(x) = x^2 + x$ i denna skalärprodukts norm. \poang{1}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+\begin{enumerate}
+\item En kvadratisk matris $Q$ kallas ortogonal om $Q\T Q = I$. Visa att $\norm{Q\vek x} = \norm{\vek x}$ för alla $\vek x$ och att $\det Q = \pm1$. \poang{2}
+\item Visa att $\nollrum(A\T A) = \nollrum(A)$ för varje matris $A\in\R^{m\times n}$, och förklara varför minstakvadratlösningen till $A\vek x = \vek b$ är entydig om och endast om $A$ har full kolonnrang. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\end{document}

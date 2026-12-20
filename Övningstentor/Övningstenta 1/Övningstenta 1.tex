@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/gausselim}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/tenta}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Övningstenta 1\\ MVE024/MVE611 Linjär algebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\noindent\textbf{Skrivtid:} 4 timmar. \textbf{Hjälpmedel:} inga (kursens formelblad bifogas).\\
+\textbf{Poäng:} Del A omfattar 30 poäng och del B 20 poäng, totalt 50 poäng.
+Betygsgränser: 20 poäng för betyg 3, 30 poäng för betyg 4 och 40 poäng för betyg 5.
+Bonuspoäng från kursens frivilliga moment räknas in i del A.\\
+Alla svar ska motiveras och beräkningar redovisas så att de är lätta att följa.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del A}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+Låt $P = (1,2,0)$, $Q = (2,0,1)$ och $R = (0,1,2)$.
+\begin{enumerate}
+\item Bestäm en ekvation för planet $\Pi$ genom $P$, $Q$ och $R$. \poang{2}
+\item Bestäm avståndet från punkten $S = (2,2,2)$ till $\Pi$ och den punkt i $\Pi$ som ligger närmast $S$. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+Bestäm för alla värden på konstanterna $a$ och $b$ antalet lösningar till systemet
+\begin{equation*}
+\left\{\begin{aligned}
+x + 2y + z &= 1\\
+2x + 5y + 3z &= 3\\
+x + 3y + az &= b
+\end{aligned}\right.
+\end{equation*}
+Ange lösningarna i det fall då systemet har oändligt många lösningar. \poang{5}
+\end{uppgift}
+
+\begin{uppgift}
+Låt $A = \kol{1&2&0&1\\2&4&1&3\\1&2&1&2}$.
+Bestäm en bas för nollrummet $\nollrum(A)$, en bas för kolonnrummet $\kolrum(A)$ samt $\rang(A)$. Kontrollera ditt svar med rangsatsen. \poang{5}
+\end{uppgift}
+
+\begin{uppgift}
+Låt $A = \kol{1&0&1\\1&1&0\\0&1&1}$.
+\begin{enumerate}
+\item Beräkna $A^{-1}$. \poang{3}
+\item Beräkna $\det(2A^{-1}A\T)$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+Anpassa en rät linje $y = c_0 + c_1t$ till datapunkterna $(-1, 0)$, $(0, 1)$, $(1, 3)$ och $(2, 4)$ med minstakvadratmetoden. \poang{5}
+\end{uppgift}
+
+\begin{uppgift}
+Låt $A = \kol{4&-2\\1&1}$.
+\begin{enumerate}
+\item Diagonalisera $A$, dvs bestäm $P$ och $D$ med $A = PDP^{-1}$. \poang{3}
+\item Beräkna $A^5\skol{3\\2}$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del B}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+Låt $Q(\vek x) = 5x_1^2 + 5x_2^2 + 2x_3^2 + 8x_1x_2$.
+\begin{enumerate}
+\item Bestäm ett ortogonalt variabelbyte $\vek x = P\vek y$ som överför $Q$ till en form utan blandade termer. \poang{3}
+\item Bestäm största och minsta värdet av $Q$ på enhetssfären $\norm{\vek x} = 1$ och avgör vilken sorts yta $Q(\vek x) = 9$ är. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+Låt $L:P_2\to P_2$ ges av $L(p)(x) = p(x+1) - p(x)$.
+\begin{enumerate}
+\item Visa att $L$ är linjär och bestäm matrisen för $L$ i basen $(1, x, x^2)$. \poang{2}
+\item Bestäm $\nollrum(L)$ och värderummet $R(L)$. \poang{1}
+\item Bestäm egenvärdena till $L$. Är $L$ diagonaliserbar? \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+Låt $A = \kol{2&1&0\\4&3&1\\0&2&3}$ och $\vek b = \skol{3\\8\\5}$.
+\begin{enumerate}
+\item Bestäm LU-faktoriseringen av $A$ och använd den för att lösa $A\vek x = \vek b$. \poang{3}
+\item Bestäm spektralradien för Jacobis iterationsmatris $B_J = -D^{-1}(A - D)$. Konvergerar Jacobis metod för detta system? Ungefär hur många iterationer krävs för att minska felet med en faktor $10^{6}$? \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{uppgift}
+\begin{enumerate}
+\item Definiera vad som menas med att vektorerna $\vek v_1,\dots,\vek v_p\in\R^n$ är linjärt oberoende. \poang{1}
+\item Visa att om $A\vek u = \lambda\vek u$ och $A\vek v = \mu\vek v$ med $\vek u,\vek v\neq\nollvek$ och $\lambda\neq\mu$, så är $\vek u$ och $\vek v$ linjärt oberoende. \poang{2}
+\item Antag att $A\in\R^{n\times n}$ uppfyller $A^2 = A$. Visa att varje egenvärde till $A$ är $0$ eller $1$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\end{document}
