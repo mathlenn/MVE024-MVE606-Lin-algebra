@@ -1,0 +1,158 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../Räkneövningar/include/linalg}
+\input{../Laborationer/include/laboration}
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\Python-introduktion}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Python för linjär algebra\\ En kort introduktion inför laborationerna}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Kursens laborationer görs i Python med paketen \py{numpy} (vektorer och matriser), \py{matplotlib} (figurer) och
+\py{scipy} (glesa matriser). Här sammanfattas det du behöver. Kursboken (appendix B) använder \py{from pylab import *},
+vilket ger samma kommandon utan prefix; i laborationerna skriver vi ut \py{np.} och \py{plt.} för tydlighetens skull.
+
+\section*{Installation och uppstart}
+
+Installera en aktuell Python (till exempel via Anaconda, som innehåller alla paketen) eller kör
+\py{pip install numpy scipy matplotlib}. Skriv koden i en fil, t.ex.\ \py{test.py}, och kör den med
+\py{python test.py}, eller använd en editor som VS Code eller Spyder. Varje fil börjar med
+\begin{lstlisting}
+import numpy as np
+import matplotlib.pyplot as plt
+\end{lstlisting}
+
+\section*{Vektorer och matriser}
+
+\begin{lstlisting}
+u = np.array([1.0, 2, -1])          # vektor i R^3 (endimensionell array)
+A = np.array([[1.0, 2, 0],
+              [2, 5, 1],
+              [0, 1, 2]])           # 3 x 3-matris, rad för rad
+A.shape                             # (3, 3)
+np.zeros(3), np.ones((2, 3)), np.eye(3)   # nollvektor, ettmatris, enhetsmatris
+np.linspace(0, 1, 5)                # [0, 0.25, 0.5, 0.75, 1]
+\end{lstlisting}
+
+\paragraph{Index börjar på noll!} Elementet $a_{11}$ är \py{A[0, 0]} och den sista raden är \py{A[-1]}.
+\begin{lstlisting}
+A[1, 2]        # a_23 = 1
+A[0]           # första raden, [1, 2, 0]
+A[:, 1]        # andra kolonnen, [2, 5, 1]
+A[0:2, 1:3]    # rad 1-2, kolonn 2-3 (slutindex ingår inte)
+A[[0, 2]] = A[[2, 0]]   # byt plats på rad 1 och rad 3
+\end{lstlisting}
+
+\paragraph{Räkneoperationer.} \py{+}, \py{-} och multiplikation med tal fungerar som väntat. Observera att \py{*} är \emph{elementvis}
+multiplikation; matrisprodukt skrivs \py{@}.
+\begin{lstlisting}
+v = np.array([2.0, 1, 1])
+u + 2*v               # linjärkombination
+u @ v                 # skalärprodukt u . v = 3
+A @ u                 # matris-vektor-produkt
+A @ A                 # matrisprodukt A^2   (A*A vore elementvis!)
+A.T                   # transponat
+np.linalg.norm(u)     # ||u|| = sqrt(6)
+np.cross(u, v)        # kryssprodukt
+np.outer(u, v)        # u v^T, en 3 x 3-matris
+\end{lstlisting}
+
+\paragraph{Kopior.} \py{B = A} ger \emph{inte} en ny matris utan ett nytt namn på samma matris; ändras \py{B} ändras även \py{A}.
+Använd \py{B = A.copy()}. Samma sak gäller delmatriser som \py{A[0]}.
+
+\paragraph{Heltal och flyttal.} \py{np.array([1, 2])} lagrar heltal, och \py{A[0, 0] = 0.5} avrundas då till $0$.
+Skriv minst ett tal med decimalpunkt eller använd \py{np.array(..., dtype=float)}.
+
+\section*{Linjär algebra med \texttt{numpy.linalg}}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{ll}
+\hline
+Kursens begrepp & Python \\ \hline
+Lös $A\vek x = \vek b$ & \py{np.linalg.solve(A, b)} \\
+$A^{-1}$, $\det A$ & \py{np.linalg.inv(A)}, \py{np.linalg.det(A)} \\
+$\rang A$ & \py{np.linalg.matrix_rank(A)} \\
+Egenvärden och egenvektorer & \py{lam, V = np.linalg.eig(A)} \\
+Symmetrisk $A$ (reella, ON-bas) & \py{lam, V = np.linalg.eigh(A)} \\
+Tunn QR-faktorisering & \py{Q, R = np.linalg.qr(A)} \\
+SVD $A = U\Sigma V\T$ & \py{U, s, Vt = np.linalg.svd(A)} \\
+Minstakvadratlösning & \py{x = np.linalg.lstsq(A, b, rcond=None)[0]} \\
+Pseudoinvers $A^+$ & \py{np.linalg.pinv(A)} \\
+Konditionstal $\sigma_1/\sigma_n$ & \py{np.linalg.cond(A)} \\
+LU med pivotering & \py{P, L, U = scipy.linalg.lu(A)} (ger $A = PLU$) \\
+Cholesky $A = LL\T$ & \py{np.linalg.cholesky(A)} \\ \hline
+\end{tabular}
+\end{center}
+
+Egenvektorerna är \emph{kolonnerna} i \py{V}, normerade till längd $1$: egenvektorn till \py{lam[i]} är \py{V[:, i]}.
+\begin{lstlisting}
+A = np.array([[1.0, 2], [3, 2]])
+lam, V = np.linalg.eig(A)
+print(lam)        # -1 och 4 (ordningen kan variera; ibland visas de som -1+0j, 4+0j)
+print(A @ V[:, 1] - lam[1]*V[:, 1]) # ungefär [0, 0]
+\end{lstlisting}
+
+\paragraph{Flyttal.} Datorn räknar med ungefär $16$ siffrors noggrannhet. Jämför därför aldrig flyttal med \py{==}, utan med
+\py{np.isclose(a, b)} eller \py{np.allclose(x, y)}, och räkna med att t.ex.\ \py{np.linalg.det} av en singulär matris
+kan ge $10^{-16}$ i stället för $0$. Man beräknar nästan aldrig $A^{-1}$ för att lösa ett system; använd \py{solve}.
+
+\section*{Loopar, villkor och funktioner}
+
+\begin{lstlisting}
+def bakatsubstitution(U, y):
+    """Löser Ux = y för en övre triangulär matris U."""
+    n = len(y)
+    x = np.zeros(n)
+    for i in range(n - 1, -1, -1):      # i = n-1, n-2, ..., 0
+        x[i] = (y[i] - U[i, i+1:] @ x[i+1:]) / U[i, i]
+    return x
+
+if np.linalg.det(A) == 0:               # dåligt: använd en tolerans!
+    raise ValueError("Matrisen är singulär.")
+\end{lstlisting}
+\py{range(n)} ger $0, 1, \dots, n-1$. Indrag (fyra blanksteg) avgör vad som hör till loopen eller funktionen.
+
+\section*{Figurer}
+
+\begin{lstlisting}
+t = np.linspace(0, 2*np.pi, 200)
+plt.plot(np.cos(t), np.sin(t), label="enhetscirkeln")
+A = np.array([[3.0, 0], [4, 5]])
+X = A @ np.vstack([np.cos(t), np.sin(t)])    # bilden av cirkeln
+plt.plot(X[0], X[1], label="bild under A")
+plt.axis("equal"); plt.legend(); plt.grid(True)
+plt.show()                                    # eller plt.savefig("fig.png")
+\end{lstlisting}
+Logaritmiska axlar fås med \py{plt.semilogy} och \py{plt.loglog}, och en bild visas med \py{plt.imshow(B, cmap="gray")}.
+
+\section*{Glesa matriser}
+
+Stora matriser med få nollskilda element lagras glest med \py{scipy.sparse}; då lagras bara de nollskilda elementen.
+\begin{lstlisting}
+import scipy.sparse as sp
+import scipy.sparse.linalg as spla
+n = 1000
+T = sp.diags([-np.ones(n-1), 2*np.ones(n), -np.ones(n-1)], [-1, 0, 1], format="csr")
+b = np.ones(n)
+u = spla.spsolve(T.tocsc(), b)      # gles direktlösare
+T @ u                               # matris-vektor-produkt fungerar som vanligt
+plt.spy(T)                          # visa var de nollskilda elementen finns
+\end{lstlisting}
+
+\section*{Vanliga fel}
+
+\begin{itemize}
+\item \py{A*B} i stället för \py{A @ B}.
+\item Index från $1$ i stället för $0$, eller att slutindexet i \py{a:b} inte ingår.
+\item Heltalsarrayer som tyst avrundar.
+\item \py{B = A} följt av ändringar i \py{B}, som också ändrar \py{A}.
+\item Jämförelse av flyttal med \py{==}.
+\item \py{np.linalg.svd} returnerar $V\T$ (inte $V$) och singulärvärdena som en vektor.
+\end{itemize}
+
+\end{document}

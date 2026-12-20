@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{../Räkneövningar/include/packagescommands-rakneovningar}
+\usepackage[a4paper,margin=2cm,top=3.2cm,headheight=42.5pt]{geometry}
+\usepackage{array}
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\Kursplanering}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Förslag till kursplanering\\ MVE024/MVE611 Linjär algebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Kursen ges i läsperiod 3 (sju läsveckor och en tentamensvecka). Planeringen följer kursboken
+\emph{Matematisk analys och linjär algebra III} (Larsson, Logg, Målqvist) och knyter samman räkneövningar,
+laborationer och övningstentor. Två räkneövningar per vecka.
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{>{\bfseries}p{1.2cm} p{5.6cm} p{4.4cm} p{3.6cm}}
+\hline
+Vecka & Innehåll (avsnitt i boken) & Räkneövningar & Laboration \\ \hline
+1 & Ekvationen $Ax = b$ (kap.~0), Gausselimination (2.1--2.4), geometriska vektorer (1.1--1.4)
+  & Rä 1 Linjära ekvationssystem \newline Rä 2 Vektorer och skalärprodukt & Python-introduktion \\
+2 & Kryssprodukt, linjer och plan (1.5--1.6), lösningsmängd och linjärt oberoende (2.5--2.6)
+  & Rä 3 Kryssprodukt, linjer och plan \newline Rä 4 Hölje och linjärt oberoende & Lab 1 Vektorer och linjära system \\
+3 & Linjära avbildningar, matrisalgebra, invers, determinant (3.1--3.4)
+  & Rä 5 Avbildningar och matrisalgebra \newline Rä 6 Invers och determinant & \\
+4 & Underrum, bas, dimension, rang (3.5--3.6), ortogonalitet, projektion, minstakvadrat (4.1--4.3)
+  & Rä 7 Underrum och rang \newline Rä 8 Ortogonalitet och minstakvadrat & Lab 2 Avbildningar, QR och minstakvadrat \\
+5 & Linjära rum, matrisrepresentation, skalärproduktrum (4.4--4.7), egenvärden och diagonalisering (5.1--5.4)
+  & Rä 9 Linjära rum \newline Rä 10 Egenvärden och diagonalisering & \\
+6 & Spektralsatsen, kvadratiska former, Rayleighkvot (5.5--5.7), SVD och pseudoinvers (5.8--5.9), differentialekvationer (7.2)
+  & Rä 11 Spektralsatsen och kvadratiska former \newline Rä 12 SVD och differentialekvationer & Lab 3 Egenvärden och SVD \\
+7 & LU, Cholesky, QR (6.1--6.3), iterativa metoder och egenvärdesmetoder (6.4--6.9), glesa system (7.3)
+  & Rä 13 LU, Cholesky och QR \newline Rä 14 Iterativa metoder & Lab 4 Glesa system \\
+8 & Repetition (kap.~8) och tentamen
+  & Övningstenta 1 och 2, repetitionsuppgifter & \\ \hline
+\end{tabular}
+
+\normalsize
+\section*{Material}
+\begin{itemize}
+\item \textbf{Räkneövningar 1--14}: övningsblad och lösningsförslag (\texttt{Räkneövningar/}).
+\item \textbf{Laborationer 1--4}: instruktioner, Python-mallar och lärarlösningar (\texttt{Laborationer/}).
+\item \textbf{Övningstentor 1--2}: tentor med lösningsförslag i samma format som den skriftliga tentamen (\texttt{Övningstentor/}).
+\item \textbf{Extramaterial}: formelblad, Python-introduktion, blandade repetitionsuppgifter med facit och denna planering (\texttt{Extramaterial/}).
+\end{itemize}
+
+\end{document}
