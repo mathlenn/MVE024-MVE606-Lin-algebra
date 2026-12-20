@@ -26,6 +26,8 @@
 %                         även med högerledet). Kan kombineras med \pivoter.
 %     \pivot{i}{j}        markera elementet på rad i, kolonn j för hand
 %                         (t.ex. när ett element som a-5 kan vara noll)
+%     \streck{k}         lodrätt streck efter kolonn k (används med \gauss*,
+%                         t.ex. [A | I] vid beräkning av invers)
 %     \mojligpivot{i}{j}  streckad ram med samma fyllning: elementet kan vara ett pivotelement,
 %                         beroende på t.ex. värdet av en parameter
 %   n = 1, 2, 3, ... anger hur långt ut pilen ritas, så att flera pilar
@@ -147,6 +149,10 @@
     \tl_use:N \l__gauss_pivots_tl
   }
 \ExplSyntaxOff
+
+% Lodrätt streck efter kolonn #1 (för \gauss* med flera högerled, t.ex. [A | I]).
+\newcommand{\streck}[1]{%
+  \draw[thin] ([xshift=0.25em]M-1-#1.east |- M.north) -- ([xshift=0.25em]M-1-#1.east |- M.south);}
 
 % Ett trappsteg: skugga rad #1 från kolonn #2 till och med kolonn \gausssistakol.
 % Skuggningen följer kolonnernas och radernas gränser så att stegen hänger ihop.

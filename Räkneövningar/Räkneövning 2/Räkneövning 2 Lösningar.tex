@@ -1,0 +1,309 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+% Beteckningar: \vek, \kol, \skol, \abs, \proj, ...
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 2 -- Lösningsförslag\\ Geometriska vektorer och skalärprodukt}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 1.1--1.4 i kursboken. Vektorer skrivs med
+komponenter i ett kartesiskt koordinatsystem som kolonnvektorer, till exempel
+$\vek u = \skol{1\\2\\-1}$, medan punkter skrivs $A = (1,2,-1)$.
+Vektorn från origo till punkten $A$ betecknas $\vAB{OA}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Vektoralgebra}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Förenkla uttrycken.
+\begin{enumerate}
+\item $\vAB{AB} + \vAB{BC} + \vAB{CD} + \vAB{DA}$
+\item $\vAB{PQ} - \vAB{RQ} - \vAB{PR}$
+\item $2(\vek u - 3\vek v) - 3(\vek u - 2\vek v) + \vek u$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Vi går runt från $A$ via $B$, $C$ och $D$ tillbaka till $A$, så summan är nollvektorn $\nollvek$.
+\item $\vAB{PQ} - \vAB{RQ} - \vAB{PR} = \vAB{PQ} + \vAB{QR} + \vAB{RP} = \vAB{PP} = \nollvek$.
+\item $2\vek u - 6\vek v - 3\vek u + 6\vek v + \vek u = \nollvek$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Lös vektorekvationen $3(\vek x - \vek u) + 2\vek v = \vek x + \vek u$ för $\vek x$.
+Beräkna sedan $\vek x$ då
+\begin{equation*}
+\vek u = \kol{1\\-1\\2}, \qquad \vek v = \kol{3\\0\\1}.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+Vi samlar termerna med $\vek x$ i vänsterledet:
+\begin{equation*}
+3\vek x - 3\vek u + 2\vek v = \vek x + \vek u
+\iff 2\vek x = 4\vek u - 2\vek v
+\iff \vek x = 2\vek u - \vek v.
+\end{equation*}
+Med de givna vektorerna blir
+\begin{equation*}
+\vek x = 2\kol{1\\-1\\2} - \kol{3\\0\\1} = \kol{-1\\-2\\3}.
+\end{equation*}
+\end{solution}
+
+\begin{exercise}
+Punkterna $A = (1,2,0)$, $B = (4,3,1)$ och $D = (0,5,2)$ är tre hörn i
+parallellogrammen $ABCD$. Bestäm det fjärde hörnet $C$ och skärningspunkten $M$
+mellan diagonalerna.
+\end{exercise}
+
+\begin{solution}
+I parallellogrammen $ABCD$ är $\vAB{DC} = \vAB{AB}$, så
+\begin{equation*}
+\vAB{OC} = \vAB{OD} + \vAB{AB} = \kol{0\\5\\2} + \kol{3\\1\\1} = \kol{3\\6\\3},
+\qquad\text{dvs } C = (3,6,3).
+\end{equation*}
+Diagonalerna i en parallellogram delar varandra mitt itu, så $M$ är mittpunkten på $AC$:
+\begin{equation*}
+\vAB{OM} = \tfrac12\bigl(\vAB{OA} + \vAB{OC}\bigr) = \tfrac12\kol{4\\8\\3} = \kol{2\\4\\3/2},
+\qquad M = (2,4,\tfrac32).
+\end{equation*}
+Kontroll: mittpunkten på $BD$ är $\tfrac12(4+0,\,3+5,\,1+2) = (2,4,\tfrac32)$.
+\end{solution}
+
+\begin{exercise}
+Tyngdpunkten $G$ i en triangel $ABC$ ges av $\vAB{OG} = \tfrac13\bigl(\vAB{OA}+\vAB{OB}+\vAB{OC}\bigr)$.
+\begin{enumerate}
+\item Bestäm tyngdpunkten i triangeln med hörnen $A = (1,0,2)$, $B = (3,4,-1)$ och $C = (-1,2,5)$.
+\item Låt $M$ vara mittpunkten på sidan $BC$. Visa att $\vAB{AG} = \tfrac23\vAB{AM}$ för en godtycklig triangel,
+dvs att tyngdpunkten delar medianen $AM$ i förhållandet $2:1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\vAB{OG} = \tfrac13\left(\skol{1\\0\\2} + \skol{3\\4\\-1} + \skol{-1\\2\\5}\right) = \tfrac13\skol{3\\6\\6} = \skol{1\\2\\2}$, så $G = (1,2,2)$.
+\item Skriv $\vek a = \vAB{OA}$ och så vidare. Då är $\vAB{OM} = \tfrac12(\vek b + \vek c)$ och
+\begin{align*}
+\vAB{AG} &= \tfrac13(\vek a + \vek b + \vek c) - \vek a = \tfrac13(\vek b + \vek c - 2\vek a),\\
+\vAB{AM} &= \tfrac12(\vek b + \vek c) - \vek a = \tfrac12(\vek b + \vek c - 2\vek a).
+\end{align*}
+Alltså är $\vAB{AG} = \tfrac23\vAB{AM}$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Skalärprodukt, längd och vinkel}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+\vek u = \kol{1\\2\\-1}, \qquad \vek v = \kol{2\\1\\1}.
+\end{equation*}
+Beräkna
+\begin{enumerate}
+\item $\abs{\vek u}$, $\abs{\vek v}$ och $\vek u\cdot\vek v$,
+\item vinkeln mellan $\vek u$ och $\vek v$,
+\item $\abs{\vek u - \vek v}$ och $\abs{2\vek u + \vek v}$,
+\item en enhetsvektor med samma riktning som $\vek u$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\abs{\vek u} = \sqrt{1+4+1} = \sqrt6$, $\abs{\vek v} = \sqrt{4+1+1} = \sqrt6$ och
+$\vek u\cdot\vek v = 2 + 2 - 1 = 3$.
+\item $\cos\theta = \dfrac{\vek u\cdot\vek v}{\abs{\vek u}\abs{\vek v}} = \dfrac{3}{6} = \dfrac12$, så $\theta = \pi/3$.
+\item $\vek u - \vek v = \skol{-1\\1\\-2}$ ger $\abs{\vek u - \vek v} = \sqrt6$, och
+$2\vek u + \vek v = \skol{4\\5\\-1}$ ger $\abs{2\vek u + \vek v} = \sqrt{42}$.
+(Att $\abs{\vek u}=\abs{\vek v}=\abs{\vek u-\vek v}$ betyder att $\vek u$ och $\vek v$ spänner upp en liksidig triangel, i enlighet med vinkeln $\pi/3$.)
+\item $\hat{\vek u} = \dfrac{\vek u}{\abs{\vek u}} = \dfrac{1}{\sqrt6}\skol{1\\2\\-1}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Vektorerna $\vek u$ och $\vek v$ har längderna $\abs{\vek u} = 2$ och $\abs{\vek v} = 3$ och
+bildar vinkeln $2\pi/3$. Beräkna
+\begin{enumerate}
+\item $\vek u\cdot\vek v$,
+\item $\abs{\vek u + 2\vek v}$,
+\item $(\vek u + \vek v)\cdot(\vek u - 2\vek v)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\vek u\cdot\vek v = \abs{\vek u}\abs{\vek v}\cos(2\pi/3) = 2\cdot 3\cdot(-\tfrac12) = -3$.
+\item Vi utvecklar normkvadraten med räknereglerna för skalärprodukt:
+\begin{equation*}
+\abs{\vek u + 2\vek v}^2 = \abs{\vek u}^2 + 4\,\vek u\cdot\vek v + 4\abs{\vek v}^2 = 4 - 12 + 36 = 28,
+\end{equation*}
+så $\abs{\vek u + 2\vek v} = 2\sqrt7$.
+\item $(\vek u + \vek v)\cdot(\vek u - 2\vek v) = \abs{\vek u}^2 - \vek u\cdot\vek v - 2\abs{\vek v}^2 = 4 + 3 - 18 = -11$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm alla reella tal $t$ sådana att vektorerna $\skol{t\\3\\1}$ och $\skol{t\\t\\-4}$ är ortogonala.
+\end{exercise}
+
+\begin{solution}
+Vektorerna är ortogonala precis när skalärprodukten är noll:
+\begin{equation*}
+t\cdot t + 3t + 1\cdot(-4) = t^2 + 3t - 4 = (t+4)(t-1) = 0.
+\end{equation*}
+Alltså $t = 1$ eller $t = -4$.
+\end{solution}
+
+\begin{exercise}
+\begin{enumerate}
+\item Visa att triangeln med hörnen $A = (1,0,1)$, $B = (2,1,3)$ och $C = (0,2,2)$ är liksidig och
+bestäm vinkeln vid $A$ med hjälp av skalärprodukten.
+\item Visa att triangeln med hörnen $P = (1,1,1)$, $Q = (2,3,3)$ och $R = (3,0,1)$ är rätvinklig. Vid vilket hörn är vinkeln rät?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Kantvektorerna är
+$\vAB{AB} = \skol{1\\1\\2}$, $\vAB{AC} = \skol{-1\\2\\1}$ och $\vAB{BC} = \skol{-2\\1\\-1}$, alla med längden $\sqrt6$.
+Triangeln är alltså liksidig. Vinkeln vid $A$ ges av
+\begin{equation*}
+\cos\theta = \frac{\vAB{AB}\cdot\vAB{AC}}{\abs{\vAB{AB}}\,\abs{\vAB{AC}}} = \frac{-1+2+2}{6} = \frac12,
+\qquad \theta = \frac{\pi}{3},
+\end{equation*}
+som sig bör i en liksidig triangel.
+\item Vi har $\vAB{PQ} = \skol{1\\2\\2}$, $\vAB{PR} = \skol{2\\-1\\0}$ och $\vAB{QR} = \skol{1\\-3\\-2}$. Då är
+\begin{equation*}
+\vAB{PQ}\cdot\vAB{PR} = 2 - 2 + 0 = 0,
+\end{equation*}
+så vinkeln vid $P$ är rät. (Kontroll med Pythagoras sats:
+$\abs{\vAB{PQ}}^2 + \abs{\vAB{PR}}^2 = 9 + 5 = 14 = \abs{\vAB{QR}}^2$.)
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Projektion och komposantuppdelning}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek u = \skol{2\\-1\\2}$ och $\vek v = \skol{3\\1\\4}$.
+\begin{enumerate}
+\item Beräkna den skalära projektionen av $\vek v$ i riktningen $\hat{\vek u}$.
+\item Beräkna den ortogonala projektionen $\proj{u}{v}$.
+\item Kontrollera att $\vek v - \proj{u}{v}$ är ortogonal mot $\vek u$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Vi har $\vek v\cdot\vek u = 6 - 1 + 8 = 13$ och $\abs{\vek u} = 3$.
+\begin{enumerate}
+\item $\vek v\cdot\hat{\vek u} = \dfrac{\vek v\cdot\vek u}{\abs{\vek u}} = \dfrac{13}{3}$.
+\item $\proj{u}{v} = \dfrac{\vek v\cdot\vek u}{\abs{\vek u}^2}\,\vek u = \dfrac{13}{9}\kol{2\\-1\\2}$.
+\item $\vek v - \proj{u}{v} = \dfrac19\kol{27-26\\9+13\\36-26} = \dfrac19\kol{1\\22\\10}$ och
+$\dfrac19(2 - 22 + 20) = 0$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+En låda glider längs en lutande ränna med riktningen $\vek d = \skol{1\\1\\1}$. På lådan verkar
+kraften $\vek F = \skol{3\\1\\-2}$~N. Dela upp $\vek F$ i en komposant $\vek F_\parallel$ längs rännan
+och en komposant $\vek F_\perp$ vinkelrät mot rännan. Lådan förflyttas sedan sträckan
+$\sqrt3$~m i riktningen $\vek d$. Vilket arbete uträttar kraften?
+\end{exercise}
+
+\begin{solution}
+Med $\vek F\cdot\vek d = 3 + 1 - 2 = 2$ och $\abs{\vek d}^2 = 3$ får vi
+\begin{equation*}
+\vek F_\parallel = \proj{d}{F} = \frac23\kol{1\\1\\1},\qquad
+\vek F_\perp = \vek F - \vek F_\parallel = \frac13\kol{7\\1\\-8}.
+\end{equation*}
+Kontroll: $\vek F_\perp\cdot\vek d = \tfrac13(7 + 1 - 8) = 0$.
+Förflyttningen är $\vek s = \vek d$ (ty $\abs{\vek d} = \sqrt3$), så arbetet blir
+$W = \vek F\cdot\vek s = 2$~J. Endast $\vek F_\parallel$ bidrar till arbetet.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Koordinater}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek a = \skol{1\\2}$ och $\vek b = \skol{3\\-1}$ i planet.
+\begin{enumerate}
+\item Förklara varför varje vektor i planet kan skrivas på ett entydigt sätt som $s\vek a + t\vek b$.
+\item Skriv $\vek w = \skol{11\\1}$ som en linjärkombination av $\vek a$ och $\vek b$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Vektorerna $\vek a$ och $\vek b$ är inte parallella (ingen är en multipel av den andra), så de
+spänner upp planet: varje vektor kan delas upp i en komposant längs $\vek a$ och en längs $\vek b$, och
+uppdelningen är entydig.
+\item Vi söker $s$, $t$ med
+$s\skol{1\\2} + t\skol{3\\-1} = \skol{11\\1}$, dvs
+\begin{equation*}
+\left\{\begin{aligned} s + 3t &= 11\\ 2s - t &= 1 \end{aligned}\right.
+\end{equation*}
+Den andra ekvationen ger $t = 2s - 1$, och insättning i den första ger $7s - 3 = 11$, så $s = 2$ och $t = 3$.
+Alltså är $\vek w = 2\vek a + 3\vek b$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+En kropp förflyttas från punkten $A = (1,0,2)$ till punkten $B = (3,4,1)$ (enhet m) under inverkan av
+den konstanta kraften $\vek F = \skol{2\\-1\\3}$~N. Beräkna kraftens arbete.
+Förklara resultatets tecken.
+\end{exercise}
+
+\begin{solution}
+Förflyttningen är $\vAB{AB} = \skol{2\\4\\-1}$, så
+$W = \vek F\cdot\vAB{AB} = 4 - 4 - 3 = -3$~J.
+Arbetet är negativt eftersom vinkeln mellan kraften och förflyttningen är trubbig: kraften
+motverkar rörelsen.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+En romb är en parallellogram där alla sidor är lika långa. Låt rombens sidor ges av vektorerna
+$\vek u$ och $\vek v$ med $\abs{\vek u} = \abs{\vek v}$. Visa med skalärprodukt att rombens
+diagonaler är ortogonala.
+\end{problem}
+
+\begin{solution}
+Diagonalerna är $\vek u + \vek v$ och $\vek u - \vek v$. Räknereglerna för skalärprodukt ger
+\begin{equation*}
+(\vek u + \vek v)\cdot(\vek u - \vek v) = \vek u\cdot\vek u - \vek u\cdot\vek v + \vek v\cdot\vek u - \vek v\cdot\vek v
+= \abs{\vek u}^2 - \abs{\vek v}^2 = 0.
+\end{equation*}
+\end{solution}
+
+\begin{problem}
+Antag att $\vek u\cdot\vek v = \vek u\cdot\vek w$ för en nollskild vektor $\vek u$.
+Följer det att $\vek v = \vek w$? Vad kan man säga om $\vek v - \vek w$?
+\end{problem}
+
+\begin{solution}
+Nej. Villkoret betyder $\vek u\cdot(\vek v - \vek w) = 0$, dvs att $\vek v - \vek w$ är ortogonal mot
+$\vek u$. Till exempel ger $\vek u = \skol{1\\0\\0}$, $\vek v = \skol{1\\1\\0}$ och $\vek w = \skol{1\\0\\5}$
+att $\vek u\cdot\vek v = \vek u\cdot\vek w = 1$ trots att $\vek v \neq \vek w$.
+(Om likheten gäller för \emph{alla} $\vek u$ följer däremot $\vek v = \vek w$: välj $\vek u = \vek v - \vek w$,
+vilket ger $\abs{\vek v - \vek w}^2 = 0$.)
+\end{solution}
+
+\end{document}

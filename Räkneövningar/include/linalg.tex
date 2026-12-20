@@ -1,0 +1,35 @@
+% =====================================================================
+% linalg.tex  --  beteckningar för linjär algebra (MVE024/MVE611)
+% Läses in efter packagescommands-rakneovningar:
+%     \input{../include/linalg}
+% Vektorer och matriser skrivs alltid med hakparenteser.
+% =====================================================================
+\usepackage{mathtools}
+
+% Vektor (fetstil) och matris
+\newcommand{\vek}[1]{\mathbf{#1}}
+% Kolonnvektor/matris med hakparenteser: \kol{1\\2\\3}, \kol{1&2\\3&4}
+\newcommand{\kol}[1]{\begin{bmatrix}#1\end{bmatrix}}
+% Liten kolonnvektor för löptext: \skol{1\\2\\3}
+\newcommand{\skol}[1]{\left[\begin{smallmatrix}#1\end{smallmatrix}\right]}
+% Determinant med lodräta streck: \dett{1&2\\3&4}
+\newcommand{\dett}[1]{\begin{vmatrix}#1\end{vmatrix}}
+
+% Riktad sträcka AB
+\newcommand{\vAB}[1]{\overrightarrow{#1}}
+% Längd/norm |u| och ||u||
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+% Ortogonal projektion av v på u: \proj{u}{v} = P_u(v)
+\newcommand{\proj}[2]{P_{\vek{#1}}(\vek{#2})}
+
+% Operatorer
+\DeclareMathOperator{\rang}{rang}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spar}{spår}
+\newcommand{\T}{^{\top}}         % transponat
+\newcommand{\nollrum}{N}                 % N(A)
+\newcommand{\kolrum}{C}                  % C(A)
+\newcommand{\nollvek}{\vek{0}}
+\newcommand{\ee}{\vek{e}}               % basvektor

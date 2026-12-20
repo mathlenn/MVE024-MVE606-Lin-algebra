@@ -1,0 +1,268 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 3 -- Lösningsförslag\\ Kryssprodukt, linjer och plan}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 1.5--1.6 i kursboken. Koordinatsystemet är
+kartesiskt och högerorienterat.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Kryssprodukt och determinant}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek u = \skol{2\\1\\-1}$ och $\vek v = \skol{1\\3\\2}$.
+\begin{enumerate}
+\item Beräkna $\vek u\times\vek v$ och kontrollera att resultatet är ortogonalt mot både $\vek u$ och $\vek v$.
+\item Beräkna $\vek v\times\vek u$.
+\item Beräkna arean av parallellogrammen som spänns upp av $\vek u$ och $\vek v$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Med den formella minnesregeln får vi
+\begin{equation*}
+\vek u\times\vek v =
+\dett{\ee_x & \ee_y & \ee_z\\ 2 & 1 & -1\\ 1 & 3 & 2}
+= \kol{1\cdot 2 - (-1)\cdot 3\\ (-1)\cdot 1 - 2\cdot 2\\ 2\cdot 3 - 1\cdot 1}
+= \kol{5\\-5\\5}.
+\end{equation*}
+Kontroll: $\skol{5\\-5\\5}\cdot\vek u = 10 - 5 - 5 = 0$ och $\skol{5\\-5\\5}\cdot\vek v = 5 - 15 + 10 = 0$.
+\item Kryssprodukten är antikommutativ: $\vek v\times\vek u = -\vek u\times\vek v = \skol{-5\\5\\-5}$.
+\item Arean är $\abs{\vek u\times\vek v} = \sqrt{25+25+25} = 5\sqrt3$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Beräkna arean av triangeln med hörnen $A = (1,0,1)$, $B = (2,1,3)$ och $C = (0,2,2)$.
+(I Räkneövning 2 visade vi att triangeln är liksidig med sidan $\sqrt6$. Kontrollera svaret med
+formeln $\tfrac{\sqrt3}{4}a^2$ för arean av en liksidig triangel med sidan $a$.)
+\end{exercise}
+
+\begin{solution}
+Kantvektorerna är $\vAB{AB} = \skol{1\\1\\2}$ och $\vAB{AC} = \skol{-1\\2\\1}$, och
+\begin{equation*}
+\vAB{AB}\times\vAB{AC} = \kol{1\cdot1 - 2\cdot2\\ 2\cdot(-1) - 1\cdot 1\\ 1\cdot 2 - 1\cdot(-1)} = \kol{-3\\-3\\3}.
+\end{equation*}
+Arean är halva parallellogramarean: $\tfrac12\abs{\vAB{AB}\times\vAB{AC}} = \tfrac12\cdot 3\sqrt3 = \tfrac{3\sqrt3}{2}$.
+Kontroll: $\tfrac{\sqrt3}{4}\cdot 6 = \tfrac{3\sqrt3}{2}$.
+\end{solution}
+
+\begin{exercise}
+Låt $\vek u = \skol{1\\2\\0}$, $\vek v = \skol{0\\1\\3}$ och $\vek w = \skol{2\\0\\1}$.
+\begin{enumerate}
+\item Beräkna den skalära trippelprodukten $\vek u\cdot(\vek v\times\vek w)$ som en determinant.
+\item Bestäm volymen av parallellepipeden som spänns upp av vektorerna och volymen av tetraedern med hörn i origo och spetsarna i $\vek u$, $\vek v$, $\vek w$.
+\item Är $(\vek u,\vek v,\vek w)$ positivt (höger-) eller negativt (vänster-) orienterade?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Utveckling efter första raden ger
+\begin{equation*}
+\vek u\cdot(\vek v\times\vek w) = \dett{1&2&0\\0&1&3\\2&0&1}
+= 1\dett{1&3\\0&1} - 2\dett{0&3\\2&1} + 0
+= 1\cdot 1 - 2\cdot(-6) = 13.
+\end{equation*}
+\item Parallellepipedens volym är $\abs{13} = 13$ och tetraederns volym är en sjättedel av den, $\tfrac{13}{6}$.
+\item Trippelprodukten är positiv, så $(\vek u,\vek v,\vek w)$ är positivt orienterade.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm $t$ så att punkterna $A = (1,1,1)$, $B = (2,3,1)$, $C = (1,2,3)$ och $D = (3,5,t)$ ligger i samma plan.
+\end{exercise}
+
+\begin{solution}
+Punkterna ligger i ett plan precis när $\vAB{AB}$, $\vAB{AC}$ och $\vAB{AD}$ spänner upp en parallellepiped med volymen noll:
+\begin{equation*}
+\dett{1&2&0\\0&1&2\\2&4&t-1}
+= 1\bigl((t-1) - 8\bigr) - 2\bigl(0 - 4\bigr) + 0 = t - 1 = 0.
+\end{equation*}
+Alltså $t = 1$.
+\end{solution}
+
+\begin{exercise}
+Kraften $\vek F = \skol{1\\2\\-2}$~N angriper i punkten $P = (3,0,1)$ (enhet m).
+Beräkna vridmomentet $\vek M = \vAB{AP}\times\vek F$ med avseende på punkten $A = (1,1,0)$ och dess storlek.
+\end{exercise}
+
+\begin{solution}
+$\vAB{AP} = \skol{2\\-1\\1}$ och
+\begin{equation*}
+\vek M = \vAB{AP}\times\vek F = \kol{(-1)(-2) - 1\cdot 2\\ 1\cdot 1 - 2\cdot(-2)\\ 2\cdot 2 - (-1)\cdot 1} = \kol{0\\5\\5}\ \text{N\,m}.
+\end{equation*}
+Storleken är $\abs{\vek M} = 5\sqrt2$~N\,m.
+\end{solution}
+
+\begin{exercise}
+Beräkna arean av parallellogrammen i planet som spänns upp av $\vek a = \skol{3\\1}$ och $\vek b = \skol{1\\2}$
+med hjälp av en $2\times2$-determinant. Är paret $(\vek a, \vek b)$ positivt orienterat?
+\end{exercise}
+
+\begin{solution}
+$\dett{3&1\\1&2} = 3\cdot 2 - 1\cdot 1 = 5$. Arean är $5$, och eftersom determinanten är positiv är
+$(\vek a,\vek b)$ positivt orienterat: man vrider $\vek a$ moturs (mindre än ett halvt varv) för att nå $\vek b$.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Räta linjen och planet}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+\begin{enumerate}
+\item Bestäm den räta linjen genom $A = (2,-1,3)$ och $B = (4,0,1)$ på parameterform och på parameterfri form.
+\item Ligger punkterna $(8,2,-3)$ och $(0,-2,4)$ på linjen?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item En riktningsvektor är $\vAB{AB} = \skol{2\\1\\-2}$, så
+\begin{equation*}
+\kol{x\\y\\z} = \kol{2\\-1\\3} + t\kol{2\\1\\-2},\ t\in\R,
+\quad\text{eller}\quad
+\tfrac{x-2}{2} = y + 1 = \tfrac{z-3}{-2}.
+\end{equation*}
+\item För $(8,2,-3)$ ger alla tre kvoterna $3$, så punkten ligger på linjen ($t = 3$).
+För $(0,-2,4)$ blir kvoterna $-1$, $-1$ och $-\tfrac12$, så punkten ligger inte på linjen.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm en ekvation för planet genom punkterna $P = (1,0,2)$, $Q = (2,1,1)$ och $R = (0,2,3)$.
+\end{exercise}
+
+\begin{solution}
+En normalvektor får vi ur kryssprodukten av två kantvektorer:
+\begin{equation*}
+\vAB{PQ}\times\vAB{PR} = \kol{1\\1\\-1}\times\kol{-1\\2\\1} = \kol{1\cdot1-(-1)\cdot 2\\ (-1)(-1) - 1\cdot 1\\ 1\cdot 2 - 1\cdot(-1)} = \kol{3\\0\\3}.
+\end{equation*}
+Vi kan välja $\vek n = \skol{1\\0\\1}$. Planets ekvation $\vek n\cdot\bigl(\skol{x\\y\\z} - \vAB{OP}\bigr) = 0$ blir
+$(x - 1) + (z - 2) = 0$, dvs
+\begin{equation*}
+x + z = 3.
+\end{equation*}
+Kontroll: $Q$ ger $2 + 1 = 3$ och $R$ ger $0 + 3 = 3$.
+\end{solution}
+
+\begin{exercise}
+Bestäm skärningspunkten mellan linjen $\skol{x\\y\\z} = \skol{1\\2\\0} + t\skol{1\\-1\\2}$ och planet $2x + y - z = 7$.
+\end{exercise}
+
+\begin{solution}
+Insättning av linjens punkter i planets ekvation ger
+\begin{equation*}
+2(1 + t) + (2 - t) - 2t = 4 - t = 7 \iff t = -3.
+\end{equation*}
+Skärningspunkten är $(1-3,\,2+3,\,-6) = (-2,5,-6)$. Kontroll: $-4 + 5 + 6 = 7$.
+\end{solution}
+
+\begin{exercise}
+Låt $P = (3,1,4)$ och låt $\Pi$ vara planet $2x - y + 2z = 3$.
+\begin{enumerate}
+\item Beräkna avståndet från $P$ till $\Pi$.
+\item Bestäm den punkt $H$ i $\Pi$ som ligger närmast $P$.
+\item Bestäm spegelbilden $P'$ av $P$ i planet $\Pi$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Planets normalvektor är $\vek n = \skol{2\\-1\\2}$ med $\abs{\vek n} = 3$. En punkt i planet är $Q = (0,-3,0)$.
+\begin{enumerate}
+\item Avståndet är beloppet av den skalära projektionen av $\vAB{QP} = \skol{3\\4\\4}$ på normalen:
+\begin{equation*}
+d = \frac{\abs{\vAB{QP}\cdot\vek n}}{\abs{\vek n}} = \frac{\abs{6 - 4 + 8}}{3} = \frac{10}{3}.
+\end{equation*}
+\item Vi går från $P$ längs normalen: $\vAB{OH} = \vAB{OP} - \dfrac{\vAB{QP}\cdot\vek n}{\abs{\vek n}^2}\vek n
+= \skol{3\\1\\4} - \dfrac{10}{9}\skol{2\\-1\\2} = \dfrac19\skol{7\\19\\16}$, så $H = (\tfrac79,\tfrac{19}9,\tfrac{16}9)$.
+Kontroll: $\tfrac{14 - 19 + 32}{9} = 3$.
+\item $H$ är mittpunkt mellan $P$ och $P'$, så $\vAB{OP'} = 2\vAB{OH} - \vAB{OP} = \dfrac19\skol{-13\\29\\-4}$, dvs $P' = (-\tfrac{13}9, \tfrac{29}9, -\tfrac49)$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Beräkna avståndet från punkten $P = (1,3,2)$ till linjen $\skol{x\\y\\z} = \skol{1\\0\\1} + t\skol{1\\2\\2}$
+och bestäm linjens närmaste punkt $H$.
+\end{exercise}
+
+\begin{solution}
+Låt $A = (1,0,1)$ och $\vek d = \skol{1\\2\\2}$. Då är $\vAB{AP} = \skol{0\\3\\1}$ och projektionen av
+$\vAB{AP}$ på $\vek d$ ger den närmaste punkten:
+\begin{equation*}
+\vAB{OH} = \vAB{OA} + \frac{\vAB{AP}\cdot\vek d}{\abs{\vek d}^2}\vek d = \kol{1\\0\\1} + \frac89\kol{1\\2\\2} = \frac19\kol{17\\16\\25}.
+\end{equation*}
+Avståndet är $\abs{\vAB{HP}}$, men enklare är att använda kryssprodukten:
+\begin{equation*}
+d = \frac{\abs{\vAB{AP}\times\vek d}}{\abs{\vek d}} = \frac{1}{3}\abs{\kol{4\\1\\-3}} = \frac{\sqrt{26}}{3}.
+\end{equation*}
+\end{solution}
+
+\begin{exercise}
+Bestäm skärningslinjen mellan planen $x + y + z = 6$ och $x - y + 2z = 5$ med Gausselimination.
+Kontrollera att riktningsvektorn är parallell med kryssprodukten av planens normalvektorer.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-1}{1}]{1,1,1,6; 1,-1,2,5}
+\radekv
+\gauss[\pivoter]{1,1,1,6; 0,-2,1,-1}.
+\end{align*}
+Variabeln $z$ är fri. Väljer vi $z = 1 + 2s$ undviker vi bråk: rad 2 ger $y = \tfrac12(1 + z) = 1 + s$ och
+rad 1 ger $x = 6 - y - z = 4 - 3s$. Skärningslinjen är
+\begin{align*}
+\losning{x\\y\\z}{4\\1\\1}{s}{-3\\1\\2}.
+\end{align*}
+Normalernas kryssprodukt är $\skol{1\\1\\1}\times\skol{1\\-1\\2} = \skol{3\\-1\\-2}$, som är parallell med $\skol{-3\\1\\2}$.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Bestäm det kortaste avståndet mellan de skeva linjerna
+\begin{equation*}
+L_1:\ \kol{x\\y\\z} = \kol{1\\0\\0} + t\kol{1\\1\\0},
+\qquad
+L_2:\ \kol{x\\y\\z} = \kol{0\\1\\3} + s\kol{0\\1\\1}.
+\end{equation*}
+\end{problem}
+
+\begin{solution}
+Vektorn $\vek n = \skol{1\\1\\0}\times\skol{0\\1\\1} = \skol{1\\-1\\1}$ är ortogonal mot båda linjerna.
+Det kortaste avståndet är beloppet av den skalära projektionen på $\vek n$ av en vektor från en punkt på
+$L_1$ till en punkt på $L_2$, till exempel $\vek w = \skol{0\\1\\3} - \skol{1\\0\\0} = \skol{-1\\1\\3}$:
+\begin{equation*}
+d = \frac{\abs{\vek w\cdot\vek n}}{\abs{\vek n}} = \frac{\abs{-1 - 1 + 3}}{\sqrt3} = \frac{1}{\sqrt3}.
+\end{equation*}
+\end{solution}
+
+\begin{problem}
+Visa att $\abs{\vek u\times\vek v}^2 + (\vek u\cdot\vek v)^2 = \abs{\vek u}^2\abs{\vek v}^2$
+för alla vektorer $\vek u$, $\vek v$ i rummet.
+\end{problem}
+
+\begin{solution}
+Låt $\theta$ vara vinkeln mellan vektorerna. Enligt definitionerna är $\abs{\vek u\times\vek v} = \abs{\vek u}\abs{\vek v}\sin\theta$
+och $\vek u\cdot\vek v = \abs{\vek u}\abs{\vek v}\cos\theta$. Alltså är vänsterledet
+$\abs{\vek u}^2\abs{\vek v}^2(\sin^2\theta + \cos^2\theta) = \abs{\vek u}^2\abs{\vek v}^2$.
+(Om någon av vektorerna är nollvektorn är båda leden noll.)
+\end{solution}
+
+\end{document}

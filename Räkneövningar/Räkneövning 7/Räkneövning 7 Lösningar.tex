@@ -1,0 +1,213 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 7 -- Lösningsförslag\\ Underrum, bas, dimension och rang}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 3.5--3.6 i kursboken. Nollrummet och kolonnrummet till $A$ betecknas
+$\nollrum(A)$ och $\kolrum(A)$, och komponenterna för $\vek x$ i basen $\mathcal B$ betecknas $[\vek x]_{\mathcal B}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Underrum}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör vilka av mängderna som är underrum till $\R^3$. Motivera.
+\begin{enumerate}
+\item $U_1 = \{\vek x\in\R^3 \st x_1 + 2x_2 - x_3 = 0\}$
+\item $U_2 = \{\vek x\in\R^3 \st x_1 + x_2 + x_3 = 1\}$
+\item $U_3 = \{\vek x\in\R^3 \st x_1x_2 = 0\}$
+\item $U_4 = \{\vek x\in\R^3 \st x_1 = 2x_2 \text{ och } x_3 = 0\}$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Underrum: $U_1 = \nollrum\bigl(\kol{1&2&-1}\bigr)$ och nollrum är underrum (sats 3.17).
+Direkt: om $\vek x,\vek y\in U_1$ så uppfyller $s\vek x + t\vek y$ också ekvationen eftersom den är linjär och homogen.
+\item Inte underrum: nollvektorn uppfyller inte ekvationen.
+\item Inte underrum: $\skol{1\\0\\0}$ och $\skol{0\\1\\0}$ tillhör $U_3$ men inte summan $\skol{1\\1\\0}$.
+\item Underrum: $U_4$ är nollrummet till $\kol{1&-2&0\\0&0&1}$. Geometriskt är det linjen $\spn\{\skol{2\\1\\0}\}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $U = \{\vek x\in\R^3 \st x_1 - 2x_2 + 3x_3 = 0\}$.
+\begin{enumerate}
+\item Bestäm en bas $\mathcal B$ för $U$ och dimensionen av $U$.
+\item Visa att $\vek w = \skol{1\\2\\1}$ ligger i $U$ och bestäm $[\vek w]_{\mathcal B}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Ekvationen har de fria variablerna $x_2 = s$ och $x_3 = t$, och $x_1 = 2s - 3t$. Alltså är
+\begin{equation*}
+\vek x = s\kol{2\\1\\0} + t\kol{-3\\0\\1},
+\end{equation*}
+och $\mathcal B = \left(\skol{2\\1\\0}, \skol{-3\\0\\1}\right)$ är en bas (vektorerna spänner upp $U$ och är inte parallella). Alltså är $\dim U = 2$; $U$ är ett plan genom origo.
+\item $1 - 4 + 3 = 0$, så $\vek w\in U$. Ur andra och tredje komponenten läser vi av $s = 2$ och $t = 1$; kontroll av första komponenten: $2\cdot 2 - 3 = 1$. Alltså $[\vek w]_{\mathcal B} = \skol{2\\1}$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Nollrum, kolonnrum och rang}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{1&2&0&1&3\\2&4&1&4&7\\-1&-2&1&1&-2}.
+\end{equation*}
+\begin{enumerate}
+\item Bestäm en bas för $\nollrum(A)$ och en bas för $\kolrum(A)$.
+\item Bestäm $\rang(A)$ och $\dim\nollrum(A)$, och kontrollera rangsatsen.
+\item Avgör om $\skol{1\\3\\0}$ och $\skol{1\\0\\0}$ ligger i $\kolrum(A)$. Beskriv $\kolrum(A)$ geometriskt.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{1}{2}]{1,2,0,1,3; 2,4,1,4,7; -1,-2,1,1,-2}
+\radekv
+\gauss*[\radop{2}{3}{-1}{1}]{1,2,0,1,3; 0,0,1,2,1; 0,0,1,2,1}
+\radekv
+\gauss*[\pivoter]{1,2,0,1,3; 0,0,1,2,1; 0,0,0,0,0}.
+\end{align*}
+\begin{enumerate}
+\item Pivotkolonnerna är kolonn 1 och 3. De fria variablerna är $x_2 = r$, $x_4 = s$ och $x_5 = t$, och raderna ger
+$x_3 = -2s - t$ och $x_1 = -2r - s - 3t$. Alltså är
+\begin{equation*}
+\vek x = r\kol{-2\\1\\0\\0\\0} + s\kol{-1\\0\\-2\\1\\0} + t\kol{-3\\0\\-1\\0\\1},
+\end{equation*}
+och de tre vektorerna är en bas för $\nollrum(A)$. En bas för $\kolrum(A)$ ges av pivotkolonnerna \emph{i den ursprungliga matrisen} $A$
+(sats~3.22): $\skol{1\\2\\-1}$ och $\skol{0\\1\\1}$.
+\item $\rang(A) = 2$ och $\dim\nollrum(A) = 3$, och $2 + 3 = 5$ är antalet kolonner, i enlighet med rangsatsen.
+\item Vi söker $s$, $t$ med $s\skol{1\\2\\-1} + t\skol{0\\1\\1} = \vek b$. För $\vek b = \skol{1\\3\\0}$ ger första komponenten $s = 1$, andra $t = 1$, och tredje $-1 + 1 = 0$ stämmer. Alltså ligger vektorn i $\kolrum(A)$.
+För $\vek b = \skol{1\\0\\0}$ blir $s = 1$, $t = -2$, men tredje komponenten blir $-3 \neq 0$, så vektorn ligger inte i $\kolrum(A)$.
+
+Kolonnrummet är planet genom origo med normalvektorn $\skol{1\\2\\-1}\times\skol{0\\1\\1} = \skol{3\\-1\\1}$, dvs $3x - y + z = 0$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm en bas för och dimensionen av $\spn\{\vek v_1,\dots,\vek v_5\}$, där
+\begin{equation*}
+\vek v_1 = \kol{1\\2\\1\\0},\
+\vek v_2 = \kol{2\\4\\2\\0},\
+\vek v_3 = \kol{0\\1\\1\\1},\
+\vek v_4 = \kol{1\\3\\2\\1},\
+\vek v_5 = \kol{1\\0\\0\\1}.
+\end{equation*}
+Uttryck de övriga vektorerna i basvektorerna.
+\end{exercise}
+
+\begin{solution}
+Höljet är kolonnrummet till $A = [\vek v_1\ \cdots\ \vek v_5]$:
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,0,1,1; 2,4,1,3,0; 1,2,1,2,0; 0,0,1,1,1}
+&\radekv
+\gauss*[\radop{2}{3}{-1}{1}\radop{2}{4}{-1}{2}]{1,2,0,1,1; 0,0,1,1,-2; 0,0,1,1,-1; 0,0,1,1,1}\\
+&\radekv
+\gauss*[\radop{3}{4}{-3}{1}]{1,2,0,1,1; 0,0,1,1,-2; 0,0,0,0,1; 0,0,0,0,3}
+\radekv
+\gauss*[\pivoter]{1,2,0,1,1; 0,0,1,1,-2; 0,0,0,0,1; 0,0,0,0,0}.
+\end{align*}
+Pivotkolonnerna är 1, 3 och 5, så $(\vek v_1, \vek v_3, \vek v_5)$ är en bas och dimensionen är $3$.
+Radoperationer bevarar linjära samband mellan kolonnerna, och i trappstegsformen ser vi att kolonn 2 är $2\cdot$kolonn 1 och
+kolonn 4 är kolonn 1 $+$ kolonn 3. Alltså är $\vek v_2 = 2\vek v_1$ och $\vek v_4 = \vek v_1 + \vek v_3$.
+\end{solution}
+
+\begin{exercise}
+Låt $\mathcal B = (\vek b_1,\vek b_2,\vek b_3)$ med
+$\vek b_1 = \skol{1\\1\\0}$, $\vek b_2 = \skol{0\\1\\1}$, $\vek b_3 = \skol{1\\0\\1}$.
+Visa att $\mathcal B$ är en bas för $\R^3$ och bestäm $[\vek x]_{\mathcal B}$ för $\vek x = \skol{2\\3\\5}$.
+\end{exercise}
+
+\begin{solution}
+$\det[\vek b_1\ \vek b_2\ \vek b_3] = \dett{1&0&1\\1&1&0\\0&1&1} = 1\cdot 1 - 0 + 1\cdot 1 = 2 \neq 0$, så matrisen
+har full rang och kolonnerna är en bas. Vi söker $c_1$, $c_2$, $c_3$ med
+\begin{equation*}
+c_1 + c_3 = 2,\qquad c_1 + c_2 = 3,\qquad c_2 + c_3 = 5.
+\end{equation*}
+Summan av ekvationerna ger $c_1 + c_2 + c_3 = 5$, och därmed $c_2 = 3$, $c_3 = 2$ och $c_1 = 0$. Alltså
+$[\vek x]_{\mathcal B} = \skol{0\\3\\2}$. Kontroll: $3\vek b_2 + 2\vek b_3 = \skol{2\\3\\5}$.
+\end{solution}
+
+\begin{exercise}
+Bestäm rangen av $A = \kol{1&2&1\\2&a&1\\1&2&a}$ för alla reella $a$.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,1; 2,a,1; 1,2,a}
+\radekv
+\gauss*[\pivot{1}{1}\mojligpivot{2}{2}\mojligpivot{3}{3}]{1,2,1; 0,a-4,-1; 0,0,a-1}.
+\end{align*}
+\begin{itemize}
+\item Om $a\neq 4$ och $a\neq 1$ har varje kolonn ett pivotelement, så $\rang(A) = 3$.
+\item Om $a = 4$ blir raderna $\kol{0&0&-1}$ och $\kol{0&0&3}$, och efter ytterligare en radoperation återstår två nollskilda rader: $\rang(A) = 2$.
+\item Om $a = 1$ är sista raden en nollrad och $a - 4 = -3\neq 0$: $\rang(A) = 2$.
+\end{itemize}
+\end{solution}
+
+\begin{exercise}
+Besvara frågorna och motivera med rangsatsen.
+\begin{enumerate}
+\item $A$ är en $4\times 6$-matris med $\rang(A) = 3$. Bestäm $\dim\nollrum(A)$ och $\dim\kolrum(A)$. Är $A\vek x = \vek b$ lösbar för varje $\vek b\in\R^4$?
+\item $A$ är en $5\times 3$-matris med $\nollrum(A) = \{\nollvek\}$. Bestäm $\rang(A)$. Kan $A\vek x = \vek b$ ha mer än en lösning?
+\item Kan en $3\times 5$-matris ha ett nollrum av dimension $1$?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\dim\kolrum(A) = \rang(A) = 3$ och $\dim\nollrum(A) = 6 - 3 = 3$. Eftersom $\kolrum(A)$ bara är tredimensionellt är det inte hela $\R^4$, så det finns $\vek b$ för vilka systemet saknar lösning.
+\item $\rang(A) = 3 - 0 = 3$. Två lösningar skulle skilja sig åt med en nollskild vektor i $\nollrum(A)$ (Övning 6 i Räkneövning 4), så det finns högst en lösning.
+\item Nej: $\rang(A)\leq 3$, så $\dim\nollrum(A) = 5 - \rang(A) \geq 2$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $A\in\R^{m\times n}$ och $B\in\R^{n\times p}$. Visa att
+\begin{enumerate}
+\item $\nollrum(B)\subseteq\nollrum(AB)$,
+\item $\kolrum(AB)\subseteq\kolrum(A)$, och därmed $\rang(AB)\leq\rang(A)$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Om $B\vek x = \nollvek$ så är $AB\vek x = A\nollvek = \nollvek$.
+\item Varje vektor i $\kolrum(AB)$ har formen $AB\vek x = A(B\vek x)$, dvs $A\vek y$ med $\vek y = B\vek x$, och ligger därför i $\kolrum(A)$.
+Ett underrum till $\kolrum(A)$ har högst samma dimension, så $\rang(AB)\leq\rang(A)$.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}
+Visa att $\nollrum(A\T A) = \nollrum(A)$ för varje matris $A$, och dra slutsatsen att $\rang(A\T A) = \rang(A)$.
+(Ledning: $\vek x\T A\T A\vek x = \norm{A\vek x}^2$.) Resultatet används i minstakvadratmetoden.
+\end{problem}
+
+\begin{solution}
+Om $A\vek x = \nollvek$ är $A\T A\vek x = \nollvek$. Omvänt, om $A\T A\vek x = \nollvek$ är
+$0 = \vek x\T A\T A\vek x = (A\vek x)\T(A\vek x) = \norm{A\vek x}^2$, så $A\vek x = \nollvek$.
+Både $A$ och $A\T A$ har $n$ kolonner, och rangsatsen ger $\rang(A\T A) = n - \dim\nollrum(A\T A) = n - \dim\nollrum(A) = \rang(A)$.
+\end{solution}
+
+\end{document}

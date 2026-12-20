@@ -1,0 +1,282 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 4 -- Lösningsförslag\\ Linjärt hölje, lösningsmängder och linjärt oberoende}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 2.1 och 2.4--2.6 i kursboken.
+
+%LOSNINGAR-START
+I lösningarna visas radoperationerna på samma sätt som i Räkneövning 1. För
+homogena system räcker det att radreducera koefficientmatrisen, eftersom
+högerledet förblir noll.
+%LOSNINGAR-SLUT
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Matris--vektor-produkt och linjärt hölje}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{1 & 2 & -1\\ 0 & 3 & 1}, \qquad \vek x = \kol{2\\-1\\3}.
+\end{equation*}
+Beräkna $A\vek x$ dels rad för rad, dels som en linjärkombination av kolonnerna i $A$.
+\end{exercise}
+
+\begin{solution}
+Rad för rad: $A\vek x = \skol{1\cdot 2 + 2\cdot(-1) + (-1)\cdot 3\\ 0\cdot 2 + 3\cdot(-1) + 1\cdot 3} = \skol{-3\\0}$.
+Som linjärkombination av kolonnerna:
+\begin{equation*}
+A\vek x = 2\kol{1\\0} - 1\kol{2\\3} + 3\kol{-1\\1} = \kol{2 - 2 - 3\\ 0 - 3 + 3} = \kol{-3\\0}.
+\end{equation*}
+\end{solution}
+
+\begin{exercise}
+Låt $\vek a_1 = \skol{1\\2\\1}$ och $\vek a_2 = \skol{2\\1\\-1}$. Avgör om vektorerna
+\begin{equation*}
+\text{(a)}\ \vek b = \kol{4\\5\\1}
+\qquad\qquad
+\text{(b)}\ \vek c = \kol{1\\1\\1}
+\end{equation*}
+ligger i $\spn\{\vek a_1, \vek a_2\}$. Skriv dem i så fall som linjärkombinationer av $\vek a_1$ och $\vek a_2$.
+\end{exercise}
+
+\begin{solution}
+Vi radreducerar båda systemen $x_1\vek a_1 + x_2\vek a_2 = \vek b$ och $x_1\vek a_1 + x_2\vek a_2 = \vek c$ på en gång,
+med två högerledskolonner: de två sista kolonnerna är $\vek b$ respektive $\vek c$.
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,4,1; 2,1,5,1; 1,-1,1,1}
+\radekv
+\gauss*[\radop{2}{3}{-1}{1}]{1,2,4,1; 0,-3,-3,-1; 0,-3,-3,0}
+\radekv
+\gauss*{1,2,4,1; 0,-3,-3,-1; 0,0,0,1}.
+\end{align*}
+\begin{enumerate}
+\item För $\vek b$ är den tredje raden $0 = 0$. Rad 2 ger $x_2 = 1$ och rad 1 ger $x_1 = 4 - 2 = 2$.
+Alltså ligger $\vek b$ i höljet: $\vek b = 2\vek a_1 + \vek a_2$.
+\item För $\vek c$ ger den tredje raden $0 = 1$, så systemet är inkonsistent och $\vek c$ ligger inte i höljet.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm talet $h$ så att $\skol{1\\h\\3}$ ligger i planet $\spn\left\{\skol{1\\2\\0}, \skol{2\\1\\3}\right\}$.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}]{1,2,1; 2,1,h; 0,3,3}
+\radekv
+\gauss[\radop{2}{3}{1}{1}]{1,2,1; 0,-3,h-2; 0,3,3}
+\radekv
+\gauss{1,2,1; 0,-3,h-2; 0,0,h+1}.
+\end{align*}
+Systemet är konsistent precis när $h + 1 = 0$, dvs $h = -1$. Då är $x_2 = 1$, $x_1 = -1$ och
+$\skol{1\\-1\\3} = -\skol{1\\2\\0} + \skol{2\\1\\3}$.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Existens och lösningsmängdens struktur}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{1 & 3 & -2\\ 2 & 7 & 1\\ -1 & -2 & 7}.
+\end{equation*}
+\begin{enumerate}
+\item Har ekvationen $A\vek x = \vek b$ en lösning för varje $\vek b\in\R^3$?
+\item Bestäm ett villkor på $\vek b = \skol{b_1\\b_2\\b_3}$ som är nödvändigt och tillräckligt för att $A\vek x = \vek b$ ska vara lösbar.
+Tolka villkoret geometriskt.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}\radop{1}{3}{1}{2}]{1,3,-2,b_1; 2,7,1,b_2; -1,-2,7,b_3}
+&\radekv
+\gauss[\radop{2}{3}{-1}{1}]{1,3,-2,b_1; 0,1,5,b_2-2b_1; 0,1,5,b_3+b_1}\\
+&\radekv
+\gauss[\pivoter]{1,3,-2,b_1; 0,1,5,b_2-2b_1; 0,0,0,3b_1-b_2+b_3}.
+\end{align*}
+\begin{enumerate}
+\item Nej. Trappstegsformen saknar pivotelement i tredje raden, så enligt sats~2.6 finns
+högerled som ger ett inkonsistent system.
+\item Systemet är lösbart precis när $3b_1 - b_2 + b_3 = 0$. Geometriskt är kolonnrummet
+$\spn\{\vek a_1,\vek a_2,\vek a_3\}$ planet $3x - y + z = 0$ genom origo. (Kontroll: varje kolonn i $A$ uppfyller ekvationen.)
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Lös systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x_1 + 2x_2 - x_3 + x_4 &= 3\\
+ 2x_1 + 4x_2 + x_3 - x_4 &= 3
+\end{aligned}\right.
+\end{equation*}
+och skriv lösningsmängden som $\vek x = \vek x_p + \vek x_h$, där $\vek x_p$ är en partikulärlösning och $\vek x_h$ är den allmänna lösningen till motsvarande homogena system.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss[\radop{1}{2}{-2}{1}]{1,2,-1,1,3; 2,4,1,-1,3}
+\radekv
+\gauss[\pivoter]{1,2,-1,1,3; 0,0,3,-3,-3}.
+\end{align*}
+Pivotkolonnerna är 1 och 3, så $x_2 = s$ och $x_4 = t$ är fria. Rad 2 ger $x_3 = -1 + t$ och rad 1 ger
+$x_1 = 3 - 2s + x_3 - x_4 = 2 - 2s$. Alltså
+\begin{align*}
+\losningtva{x_1\\x_2\\x_3\\x_4}{2\\0\\-1\\0}{s}{-2\\1\\0\\0}{t}{0\\0\\1\\1},
+\end{align*}
+där $\vek x_p = \skol{2\\0\\-1\\0}$ och $\vek x_h = s\skol{-2\\1\\0\\0} + t\skol{0\\0\\1\\1}$.
+Lösningsmängden är ett plan i $\R^4$ som är parallellt med lösningsmängden till det homogena systemet.
+\end{solution}
+
+\begin{exercise}
+Antag att $A\in\R^{m\times n}$.
+\begin{enumerate}
+\item Visa att om $\vek u$ och $\vek v$ löser $A\vek x = \nollvek$, så gör även $s\vek u + t\vek v$ det för alla $s,t\in\R$.
+\item Visa att om $\vek p$ och $\vek q$ båda löser $A\vek x = \vek b$, så löser $\vek p - \vek q$ det homogena systemet $A\vek x = \nollvek$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Räknereglerna för matris--vektor-produkten (sats 2.2) ger
+\begin{enumerate}
+\item $A(s\vek u + t\vek v) = sA\vek u + tA\vek v = s\nollvek + t\nollvek = \nollvek$,
+\item $A(\vek p - \vek q) = A\vek p - A\vek q = \vek b - \vek b = \nollvek$.
+\end{enumerate}
+Del (b) visar att två lösningar till $A\vek x = \vek b$ skiljer sig åt med en lösning till det homogena systemet, vilket är innebörden av sats~2.7.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Linjärt oberoende}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör om vektorerna är linjärt oberoende. Ange ett linjärt samband om de är beroende.
+\begin{enumerate}
+\item $\skol{1\\2\\1}$, $\skol{2\\1\\0}$, $\skol{0\\3\\2}$
+\item $\skol{1\\1\\0\\1}$, $\skol{0\\1\\1\\1}$, $\skol{1\\0\\1\\1}$
+\item $\skol{1\\2\\3}$, $\skol{4\\5\\6}$, $\skol{7\\8\\10}$, $\skol{1\\0\\-1}$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Vektorerna $\vek v_1,\dots,\vek v_p$ är linjärt oberoende precis när $c_1\vek v_1 + \dots + c_p\vek v_p = \nollvek$
+bara har den triviala lösningen, dvs när varje kolonn i matrisen $[\vek v_1\ \cdots\ \vek v_p]$ blir en pivotkolonn.
+\begin{enumerate}
+\item
+\begin{align*}
+\gauss*[\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,0; 2,1,3; 1,0,2}
+&\radekv
+\gauss*[\radmult{2}{-\tfrac13}\radmult{3}{-\tfrac12}]{1,2,0; 0,-3,3; 0,-2,2}\\
+&\radekv
+\gauss*[\radop{2}{3}{-1}{1}]{1,2,0; 0,1,-1; 0,1,-1}
+\radekv
+\gauss*[\pivoter]{1,2,0; 0,1,-1; 0,0,0}.
+\end{align*}
+Tredje kolonnen saknar pivotelement, så vektorerna är linjärt beroende. Med $c_3 = 1$ ger raderna $c_2 = 1$ och
+$c_1 = -2c_2 = -2$, dvs
+\begin{equation*}
+-2\vek v_1 + \vek v_2 + \vek v_3 = \nollvek, \qquad \vek v_3 = 2\vek v_1 - \vek v_2.
+\end{equation*}
+\item
+\begin{align*}
+\gauss*[\radop{1}{2}{-1}{1}\radop{1}{4}{-1}{2}]{1,0,1; 1,1,0; 0,1,1; 1,1,1}
+&\radekv
+\gauss*[\radop{2}{3}{-1}{1}\radop{2}{4}{-1}{2}]{1,0,1; 0,1,-1; 0,1,1; 0,1,0}\\
+&\radekv
+\gauss*[\radop{3}{4}{-\tfrac12}{1}]{1,0,1; 0,1,-1; 0,0,2; 0,0,1}
+\radekv
+\gauss*[\pivoter]{1,0,1; 0,1,-1; 0,0,2; 0,0,0}.
+\end{align*}
+Alla tre kolonnerna är pivotkolonner, så vektorerna är linjärt oberoende.
+\item Fyra vektorer i $\R^3$ är alltid linjärt beroende (sats 2.9): matrisen har bara tre rader och kan därför
+ha högst tre pivotkolonner. (Ett samband är $5\vek v_1 - 2\vek v_2 + 3\vek v_4 = \nollvek$.)
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm de värden på $a$ för vilka vektorerna
+$\skol{1\\1\\a}$, $\skol{1\\a\\1}$ och $\skol{a\\1\\1}$ är linjärt beroende.
+Jämför med Övning 9 i Räkneövning 1.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss*[\radop{1}{2}{-1}{1}\radop{1}{3}{-a}{2}]{1,1,a; 1,a,1; a,1,1}
+&\radekv
+\gauss*[\radop{2}{3}{1}{1}]{1,1,a; 0,a-1,1-a; 0,1-a,1-a^2}\\
+&\radekv
+\gauss*[\pivot{1}{1}\mojligpivot{2}{2}\mojligpivot{3}{3}]{1,1,a; 0,a-1,1-a; 0,0,2-a-a^2}.
+\end{align*}
+Här är $2 - a - a^2 = -(a+2)(a-1)$.
+\begin{itemize}
+\item Om $a \neq 1$ och $a\neq -2$ är alla tre diagonalelementen nollskilda, så alla kolonner är pivotkolonner och vektorerna är oberoende.
+\item Om $a = 1$ är de tre vektorerna lika, och alltså beroende.
+\item Om $a = -2$ blir sista raden en nollrad, och vektorerna är beroende. Ett samband är $\vek v_1 + \vek v_2 + \vek v_3 = \nollvek$.
+\end{itemize}
+Vektorerna är alltså linjärt beroende precis när $a = 1$ eller $a = -2$, samma värden som gjorde att systemet i Räkneövning 1 inte hade en entydig lösning.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Antag att $\vek v_1$, $\vek v_2$, $\vek v_3$ är linjärt oberoende. Visa att också
+$\vek v_1 + \vek v_2$, $\vek v_2 + \vek v_3$ och $\vek v_1 + \vek v_3$ är linjärt oberoende.
+\end{problem}
+
+\begin{solution}
+Antag att $c_1(\vek v_1 + \vek v_2) + c_2(\vek v_2 + \vek v_3) + c_3(\vek v_1 + \vek v_3) = \nollvek$. Då är
+\begin{equation*}
+(c_1 + c_3)\vek v_1 + (c_1 + c_2)\vek v_2 + (c_2 + c_3)\vek v_3 = \nollvek,
+\end{equation*}
+och eftersom $\vek v_1,\vek v_2,\vek v_3$ är oberoende är $c_1 + c_3 = c_1 + c_2 = c_2 + c_3 = 0$.
+Detta system har bara lösningen $c_1 = c_2 = c_3 = 0$ (addera de tre ekvationerna: $2(c_1+c_2+c_3) = 0$, och dra sedan av var och en).
+\end{solution}
+
+\begin{problem}
+Vid förbränning av propan reagerar propan och syre till koldioxid och vatten:
+\begin{equation*}
+x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \longrightarrow x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}.
+\end{equation*}
+Bestäm de minsta positiva heltalen $x_1,\dots,x_4$ som balanserar reaktionen, genom att ställa upp och lösa ett
+homogent linjärt ekvationssystem (ett villkor för varje grundämne).
+\end{problem}
+
+\begin{solution}
+Antalet atomer av varje slag ska vara lika på båda sidor:
+\begin{equation*}
+\text{C: } 3x_1 = x_3,\qquad \text{H: } 8x_1 = 2x_4,\qquad \text{O: } 2x_2 = 2x_3 + x_4.
+\end{equation*}
+Vi skriver vätevillkoret som $4x_1 - x_4 = 0$ och ordnar ekvationerna så att radreduceringen blir enkel:
+\begin{align*}
+\gauss*[\radmult{3}{3}]{3,0,-1,0; 0,2,-2,-1; 4,0,0,-1}
+\radekv
+\gauss*[\radop{1}{3}{-4}{1}]{3,0,-1,0; 0,2,-2,-1; 12,0,0,-3}
+\radekv
+\gauss*[\pivoter]{3,0,-1,0; 0,2,-2,-1; 0,0,4,-3}.
+\end{align*}
+Med $x_4 = t$ fri får vi $x_3 = \tfrac34 t$, $x_2 = \tfrac12(2x_3 + x_4) = \tfrac54 t$ och $x_1 = \tfrac13 x_3 = \tfrac14 t$.
+Valet $t = 4$ ger de minsta positiva heltalen:
+\begin{equation*}
+\mathrm{C_3H_8} + 5\,\mathrm{O_2} \longrightarrow 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}.
+\end{equation*}
+\end{solution}
+
+\end{document}
