@@ -1,0 +1,244 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 5 -- Lösningsförslag\\ Linjära avbildningar och matrisalgebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 3.1--3.2 i kursboken. Med \emph{standardmatrisen} för en linjär
+avbildning $L:\R^n\to\R^m$ menas matrisen $A = [L(\ee_1)\ \cdots\ L(\ee_n)]$, så att $L(\vek x) = A\vek x$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Linjära avbildningar}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör vilka av avbildningarna som är linjära. Ange standardmatrisen för de linjära.
+\begin{enumerate}
+\item $L:\R^2\to\R^2$, $L\left(\skol{x_1\\x_2}\right) = \skol{x_1 + 2x_2\\ 3x_1 - x_2}$
+\item $L:\R^2\to\R^2$, $L\left(\skol{x_1\\x_2}\right) = \skol{x_1 + 1\\ x_2}$
+\item $L:\R^2\to\R^2$, $L\left(\skol{x_1\\x_2}\right) = \skol{x_1x_2\\ x_1}$
+\item $L:\R^3\to\R^3$, $L(\vek x) = \vek a\times\vek x$ där $\vek a = \skol{1\\2\\3}$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Linjär, med standardmatrisen $\kol{1&2\\3&-1}$ (kolonnerna är $L(\ee_1)$ och $L(\ee_2)$).
+\item Inte linjär: en linjär avbildning uppfyller $L(\nollvek) = \nollvek$, men här är $L(\nollvek) = \skol{1\\0}$.
+\item Inte linjär: $L\left(2\skol{1\\1}\right) = \skol{4\\2}$ men $2L\left(\skol{1\\1}\right) = \skol{2\\2}$.
+\item Linjär, eftersom kryssprodukten är distributiv och $\vek a\times(t\vek x) = t(\vek a\times\vek x)$. Kolonnerna är
+\begin{equation*}
+\vek a\times\ee_1 = \kol{0\\3\\-2},\quad \vek a\times\ee_2 = \kol{-3\\0\\1},\quad \vek a\times\ee_3 = \kol{2\\-1\\0},
+\end{equation*}
+så $A = \skol{0&-3&2\\3&0&-1\\-2&1&0}$.
+Matrisen är antisymmetrisk: $A\T = -A$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Den linjära avbildningen $L:\R^3\to\R^2$ uppfyller
+\begin{equation*}
+L(\ee_1) = \kol{1\\2},\qquad L(\ee_2) = \kol{0\\-1},\qquad L(\ee_3) = \kol{3\\1}.
+\end{equation*}
+Bestäm standardmatrisen för $L$ och beräkna $L\left(\skol{2\\1\\-1}\right)$.
+\end{exercise}
+
+\begin{solution}
+$A = \kol{1&0&3\\2&-1&1}$ och
+$L\left(\skol{2\\1\\-1}\right) = 2\skol{1\\2} + \skol{0\\-1} - \skol{3\\1} = \skol{-1\\2}$.
+\end{solution}
+
+\begin{exercise}
+Den linjära avbildningen $L:\R^2\to\R^2$ uppfyller $L\left(\skol{1\\1}\right) = \skol{3\\1}$ och
+$L\left(\skol{1\\-1}\right) = \skol{1\\-1}$. Bestäm standardmatrisen för $L$.
+\end{exercise}
+
+\begin{solution}
+Vi skriver basvektorerna som linjärkombinationer av de givna vektorerna:
+$\ee_1 = \tfrac12\left(\skol{1\\1} + \skol{1\\-1}\right)$ och $\ee_2 = \tfrac12\left(\skol{1\\1} - \skol{1\\-1}\right)$.
+Linjäriteten ger
+\begin{equation*}
+L(\ee_1) = \tfrac12\left(\kol{3\\1} + \kol{1\\-1}\right) = \kol{2\\0},\qquad
+L(\ee_2) = \tfrac12\left(\kol{3\\1} - \kol{1\\-1}\right) = \kol{1\\1},
+\end{equation*}
+och standardmatrisen är $A = \skol{2&1\\0&1}$.
+\end{solution}
+
+\begin{exercise}
+\begin{enumerate}
+\item Bestäm standardmatrisen $R(\theta)$ för rotation moturs med vinkeln $\theta$ kring origo i planet.
+\item Beräkna bilden av $\skol{2\\0}$ vid rotation med vinkeln $\pi/3$.
+\item Visa att $R(\alpha)R(\beta) = R(\alpha+\beta)$ och tolka resultatet.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\ee_1$ avbildas på $\skol{\cos\theta\\ \sin\theta}$ och $\ee_2$ på $\skol{-\sin\theta\\ \cos\theta}$, så
+$R(\theta) = \kol{\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta}$.
+\item $R(\pi/3)\skol{2\\0} = 2\skol{1/2\\ \sqrt3/2} = \skol{1\\ \sqrt3}$.
+\item Med additionsformlerna för sinus och cosinus är
+\begin{align*}
+R(\alpha)R(\beta) &= \kol{\cos\alpha\cos\beta - \sin\alpha\sin\beta & -(\cos\alpha\sin\beta + \sin\alpha\cos\beta)\\
+\sin\alpha\cos\beta + \cos\alpha\sin\beta & \cos\alpha\cos\beta - \sin\alpha\sin\beta}\\
+&= \kol{\cos(\alpha+\beta) & -\sin(\alpha+\beta)\\ \sin(\alpha+\beta) & \cos(\alpha+\beta)} = R(\alpha+\beta).
+\end{align*}
+Att först rotera vinkeln $\beta$ och sedan vinkeln $\alpha$ är samma sak som att rotera vinkeln $\alpha + \beta$:
+matrisprodukten svarar mot sammansättning av avbildningarna.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $\vek u = \skol{1\\2}$ och låt $\ell$ vara linjen genom origo med riktningen $\vek u$.
+\begin{enumerate}
+\item Bestäm standardmatrisen $P$ för den ortogonala projektionen på $\ell$, $\vek x\mapsto \proj{u}{x}$.
+\item Visa att $P^2 = P$ och förklara geometriskt varför det måste vara så.
+\item Bestäm standardmatrisen $S$ för speglingen i $\ell$. (Ledning: $S\vek x = \vek x + 2(\proj{u}{x} - \vek x)$.)
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\proj{u}{x} = \dfrac{\vek x\cdot\vek u}{\abs{\vek u}^2}\vek u = \dfrac{x_1 + 2x_2}{5}\skol{1\\2}$, så
+$P = \dfrac15\kol{1&2\\2&4}$.
+\item $P^2 = \dfrac1{25}\kol{1+4 & 2+8\\ 2+8 & 4+16} = \dfrac1{25}\kol{5&10\\10&20} = P$.
+En vektor som redan ligger på $\ell$ påverkas inte av projektionen, så att projicera två gånger ger samma resultat som att projicera en gång.
+\item $S = 2P - I = \dfrac15\kol{2-5&4\\4&8-5} = \dfrac15\kol{-3&4\\4&3}$.
+Kontroll: $S\vek u = \tfrac15\skol{5\\10} = \vek u$ och $S\skol{2\\-1} = \tfrac15\skol{-10\\5} = -\skol{2\\-1}$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Matrisalgebra}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{1&2\\0&-1\\3&1}, \qquad B = \kol{2&-1&0\\1&3&1}.
+\end{equation*}
+Beräkna de produkter av $AB$, $BA$, $A^2$ och $A\T A$ som är definierade.
+\end{exercise}
+
+\begin{solution}
+$A$ är $3\times 2$ och $B$ är $2\times 3$. Rad--kolonn-regeln ger
+\begin{equation*}
+AB = \kol{1\cdot2 + 2\cdot1 & -1 + 6 & 0 + 2\\ 0 - 1 & 0 - 3 & 0 - 1\\ 6 + 1 & -3 + 3 & 0 + 1}
+= \kol{4&5&2\\-1&-3&-1\\7&0&1},
+\qquad
+BA = \kol{2&5\\4&0}.
+\end{equation*}
+$A^2$ är inte definierad eftersom antalet kolonner i $A$ (två) inte är lika med antalet rader (tre). Slutligen är
+$A\T A = \kol{1&0&3\\2&-1&1}\kol{1&2\\0&-1\\3&1} = \kol{10&5\\5&6}$.
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&1\\0&1}$ och $B = \kol{1&0\\1&1}$.
+\begin{enumerate}
+\item Beräkna $AB$ och $BA$.
+\item Visa att $(A+B)^2 \neq A^2 + 2AB + B^2$. Vilken är den korrekta utvecklingen av $(A+B)^2$?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $AB = \kol{2&1\\1&1}$ och $BA = \kol{1&1\\1&2}$, så $AB\neq BA$.
+\item $(A+B)^2 = (A+B)(A+B) = A^2 + AB + BA + B^2$, som skiljer sig från $A^2 + 2AB + B^2$ med $BA - AB = \kol{-1&0\\0&1} \neq 0$.
+(Konkret: $A + B = \kol{2&1\\1&2}$ och $(A+B)^2 = \kol{5&4\\4&5}$, medan $A^2 + 2AB + B^2 = \kol{1&2\\0&1} + \kol{4&2\\2&2} + \kol{1&0\\2&1} = \kol{6&4\\4&4}$.)
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $L_1$ vara rotation med vinkeln $\pi/2$ moturs och $L_2$ spegling i $x$-axeln i planet.
+\begin{enumerate}
+\item Bestäm standardmatrisen för $L_2\circ L_1$ (först $L_1$, sedan $L_2$) och för $L_1\circ L_2$.
+\item Tolka de två sammansatta avbildningarna geometriskt.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+Med $A_1 = \kol{0&-1\\1&0}$ och $A_2 = \kol{1&0\\0&-1}$ får vi
+\begin{equation*}
+A_2A_1 = \kol{0&-1\\-1&0}, \qquad A_1A_2 = \kol{0&1\\1&0}.
+\end{equation*}
+$L_2\circ L_1$ byter $\skol{x_1\\x_2}$ mot $\skol{-x_2\\-x_1}$, vilket är spegling i linjen $y = -x$, medan
+$L_1\circ L_2$ är spegling i linjen $y = x$. Ordningen spelar alltså roll.
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&2&0\\-1&3&4}$. Beräkna $AA\T$ och $A\T A$ och visa att båda är symmetriska.
+Visa sedan att $BB\T$ är symmetrisk för varje matris $B$.
+\end{exercise}
+
+\begin{solution}
+\begin{equation*}
+AA\T = \kol{5 & 5\\ 5 & 26}, \qquad
+A\T A = \kol{2 & -1 & -4\\ -1 & 13 & 12\\ -4 & 12 & 16}.
+\end{equation*}
+Båda är symmetriska. Allmänt ger räknereglerna för transponat $(BB\T)\T = (B\T)\T B\T = BB\T$.
+\end{solution}
+
+\begin{exercise}
+Låt $N = \kol{0&1&0\\0&0&1\\0&0&0}$. Beräkna $N^2$ och $N^3$. Beräkna sedan $(I + N)^3$.
+\end{exercise}
+
+\begin{solution}
+$N^2 = \kol{0&0&1\\0&0&0\\0&0&0}$ och $N^3 = 0$. Eftersom $I$ och $N$ kommuterar gäller binomialsatsen, och
+\begin{equation*}
+(I + N)^3 = I + 3N + 3N^2 + N^3 = \kol{1&3&3\\0&1&3\\0&0&1}.
+\end{equation*}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+\begin{enumerate}
+\item Visa att varje kvadratisk matris $A$ kan skrivas som $A = S + K$, där $S$ är symmetrisk och $K$ antisymmetrisk.
+(Ledning: betrakta $A + A\T$ och $A - A\T$.)
+\item Gör uppdelningen för $A = \kol{1&4\\2&3}$.
+\item Visa att $\vek x\T K\vek x = 0$ för varje antisymmetrisk matris $K$ och varje vektor $\vek x$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Sätt $S = \tfrac12(A + A\T)$ och $K = \tfrac12(A - A\T)$. Då är $S + K = A$, $S\T = \tfrac12(A\T + A) = S$ och $K\T = \tfrac12(A\T - A) = -K$.
+\item $S = \kol{1&3\\3&3}$ och $K = \kol{0&1\\-1&0}$.
+\item Talet $\vek x\T K\vek x$ är en $1\times1$-matris och därför lika med sitt transponat:
+$\vek x\T K\vek x = (\vek x\T K\vek x)\T = \vek x\T K\T\vek x = -\vek x\T K\vek x$. Alltså är det noll.
+\end{enumerate}
+\end{solution}
+
+\begin{problem}
+En enkel befolkningsmodell delar in en population i unga och vuxna. Varje år överlever $40$\,\% av de unga och
+blir vuxna, medan varje vuxen i genomsnitt får $1{,}2$ ungar och $80$\,\% av de vuxna överlever.
+Med $\vek x_k = \skol{u_k\\v_k}$ (antal unga och vuxna år $k$) blir modellen $\vek x_{k+1} = A\vek x_k$.
+\begin{enumerate}
+\item Bestäm matrisen $A$.
+\item Beräkna $\vek x_2$ om $\vek x_0 = \skol{100\\50}$.
+\item Uttryck $\vek x_k$ med hjälp av en matrispotens.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item $u_{k+1} = 1{,}2\,v_k$ och $v_{k+1} = 0{,}4\,u_k + 0{,}8\,v_k$, så $A = \kol{0 & 1{,}2\\ 0{,}4 & 0{,}8}$.
+\item $\vek x_1 = A\vek x_0 = \skol{60\\80}$ och $\vek x_2 = A\vek x_1 = \skol{96\\88}$.
+\item $\vek x_k = A^k\vek x_0$. (Hur $A^k$ beter sig för stora $k$ studerar vi med egenvärden i kapitel 5; se Räkneövning 10.)
+\end{enumerate}
+\end{solution}
+
+\end{document}

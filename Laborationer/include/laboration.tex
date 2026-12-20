@@ -1,0 +1,19 @@
+% Gemensam preambel för laborationerna i MVE024/MVE611.
+% Läses in efter ../../Räkneövningar/include/packagescommands-rakneovningar.
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!60!black},
+  showstringspaces=false,
+  frame=single, framerule=0.3pt, rulecolor=\color{black!30},
+  backgroundcolor=\color{black!3},
+  columns=fullflexible, keepspaces=true, breaklines=true,
+  literate={å}{{\aa}}1 {ä}{{\"a}}1 {ö}{{\"o}}1 {Å}{{\AA}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1,
+}
+\sloppy
+\newcommand{\py}[1]{\lstinline[basicstyle=\ttfamily]{#1}}
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}

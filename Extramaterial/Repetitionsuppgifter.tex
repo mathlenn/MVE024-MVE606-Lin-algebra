@@ -1,0 +1,135 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../Räkneövningar/include/linalg}
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\Repetition}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Blandade repetitionsuppgifter\\ med facit}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Uppgifterna är blandade från hela kursen och ordnade ungefär efter kursbokens kapitel. Försök först avgöra vilken metod som passar,
+eftersom det är just det som tentan prövar. Kortfattade svar finns i slutet.
+
+\section*{Uppgifter}
+
+\begin{exercise}
+Bestäm vinkeln mellan två rymddiagonaler i en kub.
+\end{exercise}
+
+\begin{exercise}
+Bestäm en ekvation för planet som innehåller linjen $\skol{x\\y\\z} = \skol{1\\0\\1} + t\skol{1\\2\\0}$ och punkten $(2,1,3)$.
+\end{exercise}
+
+\begin{exercise}
+Bestäm den ortogonala projektionen av $\skol{1\\2\\3}$ på linjen $\spn\left\{\skol{1\\1\\1}\right\}$ och på planet $x + y + z = 0$.
+\end{exercise}
+
+\begin{exercise}
+Lös systemet
+$\left\{\begin{aligned} x_1 + x_2 + x_3 + x_4 &= 4\\ x_1 - x_2 + x_3 - x_4 &= 0\\ 2x_1 + 2x_3 &= 4\end{aligned}\right.$
+och ange lösningsmängden på parameterform.
+\end{exercise}
+
+\begin{exercise}
+Avgör för varje reellt $k$ om systemet $x + ky = 1$, $kx + y = 1$ har en entydig lösning, oändligt många lösningar eller ingen lösning.
+\end{exercise}
+
+\begin{exercise}
+Bestäm $\rang A$ och en bas för $\nollrum(A)$ då $A = \kol{1&2&3\\4&5&6\\7&8&9}$.
+\end{exercise}
+
+\begin{exercise}
+Är $\skol{1\\2\\3}$, $\skol{2\\3\\4}$, $\skol{3\\4\\5}$ en bas för $\R^3$?
+\end{exercise}
+
+\begin{exercise}
+Lös matrisekvationen $XA = B$ då $A = \kol{1&1\\0&1}$ och $B = \kol{1&2\\3&4}$.
+\end{exercise}
+
+\begin{exercise}
+Beräkna $\dett{2&1&1&1\\1&2&1&1\\1&1&2&1\\1&1&1&2}$. (Ledning: egenvärden, eller radoperationer.)
+\end{exercise}
+
+\begin{exercise}
+Bestäm standardmatrisen för den ortogonala projektionen på planet $x + y + z = 0$.
+\end{exercise}
+
+\begin{exercise}
+Bestäm den $2\times2$-matris som har egenvärdena $2$ och $3$ med egenvektorerna $\skol{1\\0}$ respektive $\skol{1\\1}$.
+\end{exercise}
+
+\begin{exercise}
+Bestäm med Gram--Schmidts metod en ortogonal bas för det underrum till $\R^4$ som spänns upp av
+$\skol{1\\0\\1\\0}$, $\skol{1\\1\\1\\1}$ och $\skol{0\\1\\2\\1}$.
+\end{exercise}
+
+\begin{exercise}
+Anpassa modellen $y = ct^2$ till datapunkterna $(1, 2)$, $(2, 7)$ och $(3, 19)$ med minstakvadratmetoden.
+\end{exercise}
+
+\begin{exercise}
+Låt $L:\R^{2\times2}\to\R^{2\times2}$ ges av $L(X) = AX - XA$ med $A = \kol{1&0\\0&2}$. Bestäm matrisen för $L$ i basen
+$(E_{11}, E_{12}, E_{21}, E_{22})$, nollrummet $\nollrum(L)$ och egenvärdena.
+\end{exercise}
+
+\begin{exercise}
+En bilpool har bilar i två städer. Varje dag stannar $90$\,\% av bilarna i stad 1 kvar där medan $10$\,\% körs till stad 2, och
+$80$\,\% av bilarna i stad 2 stannar medan $20$\,\% körs till stad 1. Hur fördelas bilarna på lång sikt?
+\end{exercise}
+
+\begin{exercise}
+Avgör om den kvadratiska formen $Q(\vek x) = 2x_1^2 + 2x_2^2 + 2x_3^2 + 2x_1x_2 + 2x_1x_3 - 2x_2x_3$ är positivt definit.
+\end{exercise}
+
+\begin{exercise}
+Bestäm singulärvärdena till $A = \kol{1&1\\0&0\\1&-1}$. Vad säger resultatet om avbildningen $\vek x\mapsto A\vek x$?
+\end{exercise}
+
+\begin{exercise}
+Potensmetoden används på $A = \kol{1&1\\1&0}$ med $\vek x^0 = \skol{1\\0}$ (utan normering). Visa att iteraten består av Fibonaccital och bestäm
+gränsvärdet för kvoten mellan komponenterna.
+\end{exercise}
+
+\begin{exercise}
+Skriv svängningsekvationen $y'' + 4y = 0$ som ett system $\vek x' = A\vek x$ och bestäm egenvärdena till $A$. Tolka resultatet.
+\end{exercise}
+
+\begin{problem}
+\begin{enumerate}
+\item Visa att $\rang(\vek u\vek v\T) = 1$ om $\vek u$ och $\vek v$ är nollskilda.
+\item Visa att om $A$ är inverterbar och $AB = AC$, så är $B = C$. Ge ett exempel som visar att det inte gäller i allmänhet.
+\item Visa att en matris $P$ med $P^2 = P$ och $P\T = P$ är den ortogonala projektionen på $\kolrum(P)$.
+\end{enumerate}
+\end{problem}
+
+\section*{Facit}
+
+\begin{enumerate}[label=\arabic*.]
+\item $\arccos\tfrac13\approx 70{,}5^\circ$ (vektorerna $\skol{1\\1\\1}$ och $\skol{1\\1\\-1}$).
+\item $4x - 2y - z = 3$.
+\item $\skol{2\\2\\2}$ respektive $\skol{-1\\0\\1}$.
+\item $\vek x = \skol{2\\2\\0\\0} + s\skol{-1\\0\\1\\0} + t\skol{0\\-1\\0\\1}$ (tredje ekvationen är summan av de två första).
+\item $k\neq\pm1$: entydig lösning $x = y = \tfrac1{1+k}$. $k = 1$: oändligt många. $k = -1$: ingen lösning.
+\item $\rang A = 2$, $\nollrum(A) = \spn\left\{\skol{1\\-2\\1}\right\}$.
+\item Nej: $\vek v_1 - 2\vek v_2 + \vek v_3 = \nollvek$.
+\item $X = BA^{-1} = \kol{1&1\\3&1}$.
+\item $5$ (matrisen är $I + J$ med egenvärdena $5, 1, 1, 1$).
+\item $I - \tfrac13\kol{1&1&1\\1&1&1\\1&1&1} = \tfrac13\kol{2&-1&-1\\-1&2&-1\\-1&-1&2}$.
+\item $A = PDP^{-1} = \kol{2&1\\0&3}$.
+\item $\skol{1\\0\\1\\0}$, $\skol{0\\1\\0\\1}$, $\skol{-1\\0\\1\\0}$.
+\item $c = \dfrac{1\cdot 2 + 4\cdot 7 + 9\cdot 19}{1 + 16 + 81} = \dfrac{201}{98}\approx 2{,}05$.
+\item $\diag(0, -1, 1, 0)$; $\nollrum(L)$ = diagonalmatriserna; egenvärdena $0$ (dubbelt), $-1$ och $1$.
+\item Övergångsmatrisen $\kol{0{,}9&0{,}2\\0{,}1&0{,}8}$ har egenvärdena $1$ och $0{,}7$; jämviktsfördelningen är $\tfrac23$ i stad 1 och $\tfrac13$ i stad 2.
+\item Nej, positivt semidefinit: egenvärdena är $3, 3, 0$ (till exempel är $Q(1,-1,-1) = 0$).
+\item $A\T A = 2I$, så $\sigma_1 = \sigma_2 = \sqrt2$: avbildningen förlänger alla vektorer med faktorn $\sqrt2$ (den är $\sqrt2$ gånger en isometri).
+\item $\vek x^k = \skol{F_{k+1}\\F_k}$; kvoten går mot det dominanta egenvärdet $\tfrac{1+\sqrt5}{2}$ (gyllene snittet).
+\item $A = \kol{0&1\\-4&0}$ med $\lambda = \pm2\i$: rena svängningar med vinkelfrekvensen $2$, varken dämpade eller växande.
+\item (a) Varje kolonn är en multipel av $\vek u$. (b) Multiplicera med $A^{-1}$ från vänster; $A = \kol{1&0\\0&0}$, $B = \kol{0&0\\0&1}$, $C = 0$.
+(c) $\vek x = P\vek x + (I - P)\vek x$ där $P\vek x\in\kolrum(P)$ och $(I-P)\vek x\perp\kolrum(P)$, ty $(P\vek y)\T(I - P)\vek x = \vek y\T(P - P^2)\vek x = 0$.
+\end{enumerate}
+
+\end{document}

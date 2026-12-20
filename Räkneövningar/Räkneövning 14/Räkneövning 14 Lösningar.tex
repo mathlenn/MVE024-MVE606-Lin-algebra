@@ -1,0 +1,187 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 14 -- Lösningsförslag\\ Iterativa metoder och numeriska egenvärdesmetoder}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 6.4--6.9 i kursboken. Räkningarna är tänkta att göras för hand eller med miniräknare;
+motsvarande algoritmer implementeras i laboration 4. Spektralradien betecknas $\rho(G) = \max\abs{\lambda}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Jacobi och Gauss--Seidel}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{4&1&0\\1&4&1\\0&1&4},\qquad \vek b = \kol{5\\6\\5}.
+\end{equation*}
+\begin{enumerate}
+\item Visa att $A$ är strängt diagonaldominant och att $\vek x^* = \skol{1\\1\\1}$ är den exakta lösningen.
+\item Gör två iterationer med Jacobis metod med start i $\vek x^0 = \nollvek$.
+\item Gör två iterationer med Gauss--Seidels metod med start i $\vek x^0 = \nollvek$.
+\item Jämför felen $\norm{\vek x^2 - \vek x^*}_\infty$ för de två metoderna.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item På varje rad är diagonalelementet $4$ större än summan av beloppen av de övriga elementen ($1$, $2$ respektive $1$). $A\skol{1\\1\\1} = \skol{5\\6\\5}$.
+\item Jacobi: $x_i^{k+1} = \bigl(b_i - \sum_{j\neq i}a_{ij}x_j^k\bigr)/a_{ii}$, dvs
+\begin{equation*}
+x_1^{k+1} = \tfrac14(5 - x_2^k),\qquad x_2^{k+1} = \tfrac14(6 - x_1^k - x_3^k),\qquad x_3^{k+1} = \tfrac14(5 - x_2^k).
+\end{equation*}
+Med $\vek x^0 = \nollvek$ blir $\vek x^1 = \skol{1{,}25\\1{,}5\\1{,}25}$ och $\vek x^2 = \skol{0{,}875\\0{,}875\\0{,}875}$.
+\item Gauss--Seidel använder varje ny komponent direkt:
+Första iterationen:
+$x_1 = \tfrac54 = 1{,}25$, \ $x_2 = \tfrac14(6 - 1{,}25) = 1{,}1875$, \ $x_3 = \tfrac14(5 - 1{,}1875) = 0{,}953125$.\\
+Andra iterationen:
+$x_1 = \tfrac14(5 - 1{,}1875) = 0{,}953125$, \ $x_2 = \tfrac14(6 - 2\cdot 0{,}953125) = 1{,}0234375$, \
+$x_3 = \tfrac14(5 - 1{,}0234375) \approx 0{,}9941$.
+\item Jacobi: $\norm{\vek x^2 - \vek x^*}_\infty = 0{,}125$. Gauss--Seidel: $\approx 0{,}047$. Gauss--Seidel konvergerar snabbare här; för denna matris är
+$\rho(B_J) = \tfrac{\sqrt2}{4}\approx 0{,}35$ och spektralradien för Gauss--Seidels iterationsmatris är $\rho(B_J)^2 = \tfrac18$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&2\\3&1}$.
+\begin{enumerate}
+\item Bestäm Jacobis iterationsmatris $B_J = -D^{-1}(A - D)$, där $D$ är diagonalen i $A$, och dess spektralradie. Konvergerar Jacobis metod?
+\item Hur kan ekvationerna i systemet $A\vek x = \vek b$ ordnas om så att Jacobis metod säkert konvergerar?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $D = I$ och $B_J = -\kol{0&2\\3&0}$, med $p(\lambda) = \lambda^2 - 6$. Alltså är $\rho(B_J) = \sqrt6 > 1$, och metoden divergerar för nästan alla startvektorer.
+\item Byt plats på ekvationerna. Då blir matrisen $\kol{3&1\\1&2}$, som är strängt diagonaldominant, och Jacobis metod konvergerar. ($\rho(B_J) = 1/\sqrt6$.)
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Lös $A\vek x = \vek b$ med $A = \kol{4&1\\1&3}$ och $\vek b = \skol{1\\2}$ med konjugerade gradient-metoden, med start i $\vek x^0 = \nollvek$.
+Visa att metoden ger den exakta lösningen efter två steg.
+\end{exercise}
+
+\begin{solution}
+$A$ är symmetrisk och positivt definit. Med $\vek r^0 = \vek b - A\vek x^0 = \skol{1\\2}$ och $\vek p^0 = \vek r^0$:
+\begin{align*}
+\alpha_0 &= \frac{\vek r^0\cdot\vek r^0}{\vek p^0\cdot A\vek p^0} = \frac{5}{\skol{1\\2}\cdot\skol{6\\7}} = \frac14,
+\qquad \vek x^1 = \vek x^0 + \alpha_0\vek p^0 = \kol{1/4\\1/2},\\
+\vek r^1 &= \vek r^0 - \alpha_0A\vek p^0 = \kol{-1/2\\1/4},
+\qquad \beta_0 = \frac{\vek r^1\cdot\vek r^1}{\vek r^0\cdot\vek r^0} = \frac{5/16}{5} = \frac1{16},\\
+\vek p^1 &= \vek r^1 + \beta_0\vek p^0 = \frac1{16}\kol{-7\\6},
+\qquad A\vek p^1 = \frac1{16}\kol{-22\\11},\\
+\alpha_1 &= \frac{\vek r^1\cdot\vek r^1}{\vek p^1\cdot A\vek p^1} = \frac{5/16}{220/256} = \frac4{11},
+\qquad \vek x^2 = \vek x^1 + \alpha_1\vek p^1 = \frac1{11}\kol{1\\7}.
+\end{align*}
+Den exakta lösningen är $A^{-1}\vek b = \tfrac1{11}\kol{3&-1\\-1&4}\skol{1\\2} = \tfrac1{11}\skol{1\\7}$. I exakt aritmetik ger CG lösningen efter högst $n$ steg.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Potensmetoden och dess varianter}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{2&1\\1&2}$ och $\vek x^0 = \skol{1\\0}$.
+\begin{enumerate}
+\item Beräkna $\vek x^k = A^k\vek x^0$ för $k = 1, 2, 3$ (utan normering) och Rayleighkvoterna $R_A(\vek x^k)$.
+\item Mot vilket egenvärde och vilken egenriktning konvergerar metoden, och med vilken faktor minskar felet i riktningen per steg?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\vek x^1 = \skol{2\\1}$, $\vek x^2 = \skol{5\\4}$, $\vek x^3 = \skol{14\\13}$. Rayleighkvoterna är
+\begin{equation*}
+R_A(\vek x^1) = \frac{\skol{2\\1}\cdot\skol{5\\4}}{5} = \frac{14}{5} = 2{,}8,
+\end{equation*}
+\begin{equation*}
+R_A(\vek x^2) = \frac{\skol{5\\4}\cdot\skol{14\\13}}{41} = \frac{122}{41}\approx 2{,}976,
+\end{equation*}
+och $R_A(\vek x^3) = \dfrac{\skol{14\\13}\cdot\skol{41\\40}}{365} = \dfrac{1094}{365}\approx 2{,}997$.
+\item $A$ har egenvärdena $3$ (egenvektor $\skol{1\\1}$) och $1$ (egenvektor $\skol{1\\-1}$). Eftersom $\vek x^0 = \tfrac12\skol{1\\1} + \tfrac12\skol{1\\-1}$ är
+$\vek x^k = \tfrac12 3^k\skol{1\\1} + \tfrac12\skol{1\\-1}$: riktningen konvergerar mot $\skol{1\\1}$ och Rayleighkvoten mot $3$. Felet i riktningen avtar med faktorn
+$\abs{\lambda_2/\lambda_1} = \tfrac13$ per steg (Rayleighkvoten för symmetriska matriser med faktorn $\tfrac19$).
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+För matrisen i Övning 4 används inversa potensmetoden med skiftet $\mu = 0{,}9$, dvs potensmetoden tillämpad på $(A - \mu I)^{-1}$.
+\begin{enumerate}
+\item Bestäm egenvärdena till $(A - \mu I)^{-1}$.
+\item Mot vilket egenvärde till $A$ konvergerar metoden, och hur snabbt?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $(A - \mu I)^{-1}$ har samma egenvektorer som $A$ och egenvärdena $1/(\lambda - \mu)$: $1/(1 - 0{,}9) = 10$ och $1/(3 - 0{,}9) \approx 0{,}476$.
+\item Det dominanta egenvärdet $10$ hör till $\lambda = 1$, det egenvärde till $A$ som ligger närmast skiftet. Felet avtar med faktorn $0{,}476/10 \approx 0{,}048$ per steg,
+mycket snabbare än potensmetoden i Övning 4.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Förklara vad som händer om potensmetoden används på
+\begin{enumerate}
+\item $A = \kol{0&1\\1&0}$ med $\vek x^0 = \skol{1\\0}$,
+\item $A = \kol{2&1\\1&2}$ med $\vek x^0 = \skol{1\\-1}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Egenvärdena $1$ och $-1$ har samma belopp, så det finns inget dominant egenvärde. Iteraten växlar mellan $\skol{1\\0}$ och $\skol{0\\1}$ och konvergerar inte.
+\item $\vek x^0$ är en egenvektor till egenvärdet $1$ och saknar komponent längs den dominanta egenvektorn $\skol{1\\1}$. I exakt aritmetik blir $\vek x^k = \vek x^0$ och man hittar $\lambda = 1$, inte $3$.
+(I flyttal introducerar avrundningsfel så småningom en liten komponent längs $\skol{1\\1}$, som sedan växer.)
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Gör ett steg av QR-iterationen ($A_0 = A = Q_0R_0$, $A_1 = R_0Q_0$) för $A = \kol{2&1\\1&2}$. Jämför diagonalelementen i $A_1$ med egenvärdena.
+\end{exercise}
+
+\begin{solution}
+Gram--Schmidt på kolonnerna: $r_{11} = \sqrt5$, $\vek q_1 = \tfrac1{\sqrt5}\skol{2\\1}$, $r_{12} = \vek q_1\cdot\skol{1\\2} = \tfrac{4}{\sqrt5}$,
+$\skol{1\\2} - \tfrac45\skol{2\\1} = \tfrac35\skol{-1\\2}$, så $r_{22} = \tfrac3{\sqrt5}$ och $\vek q_2 = \tfrac1{\sqrt5}\skol{-1\\2}$. Då är
+\begin{equation*}
+A_1 = R_0Q_0 = \kol{\sqrt5 & \tfrac4{\sqrt5}\\ 0 & \tfrac3{\sqrt5}}\cdot\frac1{\sqrt5}\kol{2&-1\\1&2} = \kol{14/5 & 3/5\\ 3/5 & 6/5}.
+\end{equation*}
+$A_1 = Q_0\T AQ_0$ är similär med $A$ (samma spår $4$ och determinant $3$). Diagonalelementen $2{,}8$ och $1{,}2$ närmar sig egenvärdena $3$ och $1$, och elementen utanför diagonalen minskar
+(från $1$ till $0{,}6$). Upprepade steg ger en diagonal gränsmatris.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+En iterativ metod $\vek x^{k+1} = G\vek x^k + \vek c$ har felet $\vek e^k = \vek x^k - \vek x^*$, där $\vek x^* = G\vek x^* + \vek c$.
+\begin{enumerate}
+\item Visa att $\vek e^{k} = G^k\vek e^0$.
+\item Antag att $G$ är diagonaliserbar. Visa att $\vek e^k\to\nollvek$ för varje $\vek e^0$ om och endast om $\rho(G) < 1$.
+\item Om $\rho(G) = 0{,}9$, ungefär hur många iterationer krävs för att minska felet med en faktor $10^{-6}$?
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item $\vek e^{k+1} = G\vek x^k + \vek c - (G\vek x^* + \vek c) = G\vek e^k$, och induktion ger påståendet.
+\item Skriv $\vek e^0 = \sum_i c_i\vek v_i$ i en bas av egenvektorer. Då är $\vek e^k = \sum_i c_i\lambda_i^k\vek v_i$, som går mot noll för alla $c_i$ precis när alla $\abs{\lambda_i} < 1$.
+\item Felet avtar ungefär som $0{,}9^k$, och $0{,}9^k = 10^{-6}$ ger $k = \dfrac{6\ln 10}{-\ln 0{,}9}\approx 131$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

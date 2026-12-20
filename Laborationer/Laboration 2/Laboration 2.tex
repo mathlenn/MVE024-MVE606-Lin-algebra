@@ -1,0 +1,85 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/laboration}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Laboration 2\\ Linjära avbildningar, QR-faktorisering och minstakvadratmetoden}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\section*{Syfte och förberedelser}
+
+I laborationen visualiserar du linjära avbildningar i planet, implementerar Gram--Schmidts metod i två varianter och använder
+QR-faktorisering för att anpassa en modell till mätdata med minstakvadratmetoden. Du ser också varför numeriskt stabila
+algoritmer spelar roll.
+
+\begin{itemize}
+\item Läs avsnitt 3.1--3.4, 4.2--4.3 och 6.3 i kursboken.
+\item Hämta filen \py{laboration2.py} med funktionshuvuden, \py{TODO}-markeringar och kontrollfunktioner.
+\end{itemize}
+
+\paragraph{Redovisning.} Laborationen görs i par. Visa för en handledare att \py{python laboration2.py} körs utan fel,
+visa figurerna och svara muntligt på frågorna markerade med \textbf{F}.
+
+\section*{Uppgifter}
+
+\begin{computerproblem}[Linjära avbildningar i planet]
+Hörnen i ett hus lagras som kolonner i matrisen \py{HUS} (det första hörnet upprepas sist). Bilden av huset under avbildningen
+$\vek x\mapsto M\vek x$ är då \py{M @ HUS}.
+\begin{enumerate}
+\item Skriv \py{spegling(u)} (spegling i linjen med riktningen $\vek u$) och \py{skjuvning(k)} (skjuvningen $(x,y)\mapsto(x + ky, y)$).
+Funktionen \py{rotation(theta)} är given.
+\item Skriv \py{polygonarea(P)} som beräknar arean med skosnöreformeln
+$\tfrac12\sum_i (x_iy_{i+1} - x_{i+1}y_i)$. Formeln ger positiv area om hörnen går moturs.
+\item Kör \py{kontrollera_uppgift1()} och \py{uppgift1_figur()}.
+\end{enumerate}
+
+\textbf{F1.} Kontrollen testar att arean av bilden är $\det M$ gånger arean av huset. Varför gäller det? Vad betyder det att
+arean blir negativ för en spegling?
+
+\textbf{F2.} Den sista bilden visar $RS\cdot$\py{HUS} och $SR\cdot$\py{HUS} för en rotation $R$ och en spegling $S$. Vilka avbildningar är $RS$ och $SR$?
+(Jämför Övning 8 i Räkneövning 5.)
+\end{computerproblem}
+
+\begin{computerproblem}[Gram--Schmidt och QR-faktorisering]
+Skriv \py{gram_schmidt_klassisk(A)} och \py{gram_schmidt_modifierad(A)} som båda returnerar den tunna QR-faktoriseringen $A = QR$.
+\begin{itemize}
+\item I den \emph{klassiska} varianten beräknas alla projektionskoefficienter $r_{ij} = \vek q_i\cdot\vek a_j$ mot den ursprungliga kolonnen $\vek a_j$.
+\item I den \emph{modifierade} varianten (algoritm 6.4 i kursboken) subtraheras projektionerna en i taget, och $r_{ij} = \vek q_i\cdot\vek v$
+beräknas med den redan uppdaterade vektorn $\vek v$.
+\end{itemize}
+I exakt aritmetik ger de samma resultat. Kör \py{kontrollera_uppgift2()} och \py{uppgift2_ortogonalitet()}, som skriver ut
+$\norm{Q\T Q - I}$ för Vandermondematriser $A = [\,1\ \ t\ \ t^2\ \cdots\ t^d\,]$ med $50$ jämnt fördelade $t\in[0,1]$.
+
+\textbf{F3.} Hur växer konditionstalet $\operatorname{cond}(A) = \sigma_1/\sigma_n$ med graden $d$? Hur väl bevaras ortogonaliteten i de två varianterna?
+Vad händer med den klassiska varianten för $d = 12$?
+
+\textbf{F4.} \py{numpy.linalg.qr} använder Householder-speglingar. Hur står den sig?
+\end{computerproblem}
+
+\begin{computerproblem}[Minstakvadratmetoden]
+\begin{enumerate}
+\item Skriv \py{mk_normalekvationer(A, b)} som löser normalekvationerna $A\T A\vek x = A\T\vek b$, och \py{mk_qr(A, b)} som löser
+$R\vek x = Q\T\vek b$. Beräkna $R$ och $Q\T\vek b$ genom att köra modifierad Gram--Schmidt på den utökade matrisen $[A\ \ \vek b]$:
+då blir den sista kolonnen i $R$ (utom sista elementet) just $Q\T\vek b$. Kontrollera med \py{kontrollera_uppgift3()}, som använder datan i Övning 7 i Räkneövning 8.
+\item Funktionen \py{matdata()} ger tio års månadsmätningar $(t_i, y_i)$ av en koncentration. Anpassa modellen
+\begin{equation*}
+y(t) = c_0 + c_1t + c_2\cos(2\pi t) + c_3\sin(2\pi t)
+\end{equation*}
+genom att ställa upp $A\vek c = \vek y$ och använda \py{mk_qr}. Funktionen \py{uppgift3_kurvanpassning()} gör detta och plottar data, modell och residualer.
+\item Den andra delen av \py{uppgift3_kurvanpassning()} anpassar polynom av grad $d$ till exakta data $y = p(t)$ med kända koefficienter
+(alla lika med $1$) och skriver ut felet i de beräknade koefficienterna för de tre metoderna.
+\end{enumerate}
+
+\textbf{F5.} Hur stor är den årliga ökningen enligt modellen? Ser residualerna ut som slumpmässigt brus? Kontrollera att $A\T\vek r\approx\nollvek$ och förklara varför.
+
+\textbf{F6.} Hur växer felet med normalekvationerna jämfört med QR? Förklara med att $\operatorname{cond}(A\T A) = \operatorname{cond}(A)^2$ (se Övning 5 i Räkneövning 13).
+
+\textbf{F7.} Vad hade hänt i (a) om vi i stället beräknat $Q\T\vek b$ med den $Q$ som modifierad Gram--Schmidt ger för $A$ ensam? (Prova gärna!)
+\end{computerproblem}
+
+\end{document}

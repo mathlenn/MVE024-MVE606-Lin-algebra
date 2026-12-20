@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 4\\ Linjärt hölje, lösningsmängder och linjärt oberoende}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 2.1 och 2.4--2.6 i kursboken.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Matris--vektor-produkt och linjärt hölje}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{1 & 2 & -1\\ 0 & 3 & 1}, \qquad \vek x = \kol{2\\-1\\3}.
+\end{equation*}
+Beräkna $A\vek x$ dels rad för rad, dels som en linjärkombination av kolonnerna i $A$.
+\end{exercise}
+
+\begin{exercise}
+Låt $\vek a_1 = \skol{1\\2\\1}$ och $\vek a_2 = \skol{2\\1\\-1}$. Avgör om vektorerna
+\begin{equation*}
+\text{(a)}\ \vek b = \kol{4\\5\\1}
+\qquad\qquad
+\text{(b)}\ \vek c = \kol{1\\1\\1}
+\end{equation*}
+ligger i $\spn\{\vek a_1, \vek a_2\}$. Skriv dem i så fall som linjärkombinationer av $\vek a_1$ och $\vek a_2$.
+\end{exercise}
+
+\begin{exercise}
+Bestäm talet $h$ så att $\skol{1\\h\\3}$ ligger i planet $\spn\left\{\skol{1\\2\\0}, \skol{2\\1\\3}\right\}$.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Existens och lösningsmängdens struktur}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{1 & 3 & -2\\ 2 & 7 & 1\\ -1 & -2 & 7}.
+\end{equation*}
+\begin{enumerate}
+\item Har ekvationen $A\vek x = \vek b$ en lösning för varje $\vek b\in\R^3$?
+\item Bestäm ett villkor på $\vek b = \skol{b_1\\b_2\\b_3}$ som är nödvändigt och tillräckligt för att $A\vek x = \vek b$ ska vara lösbar.
+Tolka villkoret geometriskt.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Lös systemet
+\begin{equation*}
+\left\{\begin{aligned}
+ x_1 + 2x_2 - x_3 + x_4 &= 3\\
+ 2x_1 + 4x_2 + x_3 - x_4 &= 3
+\end{aligned}\right.
+\end{equation*}
+och skriv lösningsmängden som $\vek x = \vek x_p + \vek x_h$, där $\vek x_p$ är en partikulärlösning och $\vek x_h$ är den allmänna lösningen till motsvarande homogena system.
+\end{exercise}
+
+\begin{exercise}
+Antag att $A\in\R^{m\times n}$.
+\begin{enumerate}
+\item Visa att om $\vek u$ och $\vek v$ löser $A\vek x = \nollvek$, så gör även $s\vek u + t\vek v$ det för alla $s,t\in\R$.
+\item Visa att om $\vek p$ och $\vek q$ båda löser $A\vek x = \vek b$, så löser $\vek p - \vek q$ det homogena systemet $A\vek x = \nollvek$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Linjärt oberoende}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör om vektorerna är linjärt oberoende. Ange ett linjärt samband om de är beroende.
+\begin{enumerate}
+\item $\skol{1\\2\\1}$, $\skol{2\\1\\0}$, $\skol{0\\3\\2}$
+\item $\skol{1\\1\\0\\1}$, $\skol{0\\1\\1\\1}$, $\skol{1\\0\\1\\1}$
+\item $\skol{1\\2\\3}$, $\skol{4\\5\\6}$, $\skol{7\\8\\10}$, $\skol{1\\0\\-1}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Bestäm de värden på $a$ för vilka vektorerna
+$\skol{1\\1\\a}$, $\skol{1\\a\\1}$ och $\skol{a\\1\\1}$ är linjärt beroende.
+Jämför med Övning 9 i Räkneövning 1.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Antag att $\vek v_1$, $\vek v_2$, $\vek v_3$ är linjärt oberoende. Visa att också
+$\vek v_1 + \vek v_2$, $\vek v_2 + \vek v_3$ och $\vek v_1 + \vek v_3$ är linjärt oberoende.
+\end{problem}
+
+\begin{problem}
+Vid förbränning av propan reagerar propan och syre till koldioxid och vatten:
+\begin{equation*}
+x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \longrightarrow x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}.
+\end{equation*}
+Bestäm de minsta positiva heltalen $x_1,\dots,x_4$ som balanserar reaktionen, genom att ställa upp och lösa ett
+homogent linjärt ekvationssystem (ett villkor för varje grundämne).
+\end{problem}
+
+\end{document}

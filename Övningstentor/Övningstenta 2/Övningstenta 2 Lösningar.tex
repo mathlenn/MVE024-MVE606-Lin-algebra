@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/gausselim}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/tenta}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Övningstenta 2 -- Lösningsförslag\\ MVE024/MVE611 Linjär algebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\noindent\textbf{Skrivtid:} 4 timmar. \textbf{Hjälpmedel:} inga (kursens formelblad bifogas).\\
+\textbf{Poäng:} Del A omfattar 30 poäng och del B 20 poäng, totalt 50 poäng.
+Betygsgränser: 20 poäng för betyg 3, 30 poäng för betyg 4 och 40 poäng för betyg 5.
+Bonuspoäng från kursens frivilliga moment räknas in i del A.\\
+Alla svar ska motiveras och beräkningar redovisas så att de är lätta att följa.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del A}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+\begin{enumerate}
+\item Visa att linjen $\skol{x\\y\\z} = \skol{1\\0\\2} + t\skol{2\\1\\-1}$ är parallell med planet $x - y + z = 7$ och beräkna avståndet mellan dem. \poang{3}
+\item Beräkna arean av triangeln med hörnen $A = (1,0,2)$, $B = (3,1,1)$ och $C = (2,2,4)$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item Riktningsvektorn $\vek d = \skol{2\\1\\-1}$ och normalen $\vek n = \skol{1\\-1\\1}$ uppfyller $\vek d\cdot\vek n = 2 - 1 - 1 = 0$, så linjen är parallell med planet.
+(Insättning ger $(1 + 2t) - t + (2 - t) = 3\neq 7$ för alla $t$, så linjen ligger inte i planet.) Avståndet är avståndet från linjens punkt $(1,0,2)$ till planet:
+$\dfrac{\abs{1 - 0 + 2 - 7}}{\sqrt3} = \dfrac{4}{\sqrt3}$.
+\item $\vAB{AB}\times\vAB{AC} = \skol{2\\1\\-1}\times\skol{1\\2\\2} = \skol{1\cdot 2 - (-1)\cdot 2\\ (-1)\cdot 1 - 2\cdot 2\\ 2\cdot 2 - 1\cdot 1} = \skol{4\\-5\\3}$, så arean är $\tfrac12\sqrt{16 + 25 + 9} = \tfrac{5\sqrt2}{2}$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+För vilka $a$ är vektorerna $\vek v_1 = \skol{1\\1\\1}$, $\vek v_2 = \skol{1\\2\\a}$ och $\vek v_3 = \skol{1\\a\\2}$ linjärt beroende?
+Ange för vart och ett av dessa $a$ ett linjärt samband mellan vektorerna. \poang{5}
+\end{uppgift}
+
+\begin{solution}
+\begin{align*}
+\gauss*[\radop{1}{2}{-1}{1}\radop{1}{3}{-1}{2}]{1,1,1; 1,2,a; 1,a,2}
+\radekv
+\gauss*[\radop{2}{3}{1-a}{1}]{1,1,1; 0,1,a-1; 0,a-1,1}
+\radekv
+\gauss*[\pivot{1}{1}\pivot{2}{2}\mojligpivot{3}{3}]{1,1,1; 0,1,a-1; 0,0,a(2-a)}.
+\end{align*}
+Vektorerna är beroende precis när den tredje kolonnen saknar pivotelement, dvs när $a(2 - a) = 0$.
+\begin{itemize}
+\item $a = 0$: $\vek v_2 + \vek v_3 = \skol{2\\2\\2} = 2\vek v_1$.
+\item $a = 2$: $\vek v_2 = \vek v_3 = \skol{1\\2\\2}$, så $\vek v_2 - \vek v_3 = \nollvek$.
+\end{itemize}
+\end{solution}
+
+\begin{uppgift}
+Bestäm de värden på $t$ för vilka matrisen
+$A = \kol{1&1&0&0\\1&t&1&0\\0&1&t&1\\0&0&1&1}$
+är inverterbar. \poang{5}
+\end{uppgift}
+
+\begin{solution}
+Vi drar rad 1 från rad 2 (determinanten ändras inte) och utvecklar efter första kolonnen:
+\begin{equation*}
+\det A = \dett{1&1&0&0\\0&t-1&1&0\\0&1&t&1\\0&0&1&1} = \dett{t-1&1&0\\1&t&1\\0&1&1}
+= (t-1)(t - 1) - 1\cdot(1 - 0) = t^2 - 2t = t(t - 2).
+\end{equation*}
+$A$ är inverterbar precis när $\det A\neq 0$, dvs när $t\neq 0$ och $t\neq 2$.
+\end{solution}
+
+\begin{uppgift}
+Låt $W = \spn\left\{\skol{1\\1\\0}, \skol{2\\0\\1}\right\}$ och $\vek b = \skol{2\\3\\4}$.
+\begin{enumerate}
+\item Bestäm en ortogonal bas för $W$. \poang{2}
+\item Bestäm den ortogonala projektionen av $\vek b$ på $W$ och avståndet från $\vek b$ till $W$. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item Gram--Schmidt: $\vek u_1 = \skol{1\\1\\0}$ och $\vek u_2 = \skol{2\\0\\1} - \tfrac{2}{2}\skol{1\\1\\0} = \skol{1\\-1\\1}$.
+\item $P_W(\vek b) = \dfrac{\vek b\cdot\vek u_1}{\norm{\vek u_1}^2}\vek u_1 + \dfrac{\vek b\cdot\vek u_2}{\norm{\vek u_2}^2}\vek u_2 = \dfrac52\skol{1\\1\\0} + \dfrac33\skol{1\\-1\\1} = \skol{7/2\\3/2\\1}$.
+Residualen är $\vek b - P_W(\vek b) = \skol{-3/2\\3/2\\3}$ (ortogonal mot $\vek u_1$ och $\vek u_2$), och avståndet är $\sqrt{\tfrac94 + \tfrac94 + 9} = \tfrac{3\sqrt6}{2}$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+Lös begynnelsevärdesproblemet
+\begin{equation*}
+\vek x'(t) = \kol{1&4\\2&3}\vek x(t),\qquad \vek x(0) = \kol{1\\0}.
+\end{equation*}
+\poang{5}
+\end{uppgift}
+
+\begin{solution}
+$p_A(\lambda) = (1 - \lambda)(3 - \lambda) - 8 = \lambda^2 - 4\lambda - 5 = (\lambda - 5)(\lambda + 1)$.
+$A - 5I = \kol{-4&4\\2&-2}$ ger egenvektorn $\skol{1\\1}$ och $A + I = \kol{2&4\\2&4}$ ger $\skol{2\\-1}$. Ansatsen
+$\vek x(t) = c_1\e^{5t}\skol{1\\1} + c_2\e^{-t}\skol{2\\-1}$ och $\vek x(0) = \skol{1\\0}$ ger $c_1 + 2c_2 = 1$, $c_1 - c_2 = 0$, så $c_1 = c_2 = \tfrac13$:
+\begin{equation*}
+\vek x(t) = \frac13\e^{5t}\kol{1\\1} + \frac13\e^{-t}\kol{2\\-1}.
+\end{equation*}
+\end{solution}
+
+\begin{uppgift}
+Bestäm en ortogonal matris $P$ och en diagonalmatris $D$ sådana att $A = PDP\T$, där $A = \kol{1&2&2\\2&1&2\\2&2&1}$. \poang{5}
+\end{uppgift}
+
+\begin{solution}
+$A + I$ har alla element lika med $2$ och därmed rang $1$. Alltså är $\lambda = -1$ ett egenvärde med tvådimensionellt egenrum $x_1 + x_2 + x_3 = 0$.
+Spåret är $3 = -1 - 1 + \lambda_3$, så det tredje egenvärdet är $5$, med egenvektorn $\skol{1\\1\\1}$ (radsummorna är $5$).
+En ortogonal bas i egenrummet till $-1$ är $\skol{1\\-1\\0}$, $\skol{1\\1\\-2}$. Normering ger
+\begin{equation*}
+P = \kol{\tfrac1{\sqrt3}&\tfrac1{\sqrt2}&\tfrac1{\sqrt6}\\ \tfrac1{\sqrt3}&-\tfrac1{\sqrt2}&\tfrac1{\sqrt6}\\ \tfrac1{\sqrt3}&0&-\tfrac2{\sqrt6}},\qquad
+D = \kol{5&0&0\\0&-1&0\\0&0&-1}.
+\end{equation*}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Del B}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{uppgift}
+Låt $A = \kol{4&2&2\\2&5&3\\2&3&6}$.
+\begin{enumerate}
+\item Bestäm Cholesky-faktoriseringen $A = LL\T$. Vad säger existensen av faktoriseringen om $A$? \poang{3}
+\item Använd faktoriseringen för att lösa $A\vek x = \skol{8\\10\\11}$. \poang{2}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item Kolonn 1: $\ell_{11} = 2$, $\ell_{21} = 1$, $\ell_{31} = 1$. Kolonn 2: $\ell_{22} = \sqrt{5 - 1} = 2$, $\ell_{32} = (3 - 1\cdot 1)/2 = 1$. Kolonn 3: $\ell_{33} = \sqrt{6 - 1 - 1} = 2$.
+Alltså $L = \kol{2&0&0\\1&2&0\\1&1&2}$. Att faktoriseringen finns (med positiv diagonal) betyder att $A$ är positivt definit: $\vek x\T A\vek x = \norm{L\T\vek x}^2 > 0$ för $\vek x\neq\nollvek$.
+\item $L\vek y = \vek b$: $y_1 = 4$, $y_2 = (10 - 4)/2 = 3$, $y_3 = (11 - 4 - 3)/2 = 2$. $L\T\vek x = \vek y$: $x_3 = 1$, $x_2 = (3 - 1)/2 = 1$, $x_1 = (4 - 1 - 1)/2 = 1$. Alltså $\vek x = \skol{1\\1\\1}$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+Låt $A = \kol{2&2\\1&1\\2&2}$ och $\vek b = \skol{1\\0\\0}$.
+\begin{enumerate}
+\item Bestäm singulärvärdena och den kompakta singulärvärdesuppdelningen av $A$. \poang{2}
+\item Bestäm pseudoinversen $A^+$ och minstakvadratlösningen med minsta norm till $A\vek x = \vek b$. Ange alla minstakvadratlösningar. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item $A = \skol{2\\1\\2}\kol{1&1}$ har rang $1$. Med $\norm{\skol{2\\1\\2}} = 3$ och $\norm{\skol{1\\1}} = \sqrt2$ blir
+$A = \sigma_1\vek u_1\vek v_1\T$ med $\sigma_1 = 3\sqrt2$, $\vek u_1 = \tfrac13\skol{2\\1\\2}$ och $\vek v_1 = \tfrac1{\sqrt2}\skol{1\\1}$. Det andra singulärvärdet är $0$.
+\item $A^+ = \dfrac{1}{\sigma_1}\vek v_1\vek u_1\T = \dfrac{1}{3\sqrt2}\cdot\dfrac{1}{3\sqrt2}\kol{1\\1}\kol{2&1&2} = \dfrac1{18}\kol{2&1&2\\2&1&2}$ och
+$\hat{\vek x} = A^+\vek b = \tfrac19\skol{1\\1}$. Alla minstakvadratlösningar är $\hat{\vek x} + t\skol{1\\-1}$, $t\in\R$, dvs linjen $x_1 + x_2 = \tfrac29$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+På $P_2$ definieras $\ip{p}{q} = p(-1)q(-1) + p(0)q(0) + p(1)q(1)$.
+\begin{enumerate}
+\item Visa att detta är en skalärprodukt på $P_2$. \poang{2}
+\item Bestäm en ortogonal bas för $P_2$ genom att använda Gram--Schmidts metod på $(1, x, x^2)$. \poang{2}
+\item Bestäm det polynom i $P_1$ som ligger närmast $q(x) = x^2 + x$ i denna skalärprodukts norm. \poang{1}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item Symmetri och linjäritet i första argumentet är uppenbara. $\ip{p}{p} = p(-1)^2 + p(0)^2 + p(1)^2\geq 0$, med likhet bara om $p$ har tre nollställen $-1$, $0$, $1$,
+vilket för ett polynom av grad högst två betyder $p = 0$.
+\item $\ip{1}{1} = 3$, $\ip{x}{1} = 0$, $\ip{x}{x} = 2$, $\ip{x^2}{1} = 2$, $\ip{x^2}{x} = 0$. Gram--Schmidt ger $u_1 = 1$, $u_2 = x$ och
+$u_3 = x^2 - \tfrac23\cdot 1 - 0\cdot x = x^2 - \tfrac23$.
+\item Projektionen på $P_1 = \spn\{1, x\}$: $\dfrac{\ip{q}{1}}{3}\cdot 1 + \dfrac{\ip{q}{x}}{2}x = \dfrac23 + \dfrac22x = \dfrac23 + x$.
+\end{enumerate}
+\end{solution}
+
+\begin{uppgift}
+\begin{enumerate}
+\item En kvadratisk matris $Q$ kallas ortogonal om $Q\T Q = I$. Visa att $\norm{Q\vek x} = \norm{\vek x}$ för alla $\vek x$ och att $\det Q = \pm1$. \poang{2}
+\item Visa att $\nollrum(A\T A) = \nollrum(A)$ för varje matris $A\in\R^{m\times n}$, och förklara varför minstakvadratlösningen till $A\vek x = \vek b$ är entydig om och endast om $A$ har full kolonnrang. \poang{3}
+\end{enumerate}
+\end{uppgift}
+
+\begin{solution}
+\begin{enumerate}
+\item $\norm{Q\vek x}^2 = \vek x\T Q\T Q\vek x = \vek x\T\vek x = \norm{\vek x}^2$. Dessutom är $1 = \det(Q\T Q) = \det(Q\T)\det Q = (\det Q)^2$.
+\item Om $A\vek x = \nollvek$ är $A\T A\vek x = \nollvek$. Omvänt ger $A\T A\vek x = \nollvek$ att $0 = \vek x\T A\T A\vek x = \norm{A\vek x}^2$, så $A\vek x = \nollvek$.
+Minstakvadratlösningarna är lösningarna till normalekvationerna $A\T A\vek x = A\T\vek b$, som alltid är lösbara. Lösningen är entydig precis när $\nollrum(A\T A) = \{\nollvek\}$,
+dvs när $\nollrum(A) = \{\nollvek\}$, vilket enligt rangsatsen är detsamma som $\rang(A) = n$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

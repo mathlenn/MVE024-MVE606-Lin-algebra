@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 8\\ Ortogonalitet, projektion och minstakvadratmetoden}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 4.1--4.3 i kursboken. Normen i $\R^n$ betecknas $\norm{\vek u} = \sqrt{\vek u\cdot\vek u}$,
+den ortogonala projektionen på underrummet $W$ betecknas $P_W$ och det ortogonala komplementet $W^\perp$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Ortogonala baser och ortogonalt komplement}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek u_1 = \skol{1\\1\\1}$, $\vek u_2 = \skol{1\\-1\\0}$ och $\vek u_3 = \skol{1\\1\\-2}$.
+\begin{enumerate}
+\item Visa att $\{\vek u_1,\vek u_2,\vek u_3\}$ är en ortogonal bas för $\R^3$.
+\item Skriv $\vek x = \skol{3\\1\\2}$ som en linjärkombination av basvektorerna utan att lösa något ekvationssystem.
+\item Bestäm motsvarande ON-bas.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Bestäm en bas för $W^\perp$ då
+\begin{enumerate}
+\item $W = \spn\left\{\skol{1\\2\\1}, \skol{0\\1\\1}\right\}\subseteq\R^3$,
+\item $W = \spn\left\{\skol{1\\1\\0\\1}, \skol{0\\1\\1\\-1}\right\}\subseteq\R^4$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Ortogonal projektion och Gram--Schmidt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $W = \spn\{\vek w_1,\vek w_2\}$ med $\vek w_1 = \skol{1\\0\\1}$ och $\vek w_2 = \skol{1\\2\\-1}$, och låt $\vek b = \skol{1\\2\\3}$.
+\begin{enumerate}
+\item Visa att $\vek w_1\perp\vek w_2$ och beräkna $P_W(\vek b)$.
+\item Bestäm avståndet från $\vek b$ till planet $W$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Använd Gram--Schmidts metod för att bestämma en ortogonal bas och en ON-bas för $W = \spn\{\vek b_1,\vek b_2,\vek b_3\}\subseteq\R^4$, där
+\begin{equation*}
+\vek b_1 = \kol{1\\1\\1\\1},\qquad \vek b_2 = \kol{1\\2\\0\\1},\qquad \vek b_3 = \kol{2\\0\\1\\3}.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Låt $\vek n = \skol{1\\2\\2}$.
+\begin{enumerate}
+\item Bestäm standardmatrisen $P$ för den ortogonala projektionen på linjen $\spn\{\vek n\}$ med formeln $P = QQ\T$, där $Q$ innehåller en ON-bas.
+\item Bestäm standardmatrisen för den ortogonala projektionen på planet $x + 2y + 2z = 0$.
+\item Projicera $\vek b = \skol{3\\0\\3}$ på planet.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Minstakvadratmetoden}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Bestäm minstakvadratlösningen till det överbestämda systemet
+\begin{equation*}
+\left\{\begin{aligned}
+x_1 + x_2 &= 2\\
+x_1 - x_2 &= 0\\
+x_1 + 2x_2 &= 5
+\end{aligned}\right.
+\end{equation*}
+och beräkna residualen. Kontrollera att residualen är ortogonal mot kolonnrummet.
+\end{exercise}
+
+\begin{exercise}
+Vid en mätning erhölls datapunkterna
+\begin{center}
+\begin{tabular}{c|cccc}
+$t$ & 0 & 1 & 2 & 3\\ \hline
+$y$ & 1 & 3 & 4 & 4
+\end{tabular}
+\end{center}
+Anpassa en rät linje $y = c_0 + c_1t$ till punkterna med minstakvadratmetoden. Beräkna residualens norm.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $Q = \dfrac13\kol{1&2&2\\2&1&-2\\2&-2&1}$.
+\begin{enumerate}
+\item Visa att kolonnerna i $Q$ är en ON-bas för $\R^3$, dvs att $Q\T Q = I$.
+\item Visa att $\norm{Q\vek x} = \norm{\vek x}$ och $(Q\vek x)\cdot(Q\vek y) = \vek x\cdot\vek y$ för alla $\vek x,\vek y\in\R^3$.
+\item Lös $Q\vek x = \skol{3\\0\\3}$ utan radreducering.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}
+Låt $\hat{\vek x}$ vara en minstakvadratlösning till $A\vek x = \vek b$ och $\vek r = \vek b - A\hat{\vek x}$. Visa att
+\begin{equation*}
+\norm{\vek b}^2 = \norm{A\hat{\vek x}}^2 + \norm{\vek r}^2.
+\end{equation*}
+Kontrollera likheten i Övning 7.
+\end{problem}
+
+\end{document}

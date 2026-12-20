@@ -1,0 +1,221 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 8 -- Lösningsförslag\\ Ortogonalitet, projektion och minstakvadratmetoden}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 4.1--4.3 i kursboken. Normen i $\R^n$ betecknas $\norm{\vek u} = \sqrt{\vek u\cdot\vek u}$,
+den ortogonala projektionen på underrummet $W$ betecknas $P_W$ och det ortogonala komplementet $W^\perp$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Ortogonala baser och ortogonalt komplement}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek u_1 = \skol{1\\1\\1}$, $\vek u_2 = \skol{1\\-1\\0}$ och $\vek u_3 = \skol{1\\1\\-2}$.
+\begin{enumerate}
+\item Visa att $\{\vek u_1,\vek u_2,\vek u_3\}$ är en ortogonal bas för $\R^3$.
+\item Skriv $\vek x = \skol{3\\1\\2}$ som en linjärkombination av basvektorerna utan att lösa något ekvationssystem.
+\item Bestäm motsvarande ON-bas.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\vek u_1\cdot\vek u_2 = 1 - 1 + 0 = 0$, $\vek u_1\cdot\vek u_3 = 1 + 1 - 2 = 0$ och $\vek u_2\cdot\vek u_3 = 1 - 1 + 0 = 0$.
+En ortogonal mängd av nollskilda vektorer är linjärt oberoende (sats 4.3), och tre oberoende vektorer i $\R^3$ är en bas.
+\item I en ortogonal bas är komponenterna $c_i = \dfrac{\vek x\cdot\vek u_i}{\vek u_i\cdot\vek u_i}$ (sats 4.4):
+\begin{equation*}
+c_1 = \frac{6}{3} = 2,\qquad c_2 = \frac{2}{2} = 1,\qquad c_3 = \frac{3 + 1 - 4}{6} = 0.
+\end{equation*}
+Alltså är $\vek x = 2\vek u_1 + \vek u_2$.
+\item $\hat{\vek u}_1 = \tfrac1{\sqrt3}\skol{1\\1\\1}$, $\hat{\vek u}_2 = \tfrac1{\sqrt2}\skol{1\\-1\\0}$, $\hat{\vek u}_3 = \tfrac1{\sqrt6}\skol{1\\1\\-2}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Bestäm en bas för $W^\perp$ då
+\begin{enumerate}
+\item $W = \spn\left\{\skol{1\\2\\1}, \skol{0\\1\\1}\right\}\subseteq\R^3$,
+\item $W = \spn\left\{\skol{1\\1\\0\\1}, \skol{0\\1\\1\\-1}\right\}\subseteq\R^4$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+En vektor är ortogonal mot $W$ precis när den är ortogonal mot varje vektor i en spännande mängd. Om vektorerna som spänner upp $W$ läggs
+som rader i en matris $B$ blir alltså $W^\perp = \nollrum(B)$.
+\begin{enumerate}
+\item I $\R^3$ kan vi använda kryssprodukten: $\skol{1\\2\\1}\times\skol{0\\1\\1} = \skol{1\\-1\\1}$, så $W^\perp = \spn\left\{\skol{1\\-1\\1}\right\}$.
+\item Matrisen $\kol{1&1&0&1\\0&1&1&-1}$ är redan på trappstegsform. Med $x_3 = s$ och $x_4 = t$ fria får vi
+$x_2 = -s + t$ och $x_1 = -x_2 - x_4 = s - 2t$. Alltså
+\begin{equation*}
+W^\perp = \spn\left\{\kol{1\\-1\\1\\0}, \kol{-2\\1\\0\\1}\right\}.
+\end{equation*}
+Kontroll: $\dim W + \dim W^\perp = 2 + 2 = 4$.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Ortogonal projektion och Gram--Schmidt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $W = \spn\{\vek w_1,\vek w_2\}$ med $\vek w_1 = \skol{1\\0\\1}$ och $\vek w_2 = \skol{1\\2\\-1}$, och låt $\vek b = \skol{1\\2\\3}$.
+\begin{enumerate}
+\item Visa att $\vek w_1\perp\vek w_2$ och beräkna $P_W(\vek b)$.
+\item Bestäm avståndet från $\vek b$ till planet $W$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $\vek w_1\cdot\vek w_2 = 1 + 0 - 1 = 0$. I en ortogonal bas är projektionen summan av projektionerna på basvektorerna:
+\begin{equation*}
+P_W(\vek b) = \frac{\vek b\cdot\vek w_1}{\norm{\vek w_1}^2}\vek w_1 + \frac{\vek b\cdot\vek w_2}{\norm{\vek w_2}^2}\vek w_2
+= \frac42\kol{1\\0\\1} + \frac26\kol{1\\2\\-1} = \frac13\kol{7\\2\\5}.
+\end{equation*}
+\item Residualen $\vek b - P_W(\vek b) = \tfrac13\skol{-4\\4\\4}$ är ortogonal mot både $\vek w_1$ och $\vek w_2$ (kontrollera!), och avståndet är
+$\norm{\vek b - P_W(\vek b)} = \tfrac43\sqrt3 = \tfrac{4}{\sqrt3}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Använd Gram--Schmidts metod för att bestämma en ortogonal bas och en ON-bas för $W = \spn\{\vek b_1,\vek b_2,\vek b_3\}\subseteq\R^4$, där
+\begin{equation*}
+\vek b_1 = \kol{1\\1\\1\\1},\qquad \vek b_2 = \kol{1\\2\\0\\1},\qquad \vek b_3 = \kol{2\\0\\1\\3}.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\vek u_1 &= \vek b_1 = \kol{1\\1\\1\\1},\\
+\vek u_2 &= \vek b_2 - \frac{\vek b_2\cdot\vek u_1}{\vek u_1\cdot\vek u_1}\vek u_1 = \kol{1\\2\\0\\1} - \frac44\kol{1\\1\\1\\1} = \kol{0\\1\\-1\\0},\\
+\vek u_3 &= \vek b_3 - \frac{\vek b_3\cdot\vek u_1}{\vek u_1\cdot\vek u_1}\vek u_1 - \frac{\vek b_3\cdot\vek u_2}{\vek u_2\cdot\vek u_2}\vek u_2
+= \kol{2\\0\\1\\3} - \frac64\kol{1\\1\\1\\1} + \frac12\kol{0\\1\\-1\\0} = \frac12\kol{1\\-2\\-2\\3}.
+\end{align*}
+Vi kan skala om och använda $\vek u_3 = \skol{1\\-2\\-2\\3}$. Kontroll: $\vek u_3\cdot\vek u_1 = 1 - 2 - 2 + 3 = 0$ och $\vek u_3\cdot\vek u_2 = -2 + 2 = 0$.
+Normering ger ON-basen
+\begin{equation*}
+\hat{\vek u}_1 = \frac12\kol{1\\1\\1\\1},\qquad \hat{\vek u}_2 = \frac1{\sqrt2}\kol{0\\1\\-1\\0},\qquad \hat{\vek u}_3 = \frac{1}{3\sqrt2}\kol{1\\-2\\-2\\3}.
+\end{equation*}
+\end{solution}
+
+\begin{exercise}
+Låt $\vek n = \skol{1\\2\\2}$.
+\begin{enumerate}
+\item Bestäm standardmatrisen $P$ för den ortogonala projektionen på linjen $\spn\{\vek n\}$ med formeln $P = QQ\T$, där $Q$ innehåller en ON-bas.
+\item Bestäm standardmatrisen för den ortogonala projektionen på planet $x + 2y + 2z = 0$.
+\item Projicera $\vek b = \skol{3\\0\\3}$ på planet.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Med $Q = \hat{\vek n} = \tfrac13\skol{1\\2\\2}$ är $P = \hat{\vek n}\hat{\vek n}\T = \dfrac19\kol{1&2&2\\2&4&4\\2&4&4}$.
+\item Planet är $W = \spn\{\vek n\}^\perp$, och $\vek x = P\vek x + (\vek x - P\vek x)$ är uppdelningen i en del längs $\vek n$ och en del i planet. Alltså är
+\begin{equation*}
+P_W = I - P = \frac19\kol{8&-2&-2\\-2&5&-4\\-2&-4&5}.
+\end{equation*}
+\item $P_W\vek b = \tfrac19\skol{24 - 6\\ -6 - 12\\ -6 + 15} = \skol{2\\-2\\1}$. Kontroll: $2 - 4 + 2 = 0$, så punkten ligger i planet.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Minstakvadratmetoden}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Bestäm minstakvadratlösningen till det överbestämda systemet
+\begin{equation*}
+\left\{\begin{aligned}
+x_1 + x_2 &= 2\\
+x_1 - x_2 &= 0\\
+x_1 + 2x_2 &= 5
+\end{aligned}\right.
+\end{equation*}
+och beräkna residualen. Kontrollera att residualen är ortogonal mot kolonnrummet.
+\end{exercise}
+
+\begin{solution}
+Med $A = \kol{1&1\\1&-1\\1&2}$ och $\vek b = \skol{2\\0\\5}$ blir normalekvationerna $A\T A\hat{\vek x} = A\T\vek b$:
+\begin{equation*}
+\kol{3&2\\2&6}\hat{\vek x} = \kol{7\\12}
+\quad\Longrightarrow\quad
+\hat{\vek x} = \frac{1}{14}\kol{6&-2\\-2&3}\kol{7\\12} = \frac1{14}\kol{18\\22} = \kol{9/7\\11/7}.
+\end{equation*}
+Residualen är $\vek r = \vek b - A\hat{\vek x} = \skol{2\\0\\5} - \tfrac17\skol{20\\-2\\31} = \tfrac17\skol{-6\\2\\4}$, och
+$A\T\vek r = \tfrac17\skol{-6 + 2 + 4\\ -6 - 2 + 8} = \nollvek$.
+\end{solution}
+
+\begin{exercise}
+Vid en mätning erhölls datapunkterna
+\begin{center}
+\begin{tabular}{c|cccc}
+$t$ & 0 & 1 & 2 & 3\\ \hline
+$y$ & 1 & 3 & 4 & 4
+\end{tabular}
+\end{center}
+Anpassa en rät linje $y = c_0 + c_1t$ till punkterna med minstakvadratmetoden. Beräkna residualens norm.
+\end{exercise}
+
+\begin{solution}
+Villkoren $c_0 + c_1t_i = y_i$ ger det överbestämda systemet $A\vek c = \vek y$ med
+\begin{equation*}
+A = \kol{1&0\\1&1\\1&2\\1&3},\qquad \vek y = \kol{1\\3\\4\\4},\qquad
+A\T A = \kol{4&6\\6&14},\qquad A\T\vek y = \kol{12\\23}.
+\end{equation*}
+Normalekvationerna har determinanten $56 - 36 = 20$, och
+\begin{equation*}
+\hat{\vek c} = \frac1{20}\kol{14&-6\\-6&4}\kol{12\\23} = \frac1{20}\kol{30\\20} = \kol{3/2\\1}.
+\end{equation*}
+Linjen är $y = \tfrac32 + t$. Residualen är $\vek y - A\hat{\vek c} = \skol{-1/2\\1/2\\1/2\\-1/2}$ med normen $1$.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $Q = \dfrac13\kol{1&2&2\\2&1&-2\\2&-2&1}$.
+\begin{enumerate}
+\item Visa att kolonnerna i $Q$ är en ON-bas för $\R^3$, dvs att $Q\T Q = I$.
+\item Visa att $\norm{Q\vek x} = \norm{\vek x}$ och $(Q\vek x)\cdot(Q\vek y) = \vek x\cdot\vek y$ för alla $\vek x,\vek y\in\R^3$.
+\item Lös $Q\vek x = \skol{3\\0\\3}$ utan radreducering.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item Varje kolonn har normen $\tfrac13\sqrt{1 + 4 + 4} = 1$, och skalärprodukterna mellan olika kolonner är
+$\tfrac19(2 + 2 - 4) = 0$, $\tfrac19(2 - 4 + 2) = 0$ och $\tfrac19(4 - 2 - 2) = 0$.
+\item $(Q\vek x)\cdot(Q\vek y) = (Q\vek x)\T Q\vek y = \vek x\T Q\T Q\vek y = \vek x\T\vek y$. Med $\vek y = \vek x$ får vi normlikheten.
+\item $Q^{-1} = Q\T$, så $\vek x = Q\T\skol{3\\0\\3} = \tfrac13\skol{3 + 6\\ 6 - 6\\ 6 + 3} = \skol{3\\0\\3}$. (Vektorn råkar vara oförändrad av $Q$.)
+\end{enumerate}
+\end{solution}
+
+\begin{problem}
+Låt $\hat{\vek x}$ vara en minstakvadratlösning till $A\vek x = \vek b$ och $\vek r = \vek b - A\hat{\vek x}$. Visa att
+\begin{equation*}
+\norm{\vek b}^2 = \norm{A\hat{\vek x}}^2 + \norm{\vek r}^2.
+\end{equation*}
+Kontrollera likheten i Övning 7.
+\end{problem}
+
+\begin{solution}
+Normalekvationerna säger att $A\T\vek r = \nollvek$, så $\vek r$ är ortogonal mot $A\hat{\vek x}\in\kolrum(A)$:
+$(A\hat{\vek x})\cdot\vek r = \hat{\vek x}\T A\T\vek r = 0$. Pythagoras sats tillämpad på $\vek b = A\hat{\vek x} + \vek r$ ger likheten.
+I Övning 7 är $\norm{\vek y}^2 = 1 + 9 + 16 + 16 = 42$, $A\hat{\vek c} = \skol{3/2\\5/2\\7/2\\9/2}$ med $\norm{A\hat{\vek c}}^2 = \tfrac{9 + 25 + 49 + 81}{4} = 41$, och $\norm{\vek r}^2 = 1$.
+\end{solution}
+
+\end{document}

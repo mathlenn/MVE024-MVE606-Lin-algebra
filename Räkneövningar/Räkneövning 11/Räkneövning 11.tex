@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 11\\ Spektralsatsen, kvadratiska former och Rayleighkvoten}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 5.5--5.7 i kursboken. En kvadratisk form skrivs $Q(\vek x) = \vek x\T A\vek x$ med en symmetrisk
+matris $A$, och Rayleighkvoten är $R_A(\vek x) = \dfrac{\vek x\T A\vek x}{\vek x\T\vek x}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Spektralsatsen}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{3&1\\1&3}$.
+\begin{enumerate}
+\item Bestäm en ortogonal matris $P$ och en diagonalmatris $D$ med $A = PDP\T$.
+\item Skriv $A$ på formen $A = \lambda_1\hat{\vek u}_1\hat{\vek u}_1\T + \lambda_2\hat{\vek u}_2\hat{\vek u}_2\T$ (spektraluppdelning) och tolka termerna som projektioner.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Diagonalisera $A = \kol{2&1&1\\1&2&1\\1&1&2}$ ortogonalt.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Kvadratiska former och huvudaxlar}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $Q(\vek x) = 5x_1^2 + 4x_1x_2 + 2x_2^2$.
+\begin{enumerate}
+\item Skriv $Q(\vek x) = \vek x\T A\vek x$ med en symmetrisk matris $A$.
+\item Bestäm ett ortogonalt variabelbyte $\vek x = P\vek y$ som överför $Q$ till en form utan blandade termer.
+\item Beskriv kurvan $Q(\vek x) = 6$ och ange huvudaxlarnas riktningar och halvaxlarnas längder.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Avgör om de kvadratiska formerna är positivt definita, negativt definita, indefinita eller semidefinita.
+\begin{enumerate}
+\item $Q(\vek x) = x_1^2 + 6x_1x_2 + x_2^2$
+\item $Q(\vek x) = 2x_1^2 + 2x_2^2 + 2x_3^2 + 2x_1x_2 + 2x_1x_3 + 2x_2x_3$
+\item $Q(\vek x) = x_1^2 - 4x_1x_2 + 4x_2^2$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+För vilka reella $a$ är $Q(\vek x) = x_1^2 + 2ax_1x_2 + 4x_2^2$ positivt definit?
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Rayleighkvoten}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Bestäm största och minsta värdet av $Q(\vek x) = 5x_1^2 + 4x_1x_2 + 2x_2^2$ på enhetscirkeln $x_1^2 + x_2^2 = 1$, och de punkter där de antas.
+\end{exercise}
+
+\begin{exercise}
+Bestäm största och minsta värdet av $f(x,y,z) = 2xy + 2xz + 2yz$ på enhetssfären $x^2 + y^2 + z^2 = 1$.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $A$ vara symmetrisk och antag att $A\vek u = \lambda\vek u$ och $A\vek v = \mu\vek v$ med $\lambda\neq\mu$. Visa att $\vek u\perp\vek v$.
+(Ledning: beräkna $\vek u\T A\vek v$ på två sätt.)
+\end{problem}
+
+\begin{problem}
+Låt $B\in\R^{m\times n}$ och $A = B\T B$.
+\begin{enumerate}
+\item Visa att $A$ är symmetrisk och positivt semidefinit.
+\item Visa att $A$ är positivt definit om och endast om $B$ har full kolonnrang.
+\item Visa att alla egenvärden till $A$ är icke-negativa. (Detta används i singulärvärdesuppdelningen.)
+\end{enumerate}
+\end{problem}
+
+\end{document}

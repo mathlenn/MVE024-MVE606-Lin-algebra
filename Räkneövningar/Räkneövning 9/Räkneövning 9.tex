@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 9\\ Linjära rum, matrisrepresentation och skalärproduktrum}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 4.4--4.7 i kursboken. $P_n$ betecknar det linjära rummet av polynom av grad högst $n$,
+och $[L]_{\mathcal C\leftarrow\mathcal B}$ betecknar matrisrepresentationen av $L$ i baserna $\mathcal B$ och $\mathcal C$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Linjära rum, underrum och baser}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör vilka av mängderna som är underrum. Ange dimensionen för de ändligdimensionella underrummen.
+\begin{enumerate}
+\item $\{p\in P_2 \st p(1) = 0\}$
+\item $\{p\in P_2 \st p(0) = 1\}$
+\item De symmetriska matriserna i $\R^{2\times 2}$
+\item $\{f \st f \text{ kontinuerlig på } [0,1] \text{ och } f(0) = f(1)\}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item Avgör om polynomen $1 + x$, $x + x^2$ och $1 + 2x + x^2$ är linjärt oberoende i $P_2$.
+\item Visa att $\mathcal B = (1 + x,\ 1 - x,\ x^2)$ är en bas för $P_2$ och bestäm komponenterna för $p(x) = 3 + x - 2x^2$ i $\mathcal B$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Bestäm en bas för underrummet $U = \{p\in P_3 \st p(1) = 0 \text{ och } p'(1) = 0\}$ och dess dimension.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Matrisrepresentation och basbyte}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $L:P_2\to P_2$ ges av $L(p)(x) = (1 + x)p'(x)$ och låt $\mathcal B = (1, x, x^2)$.
+\begin{enumerate}
+\item Visa att $L$ är linjär och bestäm $[L]_{\mathcal B\leftarrow\mathcal B}$.
+\item Beräkna $L(p)$ för $p(x) = 3 - x + 4x^2$ med hjälp av matrisen, och kontrollera genom direkt räkning.
+\item Bestäm $\nollrum(L)$ och värderummet $R(L)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $L:\R^2\to\R^2$ vara speglingen i linjen $y = x$ och låt $\mathcal D = (\vek d_1,\vek d_2)$ med $\vek d_1 = \skol{1\\1}$, $\vek d_2 = \skol{1\\-1}$.
+\begin{enumerate}
+\item Bestäm $[L]_{\mathcal E\leftarrow\mathcal E}$ i standardbasen $\mathcal E$.
+\item Bestäm basbytesmatrisen $S = [I]_{\mathcal E\leftarrow\mathcal D}$ och beräkna $[L]_{\mathcal D\leftarrow\mathcal D} = S^{-1}[L]_{\mathcal E\leftarrow\mathcal E}S$.
+\item Förklara resultatet geometriskt.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Bestäm matrisrepresentationen av transponeringen $T:\R^{2\times 2}\to\R^{2\times 2}$, $T(X) = X\T$, i basen
+$\mathcal B = (E_{11}, E_{12}, E_{21}, E_{22})$, där $E_{ij}$ har en etta på plats $(i,j)$ och nollor i övrigt.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Skalärproduktrum}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör om formeln definierar en skalärprodukt på $\R^2$.
+\begin{enumerate}
+\item $\ip{\vek u}{\vek v} = u_1v_1 - u_2v_2$
+\item $\ip{\vek u}{\vek v} = 2u_1v_1 + u_1v_2 + u_2v_1 + u_2v_2$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+På $P_2$ definieras skalärprodukten $\ip{p}{q} = \displaystyle\int_{-1}^{1}p(x)q(x)\,\d x$.
+\begin{enumerate}
+\item Beräkna $\ip{1}{x}$, $\ip{1}{x^2}$ och $\norm{x}$.
+\item Använd Gram--Schmidts metod på $(1, x, x^2)$ för att bestämma en ortogonal bas för $P_2$.
+\item Bestäm det polynom $q\in P_1$ som bäst approximerar $f(x) = x^3$ i normen $\norm{f - q}$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Använd Cauchy--Schwarz olikhet $\abs{\ip{u}{v}}\leq\norm{u}\norm{v}$ i lämpliga skalärproduktrum för att visa att
+\begin{enumerate}
+\item $(a + b + c)^2 \leq 3(a^2 + b^2 + c^2)$ för alla reella $a$, $b$, $c$,
+\item $\left(\displaystyle\int_0^1 f(x)\,\d x\right)^2 \leq \displaystyle\int_0^1 f(x)^2\,\d x$ för varje kontinuerlig funktion $f$ på $[0,1]$.
+\end{enumerate}
+\end{problem}
+
+\end{document}

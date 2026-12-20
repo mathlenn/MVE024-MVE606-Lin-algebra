@@ -1,0 +1,232 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 6 -- Lösningsförslag\\ Invers matris och determinant}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 3.3--3.4 i kursboken.
+
+%LOSNINGAR-START
+Vid beräkning av en invers radreduceras $[A\mid I]$ till $[I\mid A^{-1}]$; strecket skiljer $A$ från
+enhetsmatrisen. Vid determinantberäkning med radoperationer används att addition av en multipel av en rad till
+en annan inte ändrar determinanten.
+%LOSNINGAR-SLUT
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Invers matris}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{3&5\\1&2}$. Bestäm $A^{-1}$ och använd den för att lösa $A\vek x = \skol{1\\2}$.
+\end{exercise}
+
+\begin{solution}
+Eftersom $\det A = 3\cdot 2 - 5\cdot 1 = 1 \neq 0$ är $A$ inverterbar, och formeln för $2\times2$-matriser ger
+\begin{equation*}
+A^{-1} = \frac{1}{1}\kol{2&-5\\-1&3} = \kol{2&-5\\-1&3},
+\qquad
+\vek x = A^{-1}\kol{1\\2} = \kol{2 - 10\\ -1 + 6} = \kol{-8\\5}.
+\end{equation*}
+Kontroll: $3\cdot(-8) + 5\cdot 5 = 1$ och $-8 + 2\cdot 5 = 2$.
+\end{solution}
+
+\begin{exercise}
+Låt $A = \kol{1&2&0\\2&5&1\\0&1&2}$.
+\begin{enumerate}
+\item Beräkna $A^{-1}$ genom att radreducera $[A\mid I]$.
+\item Kontrollera att $AA^{-1} = I$.
+\item Lös $A\vek x = \vek b$ för $\vek b = \skol{1\\0\\1}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item
+\begin{align*}
+\gauss*[\streck{3}\radop{1}{2}{-2}{1}]{1,2,0,1,0,0; 2,5,1,0,1,0; 0,1,2,0,0,1}
+&\radekv
+\gauss*[\streck{3}\radop{2}{3}{-1}{1}]{1,2,0,1,0,0; 0,1,1,-2,1,0; 0,1,2,0,0,1}\\
+&\radekv
+\gauss*[\streck{3}\radop{3}{2}{-1}{1}]{1,2,0,1,0,0; 0,1,1,-2,1,0; 0,0,1,2,-1,1}\\
+&\radekv
+\gauss*[\streck{3}\radop{2}{1}{-2}{1}]{1,2,0,1,0,0; 0,1,0,-4,2,-1; 0,0,1,2,-1,1}\\
+&\radekv
+\gauss*[\streck{3}]{1,0,0,9,-4,2; 0,1,0,-4,2,-1; 0,0,1,2,-1,1}.
+\end{align*}
+Alltså är $A^{-1} = \kol{9&-4&2\\-4&2&-1\\2&-1&1}$.
+\item Till exempel är första raden i $AA^{-1}$ lika med $[\,9 - 8 + 0,\ -4 + 4 + 0,\ 2 - 2 + 0\,] = [\,1\ 0\ 0\,]$, och på samma sätt för de andra raderna.
+\item $\vek x = A^{-1}\vek b = \skol{9 + 2\\ -4 - 1\\ 2 + 1} = \skol{11\\-5\\3}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Visa att $B = \kol{1&2&1\\2&5&3\\1&0&-1}$ inte är inverterbar genom att försöka radreducera $[B\mid I]$.
+Bestäm en nollskild vektor $\vek x$ med $B\vek x = \nollvek$.
+\end{exercise}
+
+\begin{solution}
+\begin{align*}
+\gauss*[\streck{3}\radop{1}{2}{-2}{1}\radop{1}{3}{-1}{2}]{1,2,1,1,0,0; 2,5,3,0,1,0; 1,0,-1,0,0,1}
+&\radekv
+\gauss*[\streck{3}\radop{2}{3}{2}{1}]{1,2,1,1,0,0; 0,1,1,-2,1,0; 0,-2,-2,-1,0,1}\\
+&\radekv
+\gauss*[\streck{3}]{1,2,1,1,0,0; 0,1,1,-2,1,0; 0,0,0,-5,2,1}.
+\end{align*}
+Den vänstra halvan har en nollrad och kan inte reduceras till $I$, så $B$ är inte inverterbar.
+Det homogena systemet har den fria variabeln $x_3 = t$, och raderna ger $x_2 = -t$ och $x_1 = -2x_2 - x_3 = t$.
+Till exempel är $\vek x = \skol{1\\-1\\1}$ en nollskild lösning till $B\vek x = \nollvek$, i enlighet med sats~3.15.
+\end{solution}
+
+\begin{exercise}
+Lös matrisekvationen $AX + B = 2X$ för $X$, då
+\begin{equation*}
+A = \kol{3&1\\2&2}, \qquad B = \kol{2&0\\0&2}.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+Vi samlar $X$ i vänsterledet. Observera att $2X = 2IX$ och att $X$ måste stå till höger:
+\begin{equation*}
+AX - 2IX = -B \iff (A - 2I)X = -B \iff X = -(A - 2I)^{-1}B,
+\end{equation*}
+förutsatt att $A - 2I = \kol{1&1\\2&0}$ är inverterbar. Determinanten är $-2\neq 0$ och
+\begin{align*}
+(A - 2I)^{-1} &= \frac{1}{-2}\kol{0&-1\\-2&1} = \kol{0&\tfrac12\\1&-\tfrac12},\\
+X &= -\kol{0&\tfrac12\\1&-\tfrac12}\kol{2&0\\0&2} = \kol{0&-1\\-2&1}.
+\end{align*}
+Kontroll: $AX + B = \kol{-2&-2\\-4&0} + \kol{2&0\\0&2} = \kol{0&-2\\-4&2} = 2X$.
+\end{solution}
+
+\begin{exercise}
+Antag att den kvadratiska matrisen $A$ uppfyller $A^2 - 3A + 2I = 0$.
+Visa att $A$ är inverterbar och uttryck $A^{-1}$ med hjälp av $A$ och $I$.
+\end{exercise}
+
+\begin{solution}
+Omskrivning ger $A(3I - A) = 2I$, dvs $A\cdot\tfrac12(3I - A) = I$, och på samma sätt $\tfrac12(3I - A)A = I$.
+Alltså är $A$ inverterbar med $A^{-1} = \tfrac12(3I - A)$.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Determinant}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Beräkna determinanten genom kofaktorutveckling efter den rad som ger minst räkningar:
+\begin{equation*}
+\dett{2&-1&3\\1&0&2\\4&1&-1}.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+Rad 2 innehåller en nolla. Med teckenmönstret $-\,+\,-$ för rad 2 får vi
+\begin{equation*}
+\dett{2&-1&3\\1&0&2\\4&1&-1}
+= -1\dett{-1&3\\1&-1} + 0 - 2\dett{2&-1\\4&1}
+= -1\cdot(1 - 3) - 2\cdot(2 + 4) = 2 - 12 = -10.
+\end{equation*}
+\end{solution}
+
+\begin{exercise}
+Beräkna determinanten genom att först föra matrisen till triangulär form med radoperationer:
+\begin{equation*}
+\dett{1&2&0&1\\2&3&1&0\\0&1&1&2\\1&0&2&1}.
+\end{equation*}
+\end{exercise}
+
+\begin{solution}
+Addition av en multipel av en rad till en annan rad ändrar inte determinanten:
+\begin{align*}
+\determ[\radop{1}{2}{-2}{1}\radop{1}{4}{-1}{2}]{1,2,0,1; 2,3,1,0; 0,1,1,2; 1,0,2,1}
+&=
+\determ[\radop{2}{3}{1}{1}\radop{2}{4}{-2}{2}]{1,2,0,1; 0,-1,1,-2; 0,1,1,2; 0,-2,2,0}\\
+&=
+\determ{1,2,0,1; 0,-1,1,-2; 0,0,2,0; 0,0,0,4}
+= 1\cdot(-1)\cdot 2\cdot 4 = -8.
+\end{align*}
+Determinanten av en triangulär matris är produkten av diagonalelementen (sats~3.12).
+\end{solution}
+
+\begin{exercise}
+Antag att $A$ är en $3\times3$-matris med $\det A = 3$. Beräkna
+\begin{enumerate}
+\item $\det(2A)$
+\item $\det(A^{-1})$
+\item $\det(A\T A)$
+\item $\det(A^3)$
+\item determinanten av matrisen som fås då rad 1 och rad 3 i $A$ byter plats.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Varje rad multipliceras med $2$, så $\det(2A) = 2^3\det A = 24$.
+\item $\det(A^{-1}) = 1/\det A = \tfrac13$.
+\item $\det(A\T A) = \det(A\T)\det A = 3\cdot 3 = 9$.
+\item $\det(A^3) = (\det A)^3 = 27$.
+\item Ett radbyte byter tecken på determinanten: $-3$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+\begin{enumerate}
+\item Beräkna $\dett{1&1&1\\1&k&k^2\\1&2&4}$ och avgör för vilka $k$ matrisen är inverterbar.
+\item Förklara resultatet med hjälp av problemet att bestämma ett polynom $p(t) = c_0 + c_1t + c_2t^2$ som antar givna värden i punkterna $t = 1$, $t = k$ och $t = 2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Vi drar rad 1 från rad 2 och rad 3 och utvecklar sedan efter första kolonnen:
+\begin{align*}
+\dett{1&1&1\\1&k&k^2\\1&2&4} &= \dett{1&1&1\\0&k-1&k^2-1\\0&1&3}
+= (k-1)\cdot 3 - (k^2 - 1)\\ &= (k-1)\bigl(3 - (k+1)\bigr) = (k-1)(2-k).
+\end{align*}
+Matrisen är inverterbar precis när $k\neq1$ och $k\neq 2$.
+\item Villkoren $p(1) = y_1$, $p(k) = y_2$, $p(2) = y_3$ är ett linjärt system för $c_0,c_1,c_2$ med just denna koefficientmatris.
+Om de tre punkterna är olika finns ett entydigt interpolationspolynom; om två punkter sammanfaller har vi bara två villkor på tre koefficienter.
+\end{enumerate}
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Visa att $\det K = 0$ om $K$ är en antisymmetrisk $n\times n$-matris ($K\T = -K$) och $n$ är udda.
+Ge ett exempel som visar att påståendet inte gäller för jämna $n$.
+\end{problem}
+
+\begin{solution}
+$\det K = \det(K\T) = \det(-K) = (-1)^n\det K = -\det K$ när $n$ är udda, så $\det K = 0$.
+För $n = 2$ är $K = \kol{0&1\\-1&0}$ antisymmetrisk med $\det K = 1$.
+\end{solution}
+
+\begin{problem}
+Den linjära avbildningen $L:\R^2\to\R^2$ har standardmatrisen $A = \kol{3&1\\1&2}$.
+\begin{enumerate}
+\item Vilken area har bilden av enhetskvadraten $0\leq x_1, x_2\leq 1$?
+\item Vilken area har bilden av en cirkelskiva med radien $2$?
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+En linjär avbildning ändrar alla areor med faktorn $\abs{\det A}$, här $\abs{6 - 1} = 5$.
+\begin{enumerate}
+\item Bilden är parallellogrammen som spänns upp av kolonnerna $\skol{3\\1}$ och $\skol{1\\2}$, med arean $5$.
+\item Cirkelskivan har arean $4\pi$, så bilden (en ellipsskiva) har arean $20\pi$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

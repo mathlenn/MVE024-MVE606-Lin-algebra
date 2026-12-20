@@ -1,0 +1,9 @@
+% Gemensam preambel för övningstentorna i MVE024/MVE611.
+% Läses in efter ../../Räkneövningar/include/packagescommands-rakneovningar.
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\Övningstenta}
+\declaretheoremstyle[spaceabove=12pt,spacebelow=12pt,headfont=\sffamily\bfseries,bodyfont=\normalfont]{uppgiftStyle}
+\declaretheorem[style=uppgiftStyle,name=Uppgift]{uppgift}
+\tcolorboxenvironment{uppgift}{
+    breakable,sharp corners,colback=white!70!yellow,boxrule=0mm,colframe=white!95!black,
+}
+\newcommand{\poang}[1]{\hfill\textsf{(#1\,p)}}

@@ -1,0 +1,107 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 6\\ Invers matris och determinant}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 3.3--3.4 i kursboken.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Invers matris}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{3&5\\1&2}$. Bestäm $A^{-1}$ och använd den för att lösa $A\vek x = \skol{1\\2}$.
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{1&2&0\\2&5&1\\0&1&2}$.
+\begin{enumerate}
+\item Beräkna $A^{-1}$ genom att radreducera $[A\mid I]$.
+\item Kontrollera att $AA^{-1} = I$.
+\item Lös $A\vek x = \vek b$ för $\vek b = \skol{1\\0\\1}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Visa att $B = \kol{1&2&1\\2&5&3\\1&0&-1}$ inte är inverterbar genom att försöka radreducera $[B\mid I]$.
+Bestäm en nollskild vektor $\vek x$ med $B\vek x = \nollvek$.
+\end{exercise}
+
+\begin{exercise}
+Lös matrisekvationen $AX + B = 2X$ för $X$, då
+\begin{equation*}
+A = \kol{3&1\\2&2}, \qquad B = \kol{2&0\\0&2}.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Antag att den kvadratiska matrisen $A$ uppfyller $A^2 - 3A + 2I = 0$.
+Visa att $A$ är inverterbar och uttryck $A^{-1}$ med hjälp av $A$ och $I$.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Determinant}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Beräkna determinanten genom kofaktorutveckling efter den rad som ger minst räkningar:
+\begin{equation*}
+\dett{2&-1&3\\1&0&2\\4&1&-1}.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Beräkna determinanten genom att först föra matrisen till triangulär form med radoperationer:
+\begin{equation*}
+\dett{1&2&0&1\\2&3&1&0\\0&1&1&2\\1&0&2&1}.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Antag att $A$ är en $3\times3$-matris med $\det A = 3$. Beräkna
+\begin{enumerate}
+\item $\det(2A)$
+\item $\det(A^{-1})$
+\item $\det(A\T A)$
+\item $\det(A^3)$
+\item determinanten av matrisen som fås då rad 1 och rad 3 i $A$ byter plats.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item Beräkna $\dett{1&1&1\\1&k&k^2\\1&2&4}$ och avgör för vilka $k$ matrisen är inverterbar.
+\item Förklara resultatet med hjälp av problemet att bestämma ett polynom $p(t) = c_0 + c_1t + c_2t^2$ som antar givna värden i punkterna $t = 1$, $t = k$ och $t = 2$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Visa att $\det K = 0$ om $K$ är en antisymmetrisk $n\times n$-matris ($K\T = -K$) och $n$ är udda.
+Ge ett exempel som visar att påståendet inte gäller för jämna $n$.
+\end{problem}
+
+\begin{problem}
+Den linjära avbildningen $L:\R^2\to\R^2$ har standardmatrisen $A = \kol{3&1\\1&2}$.
+\begin{enumerate}
+\item Vilken area har bilden av enhetskvadraten $0\leq x_1, x_2\leq 1$?
+\item Vilken area har bilden av en cirkelskiva med radien $2$?
+\end{enumerate}
+\end{problem}
+
+\end{document}

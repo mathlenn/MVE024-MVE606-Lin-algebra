@@ -1,0 +1,152 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+% Beteckningar: \vek, \kol, \skol, \abs, \proj, ...
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 2\\ Geometriska vektorer och skalärprodukt}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 1.1--1.4 i kursboken. Vektorer skrivs med
+komponenter i ett kartesiskt koordinatsystem som kolonnvektorer, till exempel
+$\vek u = \skol{1\\2\\-1}$, medan punkter skrivs $A = (1,2,-1)$.
+Vektorn från origo till punkten $A$ betecknas $\vAB{OA}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Vektoralgebra}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Förenkla uttrycken.
+\begin{enumerate}
+\item $\vAB{AB} + \vAB{BC} + \vAB{CD} + \vAB{DA}$
+\item $\vAB{PQ} - \vAB{RQ} - \vAB{PR}$
+\item $2(\vek u - 3\vek v) - 3(\vek u - 2\vek v) + \vek u$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Lös vektorekvationen $3(\vek x - \vek u) + 2\vek v = \vek x + \vek u$ för $\vek x$.
+Beräkna sedan $\vek x$ då
+\begin{equation*}
+\vek u = \kol{1\\-1\\2}, \qquad \vek v = \kol{3\\0\\1}.
+\end{equation*}
+\end{exercise}
+
+\begin{exercise}
+Punkterna $A = (1,2,0)$, $B = (4,3,1)$ och $D = (0,5,2)$ är tre hörn i
+parallellogrammen $ABCD$. Bestäm det fjärde hörnet $C$ och skärningspunkten $M$
+mellan diagonalerna.
+\end{exercise}
+
+\begin{exercise}
+Tyngdpunkten $G$ i en triangel $ABC$ ges av $\vAB{OG} = \tfrac13\bigl(\vAB{OA}+\vAB{OB}+\vAB{OC}\bigr)$.
+\begin{enumerate}
+\item Bestäm tyngdpunkten i triangeln med hörnen $A = (1,0,2)$, $B = (3,4,-1)$ och $C = (-1,2,5)$.
+\item Låt $M$ vara mittpunkten på sidan $BC$. Visa att $\vAB{AG} = \tfrac23\vAB{AM}$ för en godtycklig triangel,
+dvs att tyngdpunkten delar medianen $AM$ i förhållandet $2:1$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Skalärprodukt, längd och vinkel}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+\vek u = \kol{1\\2\\-1}, \qquad \vek v = \kol{2\\1\\1}.
+\end{equation*}
+Beräkna
+\begin{enumerate}
+\item $\abs{\vek u}$, $\abs{\vek v}$ och $\vek u\cdot\vek v$,
+\item vinkeln mellan $\vek u$ och $\vek v$,
+\item $\abs{\vek u - \vek v}$ och $\abs{2\vek u + \vek v}$,
+\item en enhetsvektor med samma riktning som $\vek u$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Vektorerna $\vek u$ och $\vek v$ har längderna $\abs{\vek u} = 2$ och $\abs{\vek v} = 3$ och
+bildar vinkeln $2\pi/3$. Beräkna
+\begin{enumerate}
+\item $\vek u\cdot\vek v$,
+\item $\abs{\vek u + 2\vek v}$,
+\item $(\vek u + \vek v)\cdot(\vek u - 2\vek v)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Bestäm alla reella tal $t$ sådana att vektorerna $\skol{t\\3\\1}$ och $\skol{t\\t\\-4}$ är ortogonala.
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item Visa att triangeln med hörnen $A = (1,0,1)$, $B = (2,1,3)$ och $C = (0,2,2)$ är liksidig och
+bestäm vinkeln vid $A$ med hjälp av skalärprodukten.
+\item Visa att triangeln med hörnen $P = (1,1,1)$, $Q = (2,3,3)$ och $R = (3,0,1)$ är rätvinklig. Vid vilket hörn är vinkeln rät?
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Projektion och komposantuppdelning}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek u = \skol{2\\-1\\2}$ och $\vek v = \skol{3\\1\\4}$.
+\begin{enumerate}
+\item Beräkna den skalära projektionen av $\vek v$ i riktningen $\hat{\vek u}$.
+\item Beräkna den ortogonala projektionen $\proj{u}{v}$.
+\item Kontrollera att $\vek v - \proj{u}{v}$ är ortogonal mot $\vek u$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+En låda glider längs en lutande ränna med riktningen $\vek d = \skol{1\\1\\1}$. På lådan verkar
+kraften $\vek F = \skol{3\\1\\-2}$~N. Dela upp $\vek F$ i en komposant $\vek F_\parallel$ längs rännan
+och en komposant $\vek F_\perp$ vinkelrät mot rännan. Lådan förflyttas sedan sträckan
+$\sqrt3$~m i riktningen $\vek d$. Vilket arbete uträttar kraften?
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Koordinater}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek a = \skol{1\\2}$ och $\vek b = \skol{3\\-1}$ i planet.
+\begin{enumerate}
+\item Förklara varför varje vektor i planet kan skrivas på ett entydigt sätt som $s\vek a + t\vek b$.
+\item Skriv $\vek w = \skol{11\\1}$ som en linjärkombination av $\vek a$ och $\vek b$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+En kropp förflyttas från punkten $A = (1,0,2)$ till punkten $B = (3,4,1)$ (enhet m) under inverkan av
+den konstanta kraften $\vek F = \skol{2\\-1\\3}$~N. Beräkna kraftens arbete.
+Förklara resultatets tecken.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+En romb är en parallellogram där alla sidor är lika långa. Låt rombens sidor ges av vektorerna
+$\vek u$ och $\vek v$ med $\abs{\vek u} = \abs{\vek v}$. Visa med skalärprodukt att rombens
+diagonaler är ortogonala.
+\end{problem}
+
+\begin{problem}
+Antag att $\vek u\cdot\vek v = \vek u\cdot\vek w$ för en nollskild vektor $\vek u$.
+Följer det att $\vek v = \vek w$? Vad kan man säga om $\vek v - \vek w$?
+\end{problem}
+
+\end{document}

@@ -1,0 +1,96 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 12\\ Singulärvärdesuppdelning och system av differentialekvationer}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 5.8--5.9 och 7.2 i kursboken. Singulärvärdesuppdelningen skrivs $A = U\Sigma V\T$ och
+pseudoinversen $A^+ = V_r\Sigma_r^{-1}U_r\T$, där $A = U_r\Sigma_rV_r\T$ är den kompakta SVD:n.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Singulärvärdesuppdelning}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{3&0\\4&5}$.
+\begin{enumerate}
+\item Bestäm singulärvärdena och en singulärvärdesuppdelning $A = U\Sigma V\T$.
+\item Bilden av enhetscirkeln under $\vek x\mapsto A\vek x$ är en ellips. Ange halvaxlarnas längder och riktningar.
+\item Bestäm $\max_{\vek x\neq\nollvek}\dfrac{\norm{A\vek x}}{\norm{\vek x}}$ och konditionstalet $\sigma_1/\sigma_2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{3&0\\4&5}$ vara matrisen i Övning 1.
+\begin{enumerate}
+\item Bestäm den bästa approximationen $A_1$ av rang $1$, $A_1 = \sigma_1\vek u_1\vek v_1\T$.
+\item Beräkna $A - A_1$ och visa att $A - A_1 = \sigma_2\vek u_2\vek v_2\T$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{1&1\\1&1\\1&1}$ och $\vek b = \skol{1\\2\\3}$.
+\begin{enumerate}
+\item Bestäm den kompakta SVD:n av $A$.
+\item Bestäm pseudoinversen $A^+$.
+\item Bestäm minstakvadratlösningen med minsta norm, $\hat{\vek x} = A^+\vek b$, och beskriv alla minstakvadratlösningar.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item Visa att singulärvärdena till en symmetrisk matris är beloppen av dess egenvärden.
+\item Bestäm singulärvärdena till $A = \kol{1&2\\2&-2}$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{System av differentialekvationer}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Lös begynnelsevärdesproblemet $\vek x'(t) = A\vek x(t)$, $\vek x(0) = \skol{3\\2}$, där $A = \kol{1&2\\3&2}$ är matrisen i Övning 2 i Räkneövning 10.
+Beskriv lösningens beteende då $t\to\infty$.
+\end{exercise}
+
+\begin{exercise}
+Två tankar är förbundna så att saltmängderna $x_1(t)$ och $x_2(t)$ (kg) uppfyller
+\begin{equation*}
+\left\{\begin{aligned} x_1' &= -2x_1 + x_2\\ x_2' &= x_1 - 2x_2\end{aligned}\right.
+\qquad x_1(0) = 4,\quad x_2(0) = 0.
+\end{equation*}
+Lös systemet och tolka de två egenmoderna.
+\end{exercise}
+
+\begin{exercise}
+Den dämpade svängningsekvationen $y'' + 2y' + 5y = 0$ skrivs som ett system med $\vek x = \skol{y\\y'}$.
+\begin{enumerate}
+\item Bestäm matrisen $A$ i $\vek x' = A\vek x$ och dess egenvärden.
+\item Avgör om jämvikten $\vek x = \nollvek$ är stabil och beskriv lösningarna kvalitativt.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $A\in\R^{m\times n}$ ha den kompakta SVD:n $A = U_r\Sigma_rV_r\T$.
+\begin{enumerate}
+\item Visa att $AA^+ = U_rU_r\T$, dvs den ortogonala projektionen på $\kolrum(A)$.
+\item Visa att $A^+ = A^{-1}$ om $A$ är kvadratisk och inverterbar.
+\end{enumerate}
+\end{problem}
+
+\end{document}

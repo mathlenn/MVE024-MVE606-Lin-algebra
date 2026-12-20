@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../Räkneövningar/include/linalg}
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\Formelblad}
+\usepackage[a4paper,margin=1.7cm,top=3.2cm,headheight=42.5pt]{geometry}
+\usepackage{multicol}
+\setlength{\columnsep}{1.2em}
+\newcommand{\rubrik}[1]{\par\medskip\noindent\textbf{\sffamily #1}\par\smallskip}
+\setlist[itemize]{leftmargin=1em, itemsep=1pt, topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Formelblad\\ MVE024/MVE611 Linjär algebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\small
+\raggedcolumns
+\begin{multicols}{2}
+\raggedright
+
+\rubrik{Geometriska vektorer (kap.~1)}
+\begin{itemize}
+\item $\vek u\cdot\vek v = \abs{\vek u}\abs{\vek v}\cos\theta = u_xv_x + u_yv_y + u_zv_z$
+\item Projektion: $\proj{u}{v} = \dfrac{\vek v\cdot\vek u}{\abs{\vek u}^2}\vek u$
+\item $\vek u\times\vek v = \skol{u_yv_z - u_zv_y\\ u_zv_x - u_xv_z\\ u_xv_y - u_yv_x}$, \ $\abs{\vek u\times\vek v} = \abs{\vek u}\abs{\vek v}\sin\theta$
+\item Volym: $\abs{\vek u\cdot(\vek v\times\vek w)} = \abs{\det[\vek u\ \vek v\ \vek w]}$
+\item Linje: $\vek x = \vek p + t\vek d$. Plan: $\vek n\cdot(\vek x - \vek p) = 0$, dvs $ax + by + cz = d$
+\item Avstånd punkt--plan: $\dfrac{\abs{ax_0 + by_0 + cz_0 - d}}{\sqrt{a^2 + b^2 + c^2}}$
+\item Avstånd punkt--linje: $\dfrac{\abs{\vAB{AP}\times\vek d}}{\abs{\vek d}}$
+\end{itemize}
+
+\rubrik{Linjära ekvationssystem (kap.~2)}
+\begin{itemize}
+\item Elementära radoperationer bevarar lösningsmängden.
+\item $A\vek x = \vek b$ är konsistent $\iff$ sista kolonnen i $[A\mid\vek b]$ är ingen pivotkolonn. Fria variabler $\iff$ kolonner utan pivot.
+\item $A\vek x = \vek b$ lösbar för alla $\vek b$ $\iff$ pivot i varje rad.
+\item Lösningsmängd: $\vek x = \vek x_p + \vek x_h$, $\vek x_h\in\nollrum(A)$.
+\item $\vek v_1,\dots,\vek v_p$ linjärt oberoende $\iff$ $\sum c_i\vek v_i = \nollvek$ bara för $c = \nollvek$ $\iff$ pivot i varje kolonn av $[\vek v_1\cdots\vek v_p]$. Fler än $n$ vektorer i $\R^n$ är beroende.
+\end{itemize}
+
+\rubrik{Matriser (kap.~3)}
+\begin{itemize}
+\item Standardmatris: $A = [L(\ee_1)\ \cdots\ L(\ee_n)]$; sammansättning $\leftrightarrow$ produkt.
+\item $(AB)\T = B\T A\T$, \ $(AB)^{-1} = B^{-1}A^{-1}$, \ $(A\T)^{-1} = (A^{-1})\T$
+\item $\kol{a&b\\c&d}^{-1} = \dfrac{1}{ad - bc}\kol{d&-b\\-c&a}$; allmänt $[A\mid I]\sim[I\mid A^{-1}]$.
+\item $\det(AB) = \det A\det B$, $\det A\T = \det A$, $\det(\alpha A) = \alpha^n\det A$, $\det A^{-1} = 1/\det A$.
+Radbyte: byt tecken; rad $\cdot\,\alpha$: $\cdot\,\alpha$; addera multipel av rad: oförändrad.
+\item Triangulär $A$: $\det A = a_{11}a_{22}\cdots a_{nn}$.
+\item $A$ inverterbar $\iff \det A\neq 0 \iff \nollrum(A) = \{\nollvek\} \iff \rang A = n$.
+\item $\nollrum(A) = \{\vek x : A\vek x = \nollvek\}$, $\kolrum(A) = \spn\{\text{kolonner}\}$; bas för $\kolrum(A)$: pivotkolonnerna i $A$.
+\item Rangsatsen: $\rang(A) + \dim\nollrum(A) = n$ \ ($A\in\R^{m\times n}$).
+\end{itemize}
+
+\rubrik{Ortogonalitet och linjära rum (kap.~4)}
+\begin{itemize}
+\item $\norm{\vek u} = \sqrt{\vek u\cdot\vek u}$, \ $\abs{\vek u\cdot\vek v}\leq\norm{\vek u}\norm{\vek v}$, \ $\norm{\vek u + \vek v}\leq\norm{\vek u} + \norm{\vek v}$
+\item Ortogonal bas $\{\vek u_i\}$: $\vek x = \sum_i\dfrac{\vek x\cdot\vek u_i}{\vek u_i\cdot\vek u_i}\vek u_i$.
+\item Gram--Schmidt: $\vek u_1 = \vek b_1$, \ $\vek u_i = \vek b_i - \sum_{j<i}\dfrac{\vek b_i\cdot\vek u_j}{\vek u_j\cdot\vek u_j}\vek u_j$.
+\item Projektion på $W$ med ON-bas i kolonnerna i $Q$: $P_W = QQ\T$; $\vek b - P_W\vek b\in W^\perp$.
+\item $W^\perp$ = nollrummet till matrisen med $W$:s spännande vektorer som rader; $\dim W + \dim W^\perp = n$.
+\item Minstakvadrat: $A\T A\hat{\vek x} = A\T\vek b$; med $A = QR$: $R\hat{\vek x} = Q\T\vek b$.
+\item Matrisrepresentation: $[L(\vek v)]_{\mathcal C} = [L]_{\mathcal C\leftarrow\mathcal B}[\vek v]_{\mathcal B}$, kolonn $j$ = $[L(\vek b_j)]_{\mathcal C}$.
+Basbyte: $[L]_{\mathcal D} = S^{-1}[L]_{\mathcal B}S$, $S = [I]_{\mathcal B\leftarrow\mathcal D}$.
+\item Skalärproduktrum: symmetrisk, linjär, $\langle u,u\rangle > 0$ för $u\neq 0$.
+\end{itemize}
+
+
+
+\rubrik{Egenvärdesproblem (kap.~5)}
+\begin{itemize}
+\item $A\vek v = \lambda\vek v$, $\vek v\neq\nollvek$; \ $p_A(\lambda) = \det(A - \lambda I) = 0$; \ $E_\lambda = \nollrum(A - \lambda I)$.
+\item $\det A = \prod\lambda_i$, \ $\spar A = \sum\lambda_i$. Triangulär $A$: egenvärden på diagonalen.
+\item $A = PDP^{-1}$ $\iff$ $n$ oberoende egenvektorer $\iff$ geometrisk = algebraisk multiplicitet för varje $\lambda$. Olika egenvärden ger oberoende egenvektorer.
+\item $A^k = PD^kP^{-1}$.
+\item Spektralsatsen: $A = A\T$ $\Rightarrow$ reella egenvärden och $A = PDP\T$ med $P\T P = I$; $A = \sum_i\lambda_i\vek q_i\vek q_i\T$.
+\item Kvadratisk form $Q(\vek x) = \vek x\T A\vek x$; $\vek x = P\vek y$ ger $Q = \sum\lambda_iy_i^2$. Positivt definit $\iff$ alla $\lambda_i > 0$.
+\item Rayleighkvot $R_A(\vek x) = \dfrac{\vek x\T A\vek x}{\vek x\T\vek x}$: $\lambda_{\min}\leq R_A(\vek x)\leq\lambda_{\max}$.
+\item SVD: $A = U\Sigma V\T$; $\sigma_i = \sqrt{\lambda_i(A\T A)}$, $A\vek v_i = \sigma_i\vek u_i$; $\norm{A}_2 = \sigma_1$, $\operatorname{cond}(A) = \sigma_1/\sigma_n$.
+\item $A_k = \sum_{i\leq k}\sigma_i\vek u_i\vek v_i\T$: $\norm{A - A_k}_2 = \sigma_{k+1}$.
+\item Pseudoinvers: $A^+ = V_r\Sigma_r^{-1}U_r\T$; $A^+\vek b$ = minstakvadratlösningen med minst norm.
+\end{itemize}
+
+\rubrik{Differentialekvationer (avsnitt 7.2)}
+\begin{itemize}
+\item $\vek x' = A\vek x$ med egenpar $(\lambda_i,\vek v_i)$: $\vek x(t) = \sum_ic_i\e^{\lambda_it}\vek v_i$, $\vek x(0) = \sum c_i\vek v_i$.
+\item Asymptotiskt stabil $\iff$ $\operatorname{Re}\lambda_i < 0$ för alla $i$. Komplexa $\lambda = \alpha\pm\i\beta$ ger $\e^{\alpha t}(\cos\beta t,\ \sin\beta t)$.
+\end{itemize}
+
+\rubrik{Numeriska metoder (kap.~6)}
+\begin{itemize}
+\item $PA = LU$: $L\vek y = P\vek b$ (framåt), $U\vek x = \vek y$ (bakåt). Kostnad $\approx\tfrac23n^3$ resp.\ $n^2$.
+\item Cholesky: $A = LL\T$ för symmetrisk positivt definit $A$; \ QR: $A = QR$, $Q\T Q = I$.
+\item Iteration $\vek x^{k+1} = G\vek x^k + \vek c$ konvergerar för alla $\vek x^0$ $\iff$ $\rho(G) < 1$.
+\item Jacobi: $x_i^{k+1} = \dfrac{1}{a_{ii}}\Bigl(b_i - \sum_{j\neq i}a_{ij}x_j^k\Bigr)$; Gauss--Seidel: använd nya $x_j^{k+1}$ för $j < i$. Båda konvergerar om $A$ är strängt diagonaldominant.
+\item CG ($A$ SPD): $\alpha_k = \dfrac{\vek r_k\T\vek r_k}{\vek p_k\T A\vek p_k}$, $\vek x_{k+1} = \vek x_k + \alpha_k\vek p_k$, $\vek r_{k+1} = \vek r_k - \alpha_kA\vek p_k$, $\beta_k = \dfrac{\vek r_{k+1}\T\vek r_{k+1}}{\vek r_k\T\vek r_k}$, $\vek p_{k+1} = \vek r_{k+1} + \beta_k\vek p_k$.
+\item Potensmetoden: $\vek x^{k+1} = A\vek x^k/\norm{A\vek x^k}$; fel $\sim\abs{\lambda_2/\lambda_1}^k$. Inversa med skift $\mu$: potensmetoden för $(A - \mu I)^{-1}$, ger $\lambda$ närmast $\mu$.
+\item QR-iteration: $A_k = Q_kR_k$, $A_{k+1} = R_kQ_k = Q_k\T A_kQ_k$.
+\end{itemize}
+
+\end{multicols}
+\end{document}

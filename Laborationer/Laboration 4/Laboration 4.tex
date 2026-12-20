@@ -1,0 +1,81 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/laboration}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Laboration 4\\ Glesa system och iterativa metoder: värmeledning i en platta}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\section*{Syfte och förberedelser}
+
+I laborationen ställer du upp det stora glesa ekvationssystem som beskriver stationär värmeledning i en kvadratisk platta och
+löser det med Jacobis metod, Gauss--Seidels metod och konjugerade gradient-metoden. Du undersöker hur antalet iterationer
+växer med nätets storlek och jämför med direkta lösare.
+
+\begin{itemize}
+\item Läs avsnitt 6.4--6.6 och 7.3 i kursboken.
+\item Hämta filen \py{laboration4.py} med funktionshuvuden, \py{TODO}-markeringar och kontrollfunktioner. Laborationen använder \py{scipy.sparse}.
+\end{itemize}
+
+\paragraph{Redovisning.} Laborationen görs i par. Visa för en handledare att \py{python laboration4.py} körs utan fel,
+visa figurerna och svara muntligt på frågorna markerade med \textbf{F}.
+
+\section*{Modellen}
+
+Temperaturen $u(x,y)$ i en platta $0 < x, y < 1$ med värmekällan $f(x,y)$ och temperaturen $0$ längs kanten uppfyller
+$-\Delta u = -\dfrac{\partial^2u}{\partial x^2} - \dfrac{\partial^2u}{\partial y^2} = f$. Vi inför ett nät med $n\times n$ inre noder
+$(x_i, y_j) = (ih, jh)$, $h = 1/(n+1)$, och approximerar andraderivatorna som i laboration 1. I nod $(i,j)$ får vi femstjärnan
+\begin{equation*}
+4u_{ij} - u_{i-1,j} - u_{i+1,j} - u_{i,j-1} - u_{i,j+1} = h^2f(x_i,y_j),
+\end{equation*}
+där $u$ är noll i randnoderna. Med noderna numrerade radvis blir detta ett system $A\vek u = \vek b$ med $N = n^2$ obekanta. Matrisen kan skrivas
+$A = T\otimes I + I\otimes T$, där $T = \operatorname{tridiag}(-1, 2, -1)$ är matrisen från laboration 1 och $\otimes$ är Kroneckerprodukten (\py{scipy.sparse.kron}).
+
+\section*{Uppgifter}
+
+\begin{computerproblem}[Den glesa matrisen]
+Skriv \py{laplace2d(n)} och kör \py{kontrollera_uppgift1()} och \py{uppgift1_figur()}. Figuren visar matrisens glesa struktur för $n = 10$ och
+temperaturen i plattan för $n = 40$ med en lokal värmekälla, beräknad med den glesa direktlösaren \py{spsolve}.
+
+\textbf{F1.} Hur många nollskilda element har $A$ (ungefär $5N$)? Hur stor andel av alla element är det för $n = 1000$? Hur mycket minne skulle $A$ kräva
+som tät matris med $8$ byte per element?
+
+\textbf{F2.} Förklara varför $A$ är symmetrisk. Är $A$ strängt diagonaldominant? Vilka rader uppfyller villkoret strikt och vilka bara med likhet?
+(Det går ändå att visa att $A$ är positivt definit och att Jacobis metod konvergerar.)
+\end{computerproblem}
+
+\begin{computerproblem}[Tre iterativa metoder]
+Skriv \py{jacobi}, \py{gauss_seidel} och \py{konjugerade_gradienter}. Alla tre ska starta i $\vek x^0 = \nollvek$, spara den relativa residualen
+$\norm{\vek b - A\vek x^k}/\norm{\vek b}$ i varje iteration och avbryta när den är mindre än \py{tol}.
+\begin{itemize}
+\item Jacobi: $\vek x^{k+1} = \vek x^k + D^{-1}(\vek b - A\vek x^k)$, där $D$ är diagonalen i $A$.
+\item Gauss--Seidel: $(D + L)\vek x^{k+1} = \vek b - U\vek x^k$, där $L$ och $U$ är de strikt nedre och övre delarna av $A$. Använd
+\py{scipy.sparse.linalg.spsolve_triangular}.
+\item Konjugerade gradient-metoden enligt avsnitt 6.6.
+\end{itemize}
+Kör \py{kontrollera_uppgift2()} (testerna använder Övning 1 och 3 i Räkneövning 14) och \py{uppgift2_konvergens()}.
+
+\textbf{F3.} Beskriv konvergensen i figuren. Vilken metod kräver flest iterationer, och vilken tar längst tid? Varför behöver det inte vara samma metod?
+
+\textbf{F4.} Varje iteration med CG kostar ungefär lika mycket som en Jacobiiteration (en multiplikation med $A$ och några skalärprodukter). Hur många
+gånger snabbare är CG i det här exemplet?
+\end{computerproblem}
+
+\begin{computerproblem}[Hur växer arbetet med nätet?]
+Funktionen \py{uppgift3_skalning()} skriver ut antalet iterationer för $n = 8, 16, 32, 64$ och jämför därefter tiden för gles och tät direktlösning.
+
+\textbf{F5.} Spektralradien för Jacobis iterationsmatris är $\rho(B_J) = \cos(\pi h)\approx 1 - \tfrac{\pi^2h^2}{2}$. Använd detta (och Problem 1 i Räkneövning 14) för att
+förklara att antalet Jacobiiterationer växer ungefär som $n^2$. Stämmer det med tabellen? Hur förhåller sig Gauss--Seidel till Jacobi?
+
+\textbf{F6.} Hur växer antalet CG-iterationer med $n$? Teorin säger att det är proportionellt mot $\sqrt{\operatorname{cond}(A)}$, och $\operatorname{cond}(A)\sim n^2$.
+
+\textbf{F7.} Varför är den glesa direktlösaren så mycket snabbare än den täta? Vad tror du händer med den glesa direktlösaren för mycket stora tredimensionella problem,
+där iterativa metoder är standard?
+\end{computerproblem}
+
+\end{document}

@@ -1,0 +1,175 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 11 -- Lösningsförslag\\ Spektralsatsen, kvadratiska former och Rayleighkvoten}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 5.5--5.7 i kursboken. En kvadratisk form skrivs $Q(\vek x) = \vek x\T A\vek x$ med en symmetrisk
+matris $A$, och Rayleighkvoten är $R_A(\vek x) = \dfrac{\vek x\T A\vek x}{\vek x\T\vek x}$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Spektralsatsen}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $A = \kol{3&1\\1&3}$.
+\begin{enumerate}
+\item Bestäm en ortogonal matris $P$ och en diagonalmatris $D$ med $A = PDP\T$.
+\item Skriv $A$ på formen $A = \lambda_1\hat{\vek u}_1\hat{\vek u}_1\T + \lambda_2\hat{\vek u}_2\hat{\vek u}_2\T$ (spektraluppdelning) och tolka termerna som projektioner.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item $p_A(\lambda) = (3 - \lambda)^2 - 1 = (\lambda - 4)(\lambda - 2)$. Egenvektorer: $\skol{1\\1}$ för $\lambda = 4$ och $\skol{1\\-1}$ för $\lambda = 2$.
+De är ortogonala, som spektralsatsen garanterar. Efter normering:
+\begin{equation*}
+P = \frac1{\sqrt2}\kol{1&1\\1&-1},\qquad D = \kol{4&0\\0&2}.
+\end{equation*}
+\item
+\begin{equation*}
+A = 4\cdot\frac12\kol{1&1\\1&1} + 2\cdot\frac12\kol{1&-1\\-1&1}.
+\end{equation*}
+Matriserna $\hat{\vek u}_i\hat{\vek u}_i\T$ är de ortogonala projektionerna på egenriktningarna. Att multiplicera med $A$ innebär alltså att
+dela upp $\vek x$ längs egenriktningarna och skala delarna med $4$ respektive $2$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Diagonalisera $A = \kol{2&1&1\\1&2&1\\1&1&2}$ ortogonalt.
+\end{exercise}
+
+\begin{solution}
+Eftersom $A = I + J$, där $J$ är matrisen med bara ettor, och $J\skol{1\\1\\1} = 3\skol{1\\1\\1}$ medan $J\vek x = \nollvek$ då $x_1 + x_2 + x_3 = 0$, får vi
+\begin{itemize}
+\item $\lambda = 4$ med egenvektorn $\skol{1\\1\\1}$,
+\item $\lambda = 1$ med egenrummet $x_1 + x_2 + x_3 = 0$, som är tvådimensionellt.
+\end{itemize}
+(Detta kan förstås också fås från $p_A(\lambda) = -(\lambda - 1)^2(\lambda - 4)$.) I egenrummet till $1$ väljer vi en ortogonal bas,
+till exempel $\skol{1\\-1\\0}$ och $\skol{1\\1\\-2}$; om man först hittar en annan bas kan man ortogonalisera med Gram--Schmidt. Med
+\begin{equation*}
+P = \kol{\tfrac1{\sqrt3} & \tfrac1{\sqrt2} & \tfrac1{\sqrt6}\\ \tfrac1{\sqrt3} & -\tfrac1{\sqrt2} & \tfrac1{\sqrt6}\\ \tfrac1{\sqrt3} & 0 & -\tfrac2{\sqrt6}},
+\qquad D = \kol{4&0&0\\0&1&0\\0&0&1}
+\end{equation*}
+är $P\T P = I$ och $A = PDP\T$.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Kvadratiska former och huvudaxlar}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $Q(\vek x) = 5x_1^2 + 4x_1x_2 + 2x_2^2$.
+\begin{enumerate}
+\item Skriv $Q(\vek x) = \vek x\T A\vek x$ med en symmetrisk matris $A$.
+\item Bestäm ett ortogonalt variabelbyte $\vek x = P\vek y$ som överför $Q$ till en form utan blandade termer.
+\item Beskriv kurvan $Q(\vek x) = 6$ och ange huvudaxlarnas riktningar och halvaxlarnas längder.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+\item Den blandade termen fördelas lika på de två platserna utanför diagonalen: $A = \kol{5&2\\2&2}$.
+\item $p_A(\lambda) = \lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1)$, med egenvektorerna $\skol{2\\1}$ för $\lambda = 6$ och $\skol{1\\-2}$ för $\lambda = 1$. Med
+\begin{equation*}
+P = \frac1{\sqrt5}\kol{2&1\\1&-2}
+\end{equation*}
+blir $Q = \vek y\T P\T AP\vek y = 6y_1^2 + y_2^2$.
+\item $6y_1^2 + y_2^2 = 6$, dvs $y_1^2 + \dfrac{y_2^2}{6} = 1$, är en ellips. Halvaxeln $1$ ligger i riktningen $\tfrac1{\sqrt5}\skol{2\\1}$ och halvaxeln $\sqrt6$ i riktningen $\tfrac1{\sqrt5}\skol{1\\-2}$.
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+Avgör om de kvadratiska formerna är positivt definita, negativt definita, indefinita eller semidefinita.
+\begin{enumerate}
+\item $Q(\vek x) = x_1^2 + 6x_1x_2 + x_2^2$
+\item $Q(\vek x) = 2x_1^2 + 2x_2^2 + 2x_3^2 + 2x_1x_2 + 2x_1x_3 + 2x_2x_3$
+\item $Q(\vek x) = x_1^2 - 4x_1x_2 + 4x_2^2$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+En symmetrisk matris är positivt definit precis när alla egenvärden är positiva, och indefinit när det finns egenvärden av båda tecknen.
+\begin{enumerate}
+\item $A = \kol{1&3\\3&1}$ har egenvärdena $4$ och $-2$: indefinit. (Till exempel är $Q(1,1) = 8$ och $Q(1,-1) = -4$.)
+\item $A = \kol{2&1&1\\1&2&1\\1&1&2}$ har egenvärdena $4, 1, 1$ enligt Övning 2: positivt definit.
+\item $Q = (x_1 - 2x_2)^2\geq 0$ med $Q(2,1) = 0$: positivt semidefinit (egenvärdena är $5$ och $0$).
+\end{enumerate}
+\end{solution}
+
+\begin{exercise}
+För vilka reella $a$ är $Q(\vek x) = x_1^2 + 2ax_1x_2 + 4x_2^2$ positivt definit?
+\end{exercise}
+
+\begin{solution}
+Matrisen är $A = \kol{1&a\\a&4}$. För en symmetrisk $2\times2$-matris är båda egenvärdena positiva precis när produkten $\det A$ och summan $\spar A$ är positiva.
+Här är $\spar A = 5 > 0$ och $\det A = 4 - a^2$, så formen är positivt definit precis när $-2 < a < 2$.
+(Kvadratkomplettering ger samma sak: $Q = (x_1 + ax_2)^2 + (4 - a^2)x_2^2$.)
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Rayleighkvoten}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Bestäm största och minsta värdet av $Q(\vek x) = 5x_1^2 + 4x_1x_2 + 2x_2^2$ på enhetscirkeln $x_1^2 + x_2^2 = 1$, och de punkter där de antas.
+\end{exercise}
+
+\begin{solution}
+På enhetscirkeln är $Q(\vek x) = R_A(\vek x)$. Rayleighkvotens extremvärden är det största och minsta egenvärdet, som enligt Övning 3 är $6$ och $1$.
+Maximum $6$ antas i $\pm\tfrac1{\sqrt5}\skol{2\\1}$ och minimum $1$ i $\pm\tfrac1{\sqrt5}\skol{1\\-2}$.
+\end{solution}
+
+\begin{exercise}
+Bestäm största och minsta värdet av $f(x,y,z) = 2xy + 2xz + 2yz$ på enhetssfären $x^2 + y^2 + z^2 = 1$.
+\end{exercise}
+
+\begin{solution}
+$f(\vek x) = \vek x\T A\vek x$ med $A = \kol{0&1&1\\1&0&1\\1&1&0} = J - I$, där $J$ är matrisen med bara ettor. Enligt resonemanget i Övning 2 har $A$ egenvärdena $3 - 1 = 2$
+(egenvektor $\skol{1\\1\\1}$) och $0 - 1 = -1$ (dubbelt, egenrummet $x + y + z = 0$). Maximum är alltså $2$, som antas i
+$\pm\tfrac1{\sqrt3}\skol{1\\1\\1}$, och minimum är $-1$, som antas längs hela storcirkeln där sfären skär planet $x + y + z = 0$.
+\end{solution}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Låt $A$ vara symmetrisk och antag att $A\vek u = \lambda\vek u$ och $A\vek v = \mu\vek v$ med $\lambda\neq\mu$. Visa att $\vek u\perp\vek v$.
+(Ledning: beräkna $\vek u\T A\vek v$ på två sätt.)
+\end{problem}
+
+\begin{solution}
+Å ena sidan är $\vek u\T A\vek v = \mu\,\vek u\T\vek v$. Å andra sidan är $\vek u\T A\vek v = (A\T\vek u)\T\vek v = (A\vek u)\T\vek v = \lambda\,\vek u\T\vek v$.
+Alltså är $(\lambda - \mu)\,\vek u\cdot\vek v = 0$, och eftersom $\lambda\neq\mu$ är $\vek u\cdot\vek v = 0$.
+\end{solution}
+
+\begin{problem}
+Låt $B\in\R^{m\times n}$ och $A = B\T B$.
+\begin{enumerate}
+\item Visa att $A$ är symmetrisk och positivt semidefinit.
+\item Visa att $A$ är positivt definit om och endast om $B$ har full kolonnrang.
+\item Visa att alla egenvärden till $A$ är icke-negativa. (Detta används i singulärvärdesuppdelningen.)
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item $A\T = B\T(B\T)\T = B\T B = A$ och $\vek x\T A\vek x = (B\vek x)\T B\vek x = \norm{B\vek x}^2\geq 0$.
+\item $\vek x\T A\vek x = 0$ precis när $B\vek x = \nollvek$. Formen är alltså positivt definit precis när $\nollrum(B) = \{\nollvek\}$, dvs när $\rang(B) = n$.
+\item Om $A\vek v = \lambda\vek v$ med $\norm{\vek v} = 1$ är $\lambda = \vek v\T A\vek v = \norm{B\vek v}^2\geq 0$.
+\end{enumerate}
+\end{solution}
+
+\end{document}

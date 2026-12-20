@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 5\\ Linjära avbildningar och matrisalgebra}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 3.1--3.2 i kursboken. Med \emph{standardmatrisen} för en linjär
+avbildning $L:\R^n\to\R^m$ menas matrisen $A = [L(\ee_1)\ \cdots\ L(\ee_n)]$, så att $L(\vek x) = A\vek x$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Linjära avbildningar}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Avgör vilka av avbildningarna som är linjära. Ange standardmatrisen för de linjära.
+\begin{enumerate}
+\item $L:\R^2\to\R^2$, $L\left(\skol{x_1\\x_2}\right) = \skol{x_1 + 2x_2\\ 3x_1 - x_2}$
+\item $L:\R^2\to\R^2$, $L\left(\skol{x_1\\x_2}\right) = \skol{x_1 + 1\\ x_2}$
+\item $L:\R^2\to\R^2$, $L\left(\skol{x_1\\x_2}\right) = \skol{x_1x_2\\ x_1}$
+\item $L:\R^3\to\R^3$, $L(\vek x) = \vek a\times\vek x$ där $\vek a = \skol{1\\2\\3}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Den linjära avbildningen $L:\R^3\to\R^2$ uppfyller
+\begin{equation*}
+L(\ee_1) = \kol{1\\2},\qquad L(\ee_2) = \kol{0\\-1},\qquad L(\ee_3) = \kol{3\\1}.
+\end{equation*}
+Bestäm standardmatrisen för $L$ och beräkna $L\left(\skol{2\\1\\-1}\right)$.
+\end{exercise}
+
+\begin{exercise}
+Den linjära avbildningen $L:\R^2\to\R^2$ uppfyller $L\left(\skol{1\\1}\right) = \skol{3\\1}$ och
+$L\left(\skol{1\\-1}\right) = \skol{1\\-1}$. Bestäm standardmatrisen för $L$.
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item Bestäm standardmatrisen $R(\theta)$ för rotation moturs med vinkeln $\theta$ kring origo i planet.
+\item Beräkna bilden av $\skol{2\\0}$ vid rotation med vinkeln $\pi/3$.
+\item Visa att $R(\alpha)R(\beta) = R(\alpha+\beta)$ och tolka resultatet.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $\vek u = \skol{1\\2}$ och låt $\ell$ vara linjen genom origo med riktningen $\vek u$.
+\begin{enumerate}
+\item Bestäm standardmatrisen $P$ för den ortogonala projektionen på $\ell$, $\vek x\mapsto \proj{u}{x}$.
+\item Visa att $P^2 = P$ och förklara geometriskt varför det måste vara så.
+\item Bestäm standardmatrisen $S$ för speglingen i $\ell$. (Ledning: $S\vek x = \vek x + 2(\proj{u}{x} - \vek x)$.)
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Matrisalgebra}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt
+\begin{equation*}
+A = \kol{1&2\\0&-1\\3&1}, \qquad B = \kol{2&-1&0\\1&3&1}.
+\end{equation*}
+Beräkna de produkter av $AB$, $BA$, $A^2$ och $A\T A$ som är definierade.
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{1&1\\0&1}$ och $B = \kol{1&0\\1&1}$.
+\begin{enumerate}
+\item Beräkna $AB$ och $BA$.
+\item Visa att $(A+B)^2 \neq A^2 + 2AB + B^2$. Vilken är den korrekta utvecklingen av $(A+B)^2$?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $L_1$ vara rotation med vinkeln $\pi/2$ moturs och $L_2$ spegling i $x$-axeln i planet.
+\begin{enumerate}
+\item Bestäm standardmatrisen för $L_2\circ L_1$ (först $L_1$, sedan $L_2$) och för $L_1\circ L_2$.
+\item Tolka de två sammansatta avbildningarna geometriskt.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Låt $A = \kol{1&2&0\\-1&3&4}$. Beräkna $AA\T$ och $A\T A$ och visa att båda är symmetriska.
+Visa sedan att $BB\T$ är symmetrisk för varje matris $B$.
+\end{exercise}
+
+\begin{exercise}
+Låt $N = \kol{0&1&0\\0&0&1\\0&0&0}$. Beräkna $N^2$ och $N^3$. Beräkna sedan $(I + N)^3$.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+\begin{enumerate}
+\item Visa att varje kvadratisk matris $A$ kan skrivas som $A = S + K$, där $S$ är symmetrisk och $K$ antisymmetrisk.
+(Ledning: betrakta $A + A\T$ och $A - A\T$.)
+\item Gör uppdelningen för $A = \kol{1&4\\2&3}$.
+\item Visa att $\vek x\T K\vek x = 0$ för varje antisymmetrisk matris $K$ och varje vektor $\vek x$.
+\end{enumerate}
+\end{problem}
+
+\begin{problem}
+En enkel befolkningsmodell delar in en population i unga och vuxna. Varje år överlever $40$\,\% av de unga och
+blir vuxna, medan varje vuxen i genomsnitt får $1{,}2$ ungar och $80$\,\% av de vuxna överlever.
+Med $\vek x_k = \skol{u_k\\v_k}$ (antal unga och vuxna år $k$) blir modellen $\vek x_{k+1} = A\vek x_k$.
+\begin{enumerate}
+\item Bestäm matrisen $A$.
+\item Beräkna $\vek x_2$ om $\vek x_0 = \skol{100\\50}$.
+\item Uttryck $\vek x_k$ med hjälp av en matrispotens.
+\end{enumerate}
+\end{problem}
+
+\end{document}

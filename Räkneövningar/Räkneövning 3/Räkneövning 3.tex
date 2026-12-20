@@ -1,0 +1,119 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../include/packagescommands-rakneovningar}
+
+% Kursens sidhuvud (ersätter det i include-filen)
+\fancyhead[R]{MVE024/MVE611\\Linjär algebra\\hösten 2026}
+
+\input{../include/gausselim}
+\input{../include/linalg}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Räkneövning 3\\ Kryssprodukt, linjer och plan}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+Övningarna hör till avsnitt 1.5--1.6 i kursboken. Koordinatsystemet är
+kartesiskt och högerorienterat.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Kryssprodukt och determinant}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+Låt $\vek u = \skol{2\\1\\-1}$ och $\vek v = \skol{1\\3\\2}$.
+\begin{enumerate}
+\item Beräkna $\vek u\times\vek v$ och kontrollera att resultatet är ortogonalt mot både $\vek u$ och $\vek v$.
+\item Beräkna $\vek v\times\vek u$.
+\item Beräkna arean av parallellogrammen som spänns upp av $\vek u$ och $\vek v$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Beräkna arean av triangeln med hörnen $A = (1,0,1)$, $B = (2,1,3)$ och $C = (0,2,2)$.
+(I Räkneövning 2 visade vi att triangeln är liksidig med sidan $\sqrt6$. Kontrollera svaret med
+formeln $\tfrac{\sqrt3}{4}a^2$ för arean av en liksidig triangel med sidan $a$.)
+\end{exercise}
+
+\begin{exercise}
+Låt $\vek u = \skol{1\\2\\0}$, $\vek v = \skol{0\\1\\3}$ och $\vek w = \skol{2\\0\\1}$.
+\begin{enumerate}
+\item Beräkna den skalära trippelprodukten $\vek u\cdot(\vek v\times\vek w)$ som en determinant.
+\item Bestäm volymen av parallellepipeden som spänns upp av vektorerna och volymen av tetraedern med hörn i origo och spetsarna i $\vek u$, $\vek v$, $\vek w$.
+\item Är $(\vek u,\vek v,\vek w)$ positivt (höger-) eller negativt (vänster-) orienterade?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Bestäm $t$ så att punkterna $A = (1,1,1)$, $B = (2,3,1)$, $C = (1,2,3)$ och $D = (3,5,t)$ ligger i samma plan.
+\end{exercise}
+
+\begin{exercise}
+Kraften $\vek F = \skol{1\\2\\-2}$~N angriper i punkten $P = (3,0,1)$ (enhet m).
+Beräkna vridmomentet $\vek M = \vAB{AP}\times\vek F$ med avseende på punkten $A = (1,1,0)$ och dess storlek.
+\end{exercise}
+
+\begin{exercise}
+Beräkna arean av parallellogrammen i planet som spänns upp av $\vek a = \skol{3\\1}$ och $\vek b = \skol{1\\2}$
+med hjälp av en $2\times2$-determinant. Är paret $(\vek a, \vek b)$ positivt orienterat?
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Räta linjen och planet}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}
+\begin{enumerate}
+\item Bestäm den räta linjen genom $A = (2,-1,3)$ och $B = (4,0,1)$ på parameterform och på parameterfri form.
+\item Ligger punkterna $(8,2,-3)$ och $(0,-2,4)$ på linjen?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Bestäm en ekvation för planet genom punkterna $P = (1,0,2)$, $Q = (2,1,1)$ och $R = (0,2,3)$.
+\end{exercise}
+
+\begin{exercise}
+Bestäm skärningspunkten mellan linjen $\skol{x\\y\\z} = \skol{1\\2\\0} + t\skol{1\\-1\\2}$ och planet $2x + y - z = 7$.
+\end{exercise}
+
+\begin{exercise}
+Låt $P = (3,1,4)$ och låt $\Pi$ vara planet $2x - y + 2z = 3$.
+\begin{enumerate}
+\item Beräkna avståndet från $P$ till $\Pi$.
+\item Bestäm den punkt $H$ i $\Pi$ som ligger närmast $P$.
+\item Bestäm spegelbilden $P'$ av $P$ i planet $\Pi$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Beräkna avståndet från punkten $P = (1,3,2)$ till linjen $\skol{x\\y\\z} = \skol{1\\0\\1} + t\skol{1\\2\\2}$
+och bestäm linjens närmaste punkt $H$.
+\end{exercise}
+
+\begin{exercise}
+Bestäm skärningslinjen mellan planen $x + y + z = 6$ och $x - y + 2z = 5$ med Gausselimination.
+Kontrollera att riktningsvektorn är parallell med kryssprodukten av planens normalvektorer.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Problem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}
+Bestäm det kortaste avståndet mellan de skeva linjerna
+\begin{equation*}
+L_1:\ \kol{x\\y\\z} = \kol{1\\0\\0} + t\kol{1\\1\\0},
+\qquad
+L_2:\ \kol{x\\y\\z} = \kol{0\\1\\3} + s\kol{0\\1\\1}.
+\end{equation*}
+\end{problem}
+
+\begin{problem}
+Visa att $\abs{\vek u\times\vek v}^2 + (\vek u\cdot\vek v)^2 = \abs{\vek u}^2\abs{\vek v}^2$
+för alla vektorer $\vek u$, $\vek v$ i rummet.
+\end{problem}
+
+\end{document}

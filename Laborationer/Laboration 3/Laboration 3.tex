@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/laboration}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Laboration 3\\ Egenvärden och singulärvärdesuppdelning}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\section*{Syfte och förberedelser}
+
+I laborationen beräknar du egenvärden med potensmetoden och inversa potensmetoden, rangordnar webbsidor med PageRank,
+bestämmer egensvängningar för ett mekaniskt system och komprimerar en bild med singulärvärdesuppdelningen.
+
+\begin{itemize}
+\item Läs avsnitt 5.1--5.5, 5.8--5.9, 6.7--6.8 och 7.2 i kursboken.
+\item Hämta filen \py{laboration3.py} med funktionshuvuden, \py{TODO}-markeringar och kontrollfunktioner.
+\end{itemize}
+
+\paragraph{Redovisning.} Laborationen görs i par. Visa för en handledare att \py{python laboration3.py} körs utan fel,
+visa figurerna och svara muntligt på frågorna markerade med \textbf{F}.
+
+\section*{Uppgifter}
+
+\begin{computerproblem}[Potensmetoden och inversa potensmetoden]
+Skriv \py{potensmetoden(A, x0)} och \py{inversa_potensmetoden(A, mu, x0)}. Båda ska normera iteraten, beräkna Rayleighkvoten
+$R_A(\vek x) = \vek x\T A\vek x$ (med $\norm{\vek x} = 1$) i varje steg och returnera den sista Rayleighkvoten, den sista vektorn och en lista med alla Rayleighkvoter.
+I den inversa metoden fås nästa iterat genom att lösa $(A - \mu I)\vek y = \vek x$. Kör \py{kontrollera_uppgift1()}; testerna använder matriserna i
+Övning 4--5 i Räkneövning 14 och Övning 3 i Räkneövning 10.
+
+Funktionen \py{uppgift1_konvergens()} skapar en symmetrisk $6\times 6$-matris med egenvärdena $10, 9, 5, 3, 2, 1$ och plottar felet i egenvärdet för
+de två metoderna (den inversa med skiftet $\mu = 9{,}2$).
+
+\textbf{F1.} Den streckade linjen är $(\lambda_2/\lambda_1)^{2k} = 0{,}81^k$. Varför avtar felet i Rayleighkvoten med kvadraten på kvoten $\lambda_2/\lambda_1$ för en symmetrisk matris?
+
+\textbf{F2.} Vilket egenvärde hittar den inversa metoden och hur snabbt? Beräkna den teoretiska konvergensfaktorn $\abs{\lambda_j - \mu}/\abs{\lambda_i - \mu}$.
+Vad händer om $\mu = 9{,}5$?
+\end{computerproblem}
+
+\begin{computerproblem}[PageRank]
+Åtta webbsidor länkar till varandra enligt \py{LANKAR}, där \py{LANKAR[j]} är listan över de sidor som sida $j$ länkar till.
+En slumpvis surfare följer med sannolikheten $d = 0{,}85$ en slumpvis vald länk från den aktuella sidan och hoppar med sannolikheten $1 - d$ till en slumpvis vald sida.
+Sannolikhetsfördelningen $\vek r$ i jämvikt uppfyller $G\vek r = \vek r$, där
+\begin{equation*}
+G = dP + \frac{1-d}{n}\,\vek 1\vek 1\T,\qquad P_{ij} = \begin{cases} 1/(\text{antal länkar från } j) & \text{om } j \text{ länkar till } i,\\ 0 & \text{annars.}\end{cases}
+\end{equation*}
+Skriv \py{lankmatris} och \py{googlematris} och kör \py{uppgift2_pagerank()}, som bestämmer $\vek r$ med din potensmetod.
+
+\textbf{F3.} Varför är varje kolonnsumma i $G$ lika med $1$, och varför betyder det att $1$ är ett egenvärde? (Ledning: betrakta $G\T\vek 1$.)
+
+\textbf{F4.} Vilken sida rankas högst? Rita grafen och förklara rangordningen intuitivt. Hur hänger antalet iterationer ihop med $\abs{\lambda_2}$?
+\end{computerproblem}
+
+\begin{computerproblem}[Egensvängningar]
+Tre lika massor ($m = 1$) sitter i rad mellan två väggar, förbundna med fyra lika fjädrar ($k = 1$). Förskjutningarna $\vek x(t)$ uppfyller
+$\vek x'' + K\vek x = \nollvek$ med $K = \kol{2&-1&0\\-1&2&-1\\0&-1&2}$. Ansatsen $\vek x(t) = \cos(\omega t)\vek v$ ger egenvärdesproblemet $K\vek v = \omega^2\vek v$.
+\begin{enumerate}
+\item Skriv \py{egensvangningar(K)} som returnerar egenfrekvenserna $\omega_i$ och egenmoderna (använd \py{np.linalg.eigh}).
+\item Skriv \py{modal_losning(K, x0, t)} som beräknar lösningen med $\vek x(0) = \vek x_0$ och $\vek x'(0) = \nollvek$ genom att utveckla $\vek x_0$ i egenmoderna:
+$\vek x(t) = \sum_i c_i\cos(\omega_it)\vek v_i$ med $c_i = \vek v_i\cdot\vek x_0$.
+\end{enumerate}
+Kör \py{uppgift3_svangningar()}.
+
+\textbf{F5.} Beskriv de tre egenmoderna i ord. Varför är egenvektorerna ortogonala? Kontrollera att $\omega_i^2 = 2 - \sqrt2,\ 2,\ 2 + \sqrt2$.
+
+\textbf{F6.} Rörelsen med $\vek x(0) = \skol{1\\0\\0}$ är inte periodisk. Varför? Vilket begynnelsevärde ger en ren svängning med frekvensen $\sqrt2$?
+\end{computerproblem}
+
+\begin{computerproblem}[Bildkomprimering med SVD]
+En gråskalebild är en matris $A\in\R^{m\times n}$. Skriv \py{lag_rang(A, k)} som returnerar den bästa approximationen av rang $k$,
+$A_k = \sum_{i=1}^{k}\sigma_i\vek u_i\vek v_i\T$. Kör \py{uppgift4_svd()}, som visar singulärvärdena och $A_k$ för några $k$.
+
+\textbf{F7.} Kontrollen i \py{uppgift4_svd()} verifierar att $\norm{A - A_k}_2 = \sigma_{k+1}$. Vilken sats är detta?
+
+\textbf{F8.} För att lagra $A_k$ behövs $k(m + n + 1)$ tal i stället för $mn$. Vilket $k$ tycker du ger en acceptabel bild, och hur stor blir besparingen?
+Vad säger singulärvärdenas avtagande om hur väl bilden kan komprimeras?
+\end{computerproblem}
+
+\end{document}

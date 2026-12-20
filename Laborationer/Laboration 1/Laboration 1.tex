@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+
+\input{../../Räkneövningar/include/packagescommands-rakneovningar}
+\input{../../Räkneövningar/include/linalg}
+\input{../include/laboration}
+
+\begin{document}
+
+\begin{center}
+\large{\textbf{Laboration 1\\ Vektorer och linjära ekvationssystem}}
+\end{center}
+\rule{\textwidth}{2pt}
+
+\section*{Syfte och förberedelser}
+
+I laborationen implementerar du grundläggande vektoroperationer och Gausselimination med partiell pivotering i Python,
+och använder din lösare på en modell för stationär värmeledning (kapitel 0 och 2 i kursboken). Du får också se hur
+beräkningstiden växer med systemets storlek.
+
+\begin{itemize}
+\item Läs avsnitt 1.3--1.6 och 2.2--2.4 i kursboken och gå igenom Python-introduktionen i kursens extramaterial.
+\item Hämta filen \py{laboration1.py}. Den innehåller funktionshuvuden med \py{TODO}-markeringar och kontrollfunktioner som testar din kod.
+\item Du får använda \py{numpy} för att lagra vektorer och matriser och för rad- och vektoroperationer, men inte färdiga kommandon som
+\py{np.dot}, \py{np.cross} eller \py{np.linalg.solve} i de funktioner du skriver själv (de används i kontrollerna).
+\end{itemize}
+
+\paragraph{Redovisning.} Laborationen görs i par. Visa för en handledare att \py{python laboration1.py} körs utan fel
+(alla kontroller godkända) och svara muntligt på frågorna markerade med \textbf{F}.
+
+\section*{Uppgifter}
+
+\begin{computerproblem}[Vektoroperationer]
+Skriv funktionerna \py{skalarprodukt(u, v)}, \py{norm(u)}, \py{projektion(u, v)} och \py{kryssprodukt(u, v)} utan att använda
+motsvarande färdiga kommandon. Funktionerna ska ge ett \py{ValueError} med ett tydligt meddelande vid felaktiga indata
+(olika längder, projektion på nollvektorn, kryssprodukt utanför $\R^3$).
+
+Skriv sedan \py{avstand_punkt_plan(P, Q, n)} som returnerar avståndet från punkten $P$ till planet genom $Q$ med normalvektorn
+$\vek n$, samt planets närmaste punkt $H$. Kör \py{kontrollera_uppgift1()}.
+
+\textbf{F1.} Kontrollfunktionen testar med punkten $P = (3,1,4)$ och planet $2x - y + 2z = 3$. Jämför med Övning 10 i Räkneövning 3.
+
+\textbf{F2.} Varför jämför kontrollerna flyttal med \py{np.isclose} i stället för \py{==}?
+\end{computerproblem}
+
+\begin{computerproblem}[Gausselimination med partiell pivotering]
+Skriv \py{bakatsubstitution(U, y)} som löser $U\vek x = \vek y$ för en övre triangulär matris $U$, och \py{gauss_los(A, b)}
+som löser $A\vek x = \vek b$ för en kvadratisk matris $A$:
+\begin{enumerate}
+\item För $k = 1, \dots, n-1$: välj den rad $p\geq k$ där $\abs{a_{pk}}$ är störst, byt plats på rad $k$ och rad $p$ (i både $A$ och $\vek b$)
+och eliminera elementen under pivotelementet.
+\item Om pivotelementet är noll (i praktiken: mindre än en liten tolerans gånger $\max\abs{a_{ij}}$) ska funktionen ge ett \py{ValueError}.
+\item Lös det triangulära systemet med \py{bakatsubstitution}.
+\end{enumerate}
+Funktionen får inte ändra de matriser som skickas in (gör kopior med \py{np.array(A, dtype=float)}). Kör \py{kontrollera_uppgift2()}.
+
+\textbf{F3.} Ett av testerna är systemet $\kol{\varepsilon&1\\1&1}\vek x = \skol{1\\2}$ med $\varepsilon = 10^{-20}$. Vad blir resultatet om du tar bort radbytet?
+Förklara varför (jämför Övning 3 i Räkneövning 13).
+
+\textbf{F4.} Hur ser man i trappstegsformen att matrisen är singulär? Varför behövs en tolerans i stället för att testa \py{== 0}?
+\end{computerproblem}
+
+\begin{computerproblem}[Stationär värmeledning]
+Vi studerar $-u''(x) = f(x)$ på $(0,1)$ med $u(0) = u_0$ och $u(1) = u_{n+1}$, som i kapitel 0. Med $n$ inre noder $x_i = ih$, $h = 1/(n+1)$, blir
+ekvationen i nod $i$
+\begin{equation*}
+-u_{i-1} + 2u_i - u_{i+1} = h^2 f(x_i),\qquad i = 1,\dots,n.
+\end{equation*}
+\begin{enumerate}
+\item Skriv \py{varmeledning_system(n, u_vanster, u_hoger, f)} som returnerar matrisen $A$, högerledet $\vek b$ och nodernas koordinater.
+Kontrollera att $n = 3$, $f = 0$, $u_0 = 0$ och $u_4 = 40$ ger $\vek u = \skol{10\\20\\30}$ som i kursboken.
+\item Lös problemet med värmekällan $f(x) = 100$ för $n = 3, 9, 49$ och plotta lösningarna tillsammans med den exakta lösningen
+$u(x) = -50x^2 + 90x$. Funktionen \py{uppgift3()} gör detta när dina funktioner fungerar.
+\end{enumerate}
+
+\textbf{F5.} Felet i noderna blir av storleksordningen $10^{-13}$ trots att vi approximerar en derivata. Förklara! (Ledning: vad är
+$u(x - h) - 2u(x) + u(x + h)$ för ett andragradspolynom?)
+
+\textbf{F6.} Matrisen $A$ har bara $3n - 2$ nollskilda element. Hur många element lagrar vi, och hur skulle man kunna utnyttja strukturen?
+(Vi återkommer till detta i laboration 4.)
+\end{computerproblem}
+
+\begin{computerproblem}[Beräkningstid]
+Funktionen \py{uppgift4()} mäter tiden för \py{gauss_los} och \py{np.linalg.solve} för slumpmässiga system med $n = 25, 50, \dots, 400$
+och plottar tiderna i ett log--log-diagram.
+
+\textbf{F7.} Gausselimination kräver ungefär $\tfrac23 n^3$ flyttalsoperationer. Vilken lutning förväntar du dig i log--log-diagrammet?
+Vilken lutning får du för din kod? En vanlig förklaring till att den blir närmare $2$ för måttliga $n$ är att varje radoperation i
+Python har en fast kostnad oberoende av radens längd. Hur många radoperationer görs?
+
+\textbf{F8.} Uppskatta hur lång tid din kod och \py{numpy} skulle behöva för $n = 10\,000$. Varför är \py{numpy} så mycket snabbare?
+\end{computerproblem}
+
+\end{document}
